@@ -30,7 +30,7 @@
           content="{{ app.request.uri }}">
 
     <meta property="og:image"
-          content="{{ absolute_url(asset('images/tempo7.png')) }}">
+      content="{% block og_image %}{{ absolute_url(asset('images/tempo7.png')) }}{% endblock %}">
 
     <meta property="og:locale"
           content="fr_FR">
@@ -775,6 +775,7 @@
                        target="_blank"
                        rel="noopener noreferrer"
                        aria-label="Instagram de Tempo"
+                  
                        class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-terracotta hover:border-terracotta transition">
 
                         <svg viewBox="0 0 24 24" aria-hidden="true" class="w-3.5 h-3.5 fill-none stroke-current stroke-[1.8]">

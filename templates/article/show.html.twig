@@ -1,8 +1,18 @@
 {% extends 'base.html.twig' %}
+
 {% block title %}{{ article.titre }} — Tempo agence web{% endblock %}
-{% block meta_description %}
-    {{ article.contenu|striptags|slice(0, 155) }}
-{% endblock %}
+
+{% block meta_description %}{{ article.metaDescription ?: article.contenu|striptags|slice(0, 155) }}{% endblock %}
+
+{# Partage sur les réseaux sociaux #}
+
+{% block og_type %}article{% endblock %}
+
+{% block og_title %}{{ article.titre }}{% endblock %}
+
+{% block og_description %}{{ article.metaDescription ?: article.extrait|striptags|slice(0, 155) }}{% endblock %}
+
+{% block og_image %}{{ absolute_url(asset(article.image ? 'images/' ~ article.image : 'images/tempo7.png')) }}{% endblock %}
 
 {% block body %}
 <div class="max-w-2xl mx-auto px-6 py-10">

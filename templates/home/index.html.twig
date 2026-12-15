@@ -325,25 +325,30 @@ document.addEventListener('DOMContentLoaded', function () {
 
     </div>
 
-    {# =====================================================
-       COLONNE PHOTO
-    ===================================================== #}
-    <div class="relative">
+   {# =====================================================
+   COLONNE PHOTO
+===================================================== #}
 
-        <div class="relative max-w-[500px] mx-auto rounded-[2rem] overflow-visible group">
+<div class="relative min-w-0">
 
-            
+    <div class="relative isolate
+                max-w-[500px]
+                mx-auto
+                my-16 sm:my-20 lg:my-0
+                px-8 sm:px-12 lg:px-0
+                rounded-[2rem]
+                overflow-visible
+                group">
 
+        {# =========================================================
+           SCULPTURE DE PAPIER — SIGNATURE STUDIO TEMPO
+        ========================================================= #}
 
-{# =========================================================
-   SCULPTURE DE PAPIER — SIGNATURE STUDIO TEMPO
-========================================================= #}
+{# VERSION DESKTOP — INCHANGÉE #}
 
-<div class="absolute
-            -inset-x-5 -inset-y-8
-            sm:-inset-x-10 sm:-inset-y-10
-            lg:-left-16 lg:-right-40
-            lg:-top-14 lg:-bottom-14
+<div class="hidden lg:block absolute
+            -left-16 -right-40
+            -top-14 -bottom-14
             pointer-events-none z-0 overflow-visible"
      aria-hidden="true">
 
@@ -353,8 +358,6 @@ document.addEventListener('DOMContentLoaded', function () {
          xmlns="http://www.w3.org/2000/svg"
          preserveAspectRatio="none">
 
-        {# COUCHE 01 — BLEU BRUME #}
-
         <path
             d="M30 465
                C-15 140 100 -45 290 35
@@ -362,8 +365,6 @@ document.addEventListener('DOMContentLoaded', function () {
                Q130 585 30 465Z"
             fill="#C5DAD9"
         />
-
-        {# COUCHE 02 — BLEU PASTEL #}
 
         <path
             d="M43 465
@@ -373,8 +374,6 @@ document.addEventListener('DOMContentLoaded', function () {
             fill="#A8C8CB"
         />
 
-        {# COUCHE 03 — BLEU DOUX #}
-
         <path
             d="M56 465
                C15 160 130 -5 320 75
@@ -382,8 +381,6 @@ document.addEventListener('DOMContentLoaded', function () {
                Q160 555 56 465Z"
             fill="#80B1B8"
         />
-
-        {# COUCHE 04 — BLEU INTERMÉDIAIRE #}
 
         <path
             d="M69 465
@@ -393,13 +390,81 @@ document.addEventListener('DOMContentLoaded', function () {
             fill="#4C929D"
         />
 
-        {# COUCHE 05 — BLEU PÉTROLE STUDIO TEMPO #}
-
         <path
             d="M82 465
                C45 180 160 35 350 115
                C415 150 435 400 280 500
                Q190 525 82 465Z"
+            fill="#00687A"
+        />
+
+    </svg>
+
+</div>
+
+
+{# VERSION MOBILE — ÉCRIN PLUS GÉNÉREUX #}
+
+<div class="lg:hidden absolute
+            inset-x-0
+            -top-16 -bottom-16
+            sm:-top-20 sm:-bottom-20
+            pointer-events-none z-0 overflow-visible"
+     aria-hidden="true">
+
+    <svg class="absolute inset-0 w-full h-full"
+         viewBox="0 0 360 480"
+         fill="none"
+         xmlns="http://www.w3.org/2000/svg"
+         preserveAspectRatio="none">
+
+        {# COUCHE 01 — BLEU BRUME #}
+
+        <path
+            d="M18 365
+               C-20 100 85 -25 255 20
+               C370 50 380 310 280 430
+               Q130 510 18 365Z"
+            fill="#C5DAD9"
+        />
+
+        {# COUCHE 02 — BLEU PASTEL #}
+
+        <path
+            d="M29 365
+               C-5 115 100 -5 265 40
+               C360 70 370 310 270 415
+               Q140 490 29 365Z"
+            fill="#A8C8CB"
+        />
+
+        {# COUCHE 03 — BLEU DOUX #}
+
+        <path
+            d="M40 365
+               C10 130 115 15 275 60
+               C350 90 360 310 260 400
+               Q150 470 40 365Z"
+            fill="#80B1B8"
+        />
+
+        {# COUCHE 04 — BLEU INTERMÉDIAIRE #}
+
+        <path
+            d="M51 365
+               C25 145 130 35 285 80
+               C340 110 350 310 250 385
+               Q160 450 51 365Z"
+            fill="#4C929D"
+        />
+
+        {# COUCHE 05 — BLEU PÉTROLE #}
+
+        <path
+            d="M62 365
+               C40 160 145 55 295 100
+               C330 130 340 310 240 370
+               Q170 430 62 365Z"
             fill="#00687A"
         />
 

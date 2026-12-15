@@ -336,14 +336,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 {# =========================================================
-   ÉCRIN DE PÉTALES — SIGNATURE STUDIO TEMPO
+   SCULPTURE DE PAPIER — SIGNATURE STUDIO TEMPO
 ========================================================= #}
 
 <div class="absolute
-            -inset-x-6 -inset-y-10
-            sm:-inset-x-10 sm:-inset-y-12
-            lg:-left-20 lg:-right-40
-            lg:-top-16 lg:-bottom-16
+            -inset-x-5 -inset-y-8
+            sm:-inset-x-10 sm:-inset-y-10
+            lg:-left-16 lg:-right-40
+            lg:-top-14 lg:-bottom-14
             pointer-events-none z-0 overflow-visible"
      aria-hidden="true">
 
@@ -353,94 +353,54 @@ document.addEventListener('DOMContentLoaded', function () {
          xmlns="http://www.w3.org/2000/svg"
          preserveAspectRatio="none">
 
-        {# PÉTALE GAUCHE — DOUCEUR #}
+        {# COUCHE 01 — BLEU BRUME #}
 
         <path
-            d="M225 540
-               C65 515 -10 380 35 235
-               C65 135 145 65 235 15
-               C145 180 140 380 315 510
-               Q270 550 225 540Z"
+            d="M30 465
+               C-15 140 100 -45 290 35
+               C455 90 475 420 340 520
+               Q130 585 30 465Z"
+            fill="#C5DAD9"
+        />
+
+        {# COUCHE 02 — BLEU PASTEL #}
+
+        <path
+            d="M43 465
+               C0 150 115 -25 305 55
+               C445 105 465 415 325 515
+               Q145 570 43 465Z"
+            fill="#A8C8CB"
+        />
+
+        {# COUCHE 03 — BLEU DOUX #}
+
+        <path
+            d="M56 465
+               C15 160 130 -5 320 75
+               C435 120 455 410 310 510
+               Q160 555 56 465Z"
+            fill="#80B1B8"
+        />
+
+        {# COUCHE 04 — BLEU INTERMÉDIAIRE #}
+
+        <path
+            d="M69 465
+               C30 170 145 15 335 95
+               C425 135 445 405 295 505
+               Q175 540 69 465Z"
+            fill="#4C929D"
+        />
+
+        {# COUCHE 05 — BLEU PÉTROLE STUDIO TEMPO #}
+
+        <path
+            d="M82 465
+               C45 180 160 35 350 115
+               C415 150 435 400 280 500
+               Q190 525 82 465Z"
             fill="#00687A"
-            opacity=".16"
-        />
-
-        {# GRAND PÉTALE DROIT — ENVELOPPEMENT #}
-
-        <path
-            d="M185 525
-               C350 570 440 440 430 280
-               C425 145 345 45 235 10
-               C345 145 365 325 275 440
-               Q235 495 185 525Z"
-            fill="#00687A"
-            opacity=".23"
-        />
-
-        {# PÉTALE SECONDAIRE — PROFONDEUR #}
-
-        <path
-            d="M260 535
-               C420 490 465 325 395 185
-               C365 115 320 75 275 45
-               C370 210 345 425 260 535Z"
-            fill="#00687A"
-            opacity=".35"
-        />
-
-        {# PÉTALE INFÉRIEUR — SOUTIEN #}
-
-        <path
-            d="M25 350
-               C30 475 155 550 330 505
-               C240 565 95 570 35 465
-               Q5 410 25 350Z"
-            fill="#00687A"
-            opacity=".65"
-        />
-
-        {# COURBES FINES INSPIRÉES DE LA ROSACE #}
-
-        {% for i in 0..5 %}
-
-            <path
-                d="M{{ 235 + i * 10 }} {{ 15 + i * 7 }}
-
-                   C{{ 440 + i * 3 }} {{ 65 + i * 10 }}
-                    {{ 475 - i * 7 }} {{ 380 + i * 4 }}
-                    {{ 260 - i * 14 }} {{ 550 - i * 5 }}"
-
-                stroke="#00687A"
-                stroke-width="{{ i == 0 ? '1.5' : '0.85' }}"
-                stroke-linecap="round"
-                opacity="{{ 0.75 - i * 0.065 }}"
-                vector-effect="non-scaling-stroke"
-            />
-
-        {% endfor %}
-
-        {# COURBE EXTÉRIEURE GAUCHE #}
-
-        <path
-            d="M18 315
-               C-25 455 125 590 340 520"
-            stroke="#00687A"
-            stroke-width="1.2"
-            stroke-linecap="round"
-            opacity=".65"
-            vector-effect="non-scaling-stroke"
-        />
-
-        {# COURBE INTÉRIEURE GAUCHE #}
-
-        <path
-            d="M40 345
-               C25 465 150 550 310 520"
-            stroke="#00687A"
-            stroke-width=".8"
-            stroke-linecap="round"
-            opacity=".4"
-            vector-effect="non-scaling-stroke"
         />
 
     </svg>

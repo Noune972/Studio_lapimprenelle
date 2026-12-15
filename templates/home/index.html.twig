@@ -533,77 +533,194 @@ document.addEventListener('DOMContentLoaded', function () {
     </section>
 
 
-    {# =========================================================
-       APPROCHE
-    ========================================================= #}
+   
 
-    <section class="py-20">
+{# =========================================================
+   APPROCHE — LE RYTHME D'UN PROJET
+========================================================= #}
 
-        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+<section class="relative overflow-hidden py-20 lg:py-28 bg-[#FBF8F3]">
 
-            <div>
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
 
-                <div class="text-xs tracking-widest c-terra-ink font-medium mb-3">
-                    UNE APPROCHE DIFFÉRENTE
+        {# EN-TÊTE ÉDITORIAL #}
+
+        <div class="relative grid lg:grid-cols-[1.3fr_0.7fr] items-center gap-8">
+
+            <div class="relative z-10">
+
+                <div class="flex items-center gap-3 mb-8">
+
+                    <span class="w-10 h-[2px] bg-[#C9653B]"></span>
+
+                    <span class="text-xs tracking-[0.2em] font-medium text-[#172824]">
+                        UNE APPROCHE DIFFÉRENTE
+                    </span>
+
                 </div>
 
-                <h2 class="font-display text-3xl leading-[1.12] text-[#172824] sm:text-3xl lg:text-[3.6rem] mb-5">
-                    Pas seulement un joli site.
-                    <br>
-                    <span class="text-terracotta">Un véritable outil.</span>
+                <h2 class="font-display text-[2.6rem] sm:text-5xl lg:text-[4.5rem] leading-[1.06] tracking-tight text-[#172824]">
+
+                    Pas seulement<br>
+                    un joli site.
+
+                    <span class="block italic text-terracotta mt-2">
+                        Un véritable outil.
+                    </span>
+
                 </h2>
 
-                <div class="text-ink-soft leading-relaxed w-full">
-                    <p class="mb-4">
-                        Un beau site ne suffit pas : il doit aussi travailler pour vous.
-                        Il présente clairement votre activité, rassure vos visiteurs, leur facilite la navigation
-                        et les amène à vous contacter.
-                    </p>
-                    <p class="mb-4">
-                        Il doit enfin être visible. Un site que vos clients ne trouvent pas ne vous apporte rien : un bon référencement
-                        naturel est ce qui vous permet d’apparaître quand ils vous cherchent sur Google.
-                    </p>
+            </div>
+
+            {# ROSACE GRAPHIQUE #}
+
+            <div class="hidden lg:flex items-center justify-center">
+
+                <svg viewBox="0 0 300 300"
+                     class="w-full max-w-[290px]"
+                     aria-hidden="true">
+
+                    <g transform="translate(150 150)"
+                       fill="none"
+                       stroke="#00687A"
+                       stroke-width="1">
+
+                        {% for i in 0..15 %}
+                            <ellipse
+                                rx="125"
+                                ry="48"
+                                transform="rotate({{ i * 11.25 }})"
+                            />
+                        {% endfor %}
+
+                        <circle r="10"
+                                fill="#C9653B"
+                                stroke="none"/>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+        {# =================================================
+           TEXTE ÉDITORIAL ET STRATÉGIE DIGITALE
+        ================================================= #}
+
+        <div class="border-t border-[#172824]/20 mt-12 pt-6">
+
+            <div class="grid lg:grid-cols-[0.7fr_1.3fr] gap-8 lg:gap-16">
+
+                {# COLONNE GAUCHE — SIGNATURE #}
+
+                <div>
+
+                    <div class="text-[11px] uppercase tracking-[0.22em] text-[#00687A] leading-loose">
+
+                        Penser. Créer.<br>
+                        Construire. Durer.
+
+                    </div>
+
+                    <div class="mt-8 max-w-[280px]">
+
+                        <p class="font-display text-2xl lg:text-3xl leading-snug text-[#172824]">
+
+                            Votre site internet doit évoluer au rythme de
+
+                            <span class="italic text-terracotta">
+                                votre entreprise.
+                            </span>
+
+                        </p>
+
+                        <span class="block w-12 h-[2px] bg-[#C9653B] mt-6"></span>
+
+                    </div>
+
                 </div>
 
-                <a href="{{ path('app_contact') }}"
-                   class="inline-flex items-center justify-center gap-2 rounded-full bg-[#00687A] text-white px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:bg-[#005966] hover:-translate-y-0.5 hover:shadow-lg mb-10">
-                    Parlons de votre projet
-                    <span aria-hidden="true" class="transition-transform duration-300">→</span>
-                </a>
+                {# COLONNE DROITE — CONTENU ÉDITORIAL #}
 
-                <div class="grid sm:grid-cols-2 gap-x-8 gap-y-6">
+                <div class="text-ink-soft leading-relaxed space-y-5">
 
-                    <div class="flex gap-3">
-                        <span class="w-8 h-8 rounded-full bg-terra-ink text-xs flex items-center justify-center flex-shrink-0"></span>
-                        <div>
-                            <div class="font-medium text-sm mb-0.5">Comprendre</div>
-                            <div class="text-xs text-ink-soft">Vos besoins, vos utilisateurs et vos objectifs.</div>
-                        </div>
-                    </div>
+                    <p>
+                        Un beau site ne suffit pas : il doit aussi travailler pour vous.
+                        Il présente clairement votre activité, rassure vos visiteurs,
+                        leur facilite la navigation et les amène à vous contacter.
+                        Au-delà de son apparence, votre site internet doit occuper
+                        une véritable place dans votre stratégie de communication
+                        et contribuer au développement de votre entreprise.
+                    </p>
 
-                    <div class="flex gap-3">
-                        <span class="w-8 h-8 rounded-full bg-pine text-white text-xs flex items-center justify-center flex-shrink-0"></span>
-                        <div>
-                            <div class="font-medium text-sm mb-0.5">Concevoir</div>
-                            <div class="text-xs text-ink-soft">Une expérience claire, moderne et adaptée.</div>
-                        </div>
-                    </div>
+                    <h3 class="font-display text-2xl text-[#172824] pt-3">
+                        Comprendre avant de concevoir.
+                    </h3>
 
-                    <div class="flex gap-3">
-                        <span class="w-8 h-8 rounded-full bg-terra-ink text-xs flex items-center justify-center flex-shrink-0"></span>
-                        <div>
-                            <div class="font-medium text-sm mb-0.5">Développer</div>
-                            <div class="text-xs text-ink-soft">WordPress ou Symfony selon la nature du projet.</div>
-                        </div>
-                    </div>
+                    <p>
+                        Un projet web commence bien avant les premières maquettes.
+                        Comprendre votre métier, votre marché, votre positionnement
+                        et les attentes de vos clients permet de construire une
+                        stratégie digitale cohérente. Quels sont les besoins de vos
+                        visiteurs ? Quelles informations recherchent-ils ?
+                        Qu'est-ce qui les convaincra de vous faire confiance ?
+                        Ces questions orientent chaque décision de conception.
+                    </p>
 
-                    <div class="flex gap-3">
-                        <span class="w-8 h-8 rounded-full bg-bronze text-xs flex items-center justify-center flex-shrink-0"></span>
-                        <div>
-                            <div class="font-medium text-sm mb-0.5">Faire évoluer</div>
-                            <div class="text-xs text-ink-soft">Maintenance, contenu, SEO et évolutions futures.</div>
-                        </div>
-                    </div>
+                    <h3 class="font-display text-2xl text-[#172824] pt-3">
+                        Transformer l'attention en action.
+                    </h3>
+
+                    <p>
+                        Chaque page doit avoir une fonction, chaque information
+                        une place et chaque interaction une raison d'être.
+                        La hiérarchie visuelle, l'architecture de l'information
+                        et l'expérience utilisateur contribuent à construire
+                        un parcours de navigation intuitif. L'objectif est de
+                        réduire les hésitations, de faciliter la prise de décision
+                        et de transformer progressivement vos visiteurs en prospects
+                        qualifiés.
+                    </p>
+
+                    <h3 class="font-display text-2xl text-[#172824] pt-3">
+                        Être visible auprès des bonnes personnes.
+                    </h3>
+
+                    <p>
+                        Le référencement naturel ne consiste pas simplement
+                        à positionner un site sur quelques mots-clés.
+                        Il s'agit de comprendre les intentions de recherche
+                        de vos futurs clients, d'identifier leurs interrogations
+                        et de leur apporter des réponses pertinentes.
+                        La structure éditoriale de votre site doit ainsi
+                        concilier les attentes des internautes et les exigences
+                        des moteurs de recherche.
+                    </p>
+
+                    <p>
+                        Avec l'évolution des usages numériques et l'émergence
+                        des moteurs de recherche conversationnels, la qualité,
+                        la précision et la cohérence de vos contenus prennent
+                        une importance croissante. Votre visibilité repose aussi
+                        sur votre capacité à rendre votre expertise compréhensible
+                        et identifiable.
+                    </p>
+
+                    <h3 class="font-display text-2xl text-[#172824] pt-3">
+                        Construire aujourd'hui, anticiper demain.
+                    </h3>
+
+                    <p>
+                        Un site internet n'est jamais un projet figé.
+                        L'analyse du trafic, des comportements de navigation
+                        et des conversions permet d'identifier de nouvelles
+                        pistes d'amélioration. En tenant compte de l'évolution
+                        de votre marché et des attentes de vos clients,
+                        votre présence digitale devient un outil stratégique
+                        capable de soutenir durablement vos objectifs commerciaux.
+                    </p>
 
                 </div>
 
@@ -611,7 +728,235 @@ document.addEventListener('DOMContentLoaded', function () {
 
         </div>
 
-    </section>
+        {# =================================================
+           TRAJECTOIRE GRAPHIQUE — ORDINATEUR
+        ================================================= #}
+
+        <div class="hidden lg:block relative mt-20">
+
+            <svg viewBox="0 0 1100 340"
+                 class="w-full h-auto"
+                 aria-hidden="true">
+
+                <path
+                    d="M85 130
+                       C180 130 225 245 360 245
+                       S525 65 635 65
+                       S825 195 1000 195"
+                    fill="none"
+                    stroke="#C9653B"
+                    stroke-width="1.8"
+                />
+
+            </svg>
+
+            {# ÉTAPE 01 — COMPRENDRE #}
+
+            <div class="absolute left-[7.72%] top-[38.23%] -translate-x-1/2 -translate-y-1/2">
+
+                <div class="w-16 h-16 rounded-full border border-[#C9653B] bg-[#FBF8F3] p-1.5">
+
+                    <div class="w-full h-full rounded-full bg-[#C9653B] text-[#172824] flex items-center justify-center font-display text-xl">
+                        01
+                    </div>
+
+                </div>
+
+                <div class="absolute bottom-full left-0 mb-5 w-56">
+
+                    <h3 class="font-display text-2xl text-[#172824] mb-2">
+                        Comprendre
+                    </h3>
+
+                    <p class="text-sm text-ink-soft">
+                        Vos besoins, vos utilisateurs et vos objectifs.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {# ÉTAPE 02 — CONCEVOIR #}
+
+            <div class="absolute left-[32.72%] top-[72.05%] -translate-x-1/2 -translate-y-1/2">
+
+                <div class="w-16 h-16 rounded-full border border-[#00687A] bg-[#FBF8F3] p-1.5">
+
+                    <div class="w-full h-full rounded-full bg-[#00687A] text-white flex items-center justify-center font-display text-xl">
+                        02
+                    </div>
+
+                </div>
+
+                <div class="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-56 text-center">
+
+                    <h3 class="font-display text-2xl text-[#172824] mb-2">
+                        Concevoir
+                    </h3>
+
+                    <p class="text-sm text-ink-soft">
+                        Une expérience claire, moderne et adaptée.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {# ÉTAPE 03 — DÉVELOPPER #}
+
+            <div class="absolute left-[57.72%] top-[19.11%] -translate-x-1/2 -translate-y-1/2">
+
+                <div class="w-16 h-16 rounded-full border border-[#C9653B] bg-[#FBF8F3] p-1.5">
+
+                    <div class="w-full h-full rounded-full bg-[#C9653B] text-[#172824] flex items-center justify-center font-display text-xl">
+                        03
+                    </div>
+
+                </div>
+
+                <div class="absolute top-full left-1/2 -translate-x-1/2 mt-5 w-56 text-center">
+
+                    <h3 class="font-display text-2xl text-[#172824] mb-2">
+                        Développer
+                    </h3>
+
+                    <p class="text-sm text-ink-soft">
+                        WordPress ou Symfony selon la nature du projet.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {# ÉTAPE 04 — FAIRE ÉVOLUER #}
+
+            <div class="absolute left-[90.90%] top-[57.35%] -translate-x-1/2 -translate-y-1/2">
+
+                <div class="w-16 h-16 rounded-full border border-[#00687A] bg-[#FBF8F3] p-1.5">
+
+                    <div class="w-full h-full rounded-full bg-[#00687A] text-white flex items-center justify-center font-display text-xl">
+                        04
+                    </div>
+
+                </div>
+
+                <div class="absolute top-full right-0 mt-5 w-48 text-right">
+
+                    <h3 class="font-display text-2xl text-[#172824] mb-2">
+                        Faire évoluer
+                    </h3>
+
+                    <p class="text-sm text-ink-soft">
+                        Maintenance, contenu, SEO et évolutions futures.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {# =================================================
+           TRAJECTOIRE VERTICALE — MOBILE ET TABLETTE
+        ================================================= #}
+
+        <div class="lg:hidden mt-12 relative">
+
+            <div class="absolute left-6 top-6 bottom-12 w-px bg-[#C9653B]/50"></div>
+
+            {% set etapes = [
+                {
+                    numero: '01',
+                    titre: 'Comprendre',
+                    texte: 'Vos besoins, vos utilisateurs et vos objectifs.',
+                    couleur: '#C9653B',
+                    texteCouleur: '#172824'
+                },
+                {
+                    numero: '02',
+                    titre: 'Concevoir',
+                    texte: 'Une expérience claire, moderne et adaptée.',
+                    couleur: '#00687A',
+                    texteCouleur: '#FFFFFF'
+                },
+                {
+                    numero: '03',
+                    titre: 'Développer',
+                    texte: 'WordPress ou Symfony selon la nature du projet.',
+                    couleur: '#C9653B',
+                    texteCouleur: '#172824'
+                },
+                {
+                    numero: '04',
+                    titre: 'Faire évoluer',
+                    texte: 'Maintenance, contenu, SEO et évolutions futures.',
+                    couleur: '#00687A',
+                    texteCouleur: '#FFFFFF'
+                }
+            ] %}
+
+            <div class="space-y-9">
+
+                {% for etape in etapes %}
+
+                    <div class="relative flex items-start gap-5">
+
+                        <div class="relative z-10 w-12 h-12 shrink-0 rounded-full bg-[#FBF8F3] border p-1"
+                             style="border-color: {{ etape.couleur }}">
+
+                            <div class="w-full h-full rounded-full flex items-center justify-center font-display text-base"
+                                 style="background-color: {{ etape.couleur }}; color: {{ etape.texteCouleur }}">
+
+                                {{ etape.numero }}
+
+                            </div>
+
+                        </div>
+
+                        <div class="pt-1">
+
+                            <h3 class="font-display text-2xl text-[#172824] mb-2">
+                                {{ etape.titre }}
+                            </h3>
+
+                            <p class="text-sm text-ink-soft leading-relaxed">
+                                {{ etape.texte }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        {# =================================================
+           APPEL À L'ACTION
+        ================================================= #}
+
+        <div class="mt-14 lg:mt-24">
+
+            <a href="{{ path('app_contact') }}"
+               class="group inline-flex items-center gap-8 rounded-full bg-[#00687A] text-white px-7 py-4 text-sm font-semibold transition-colors duration-300 hover:bg-[#005966]">
+
+                Parlons de votre projet
+
+                <span aria-hidden="true"
+                      class="text-xl transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                    ↗
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
 
 
     {# =========================================================

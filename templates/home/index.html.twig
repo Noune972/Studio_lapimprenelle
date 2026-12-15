@@ -336,111 +336,111 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 {# =========================================================
-   COCON ORBITAL — SIGNATURE STUDIO TEMPO
+   ÉCRIN DE PÉTALES — SIGNATURE STUDIO TEMPO
 ========================================================= #}
 
-<div class="absolute -inset-x-5 -inset-y-8
-            sm:-inset-x-8 sm:-inset-y-10
-            lg:-left-12 lg:-right-40
-            lg:-top-14 lg:-bottom-14
+<div class="absolute
+            -inset-x-6 -inset-y-10
+            sm:-inset-x-10 sm:-inset-y-12
+            lg:-left-20 lg:-right-40
+            lg:-top-16 lg:-bottom-16
             pointer-events-none z-0 overflow-visible"
      aria-hidden="true">
 
     <svg class="absolute inset-0 w-full h-full overflow-visible"
-         viewBox="0 0 440 540"
+         viewBox="0 0 440 560"
          fill="none"
          xmlns="http://www.w3.org/2000/svg"
          preserveAspectRatio="none">
 
-        {# HALO BLEU PÉTROLE TRÈS DOUX #}
+        {# PÉTALE GAUCHE — DOUCEUR #}
 
-        <ellipse
-            cx="220"
-            cy="270"
-            rx="205"
-            ry="245"
+        <path
+            d="M225 540
+               C65 515 -10 380 35 235
+               C65 135 145 65 235 15
+               C145 180 140 380 315 510
+               Q270 550 225 540Z"
             fill="#00687A"
-            opacity=".055"
+            opacity=".16"
         />
 
-        {# COURBES ORBITALES ENVELOPPANTES #}
+        {# GRAND PÉTALE DROIT — ENVELOPPEMENT #}
 
-        {% for i in 0..14 %}
+        <path
+            d="M185 525
+               C350 570 440 440 430 280
+               C425 145 345 45 235 10
+               C345 145 365 325 275 440
+               Q235 495 185 525Z"
+            fill="#00687A"
+            opacity=".23"
+        />
 
-            <ellipse
-                cx="220"
-                cy="270"
+        {# PÉTALE SECONDAIRE — PROFONDEUR #}
 
-                rx="{{ 145 + i * 4.5 }}"
-                ry="{{ 255 - i * 3.5 }}"
+        <path
+            d="M260 535
+               C420 490 465 325 395 185
+               C365 115 320 75 275 45
+               C370 210 345 425 260 535Z"
+            fill="#00687A"
+            opacity=".35"
+        />
 
-                transform="rotate({{ -32 + i * 4.5 }} 220 270)"
+        {# PÉTALE INFÉRIEUR — SOUTIEN #}
+
+        <path
+            d="M25 350
+               C30 475 155 550 330 505
+               C240 565 95 570 35 465
+               Q5 410 25 350Z"
+            fill="#00687A"
+            opacity=".65"
+        />
+
+        {# COURBES FINES INSPIRÉES DE LA ROSACE #}
+
+        {% for i in 0..5 %}
+
+            <path
+                d="M{{ 235 + i * 10 }} {{ 15 + i * 7 }}
+
+                   C{{ 440 + i * 3 }} {{ 65 + i * 10 }}
+                    {{ 475 - i * 7 }} {{ 380 + i * 4 }}
+                    {{ 260 - i * 14 }} {{ 550 - i * 5 }}"
 
                 stroke="#00687A"
-
-                stroke-width="{{ i % 5 == 0 ? '1.6' : '0.85' }}"
-
-                opacity="{{ 0.35 + i * 0.035 }}"
-
+                stroke-width="{{ i == 0 ? '1.5' : '0.85' }}"
+                stroke-linecap="round"
+                opacity="{{ 0.75 - i * 0.065 }}"
                 vector-effect="non-scaling-stroke"
             />
 
         {% endfor %}
 
-        {# ORBITE EXTÉRIEURE #}
+        {# COURBE EXTÉRIEURE GAUCHE #}
 
-        <ellipse
-            cx="220"
-            cy="270"
-            rx="215"
-            ry="255"
+        <path
+            d="M18 315
+               C-25 455 125 590 340 520"
             stroke="#00687A"
-            stroke-width=".8"
-            opacity=".3"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            opacity=".65"
             vector-effect="non-scaling-stroke"
         />
 
-        {# PONCTUATIONS BLEU PÉTROLE #}
+        {# COURBE INTÉRIEURE GAUCHE #}
 
-        <circle
-            cx="408"
-            cy="145"
-            r="8"
-            fill="#00687A"
-        />
-
-        <circle
-            cx="390"
-            cy="405"
-            r="5"
-            fill="#00687A"
-            opacity=".65"
-        />
-
-        <circle
-            cx="55"
-            cy="105"
-            r="4"
-            fill="#00687A"
-            opacity=".5"
-        />
-
-        {# UNIQUE TOUCHE TERRACOTTA #}
-
-        <circle
-            cx="315"
-            cy="510"
-            r="5"
-            fill="#C9653B"
-        />
-
-        <circle
-            cx="315"
-            cy="510"
-            r="12"
+        <path
+            d="M40 345
+               C25 465 150 550 310 520"
             stroke="#00687A"
             stroke-width=".8"
-            opacity=".6"
+            stroke-linecap="round"
+            opacity=".4"
+            vector-effect="non-scaling-stroke"
         />
 
     </svg>

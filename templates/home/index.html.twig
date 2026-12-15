@@ -988,140 +988,271 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
 
 
-            {# CARROUSEL #}
-            <div id="services-carousel" role="region" aria-label="Mes services" tabindex="0">
+           
+{# CARROUSEL #}
 
-                {# SITE VITRINE #}
-                <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-8 shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
-                    <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
-                        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="2.5" y="3.5" width="19" height="17" rx="2"/>
-                            <path d="M2.5 8h19"/>
-                            <circle cx="6" cy="5.8" r=".6" fill="currentColor" stroke="none"/>
-                            <circle cx="8.5" cy="5.8" r=".6" fill="currentColor" stroke="none"/>
-                            <path d="M6 12h7"/><path d="M6 15h12"/><path d="M6 18h9"/>
-                        </svg>
-                    </div>
-                    <h3 class="mb-4 font-display text-[24px] leading-snug text-[#172824]">Création de site vitrine et One Page</h3>
-                    <p class="mb-7 text-[15px] leading-7 svc-text">
-                        Un site vitrine ou une one page pour présenter votre activité,
-                        vos services et votre savoir-faire, et donner envie à vos futurs
-                        clients de vous contacter. Le design est personnalisé, lisible
-                        sur mobile et optimisé dès le départ pour le référencement naturel.
-                    </p>
-                    <div class="mt-auto flex flex-wrap gap-2">
-                        {% for tag in ['WordPress', 'Site vitrine', 'One Page', 'Responsive'] %}
-                            <span class="rounded-full bg-[#fae9e1] px-3 py-2 svc-tag font-semibold uppercase tracking-wider text-[#263633]">{{ tag }}</span>
-                        {% endfor %}
-                    </div>
-                    <a href="{{ path('app_tarifs') }}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
-                        Voir mes tarifs de création de site <span aria-hidden="true">↗</span>
-                    </a>
-                </article>
+<div id="services-carousel" role="region" aria-label="Mes services" tabindex="0">
 
-                {# E-COMMERCE #}
-                <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-8 shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
-                    <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#fae4da] text-2xl text-[#d67c5d]" aria-hidden="true">🛒</div>
-                    <h3 class="mb-4 font-display text-[24px] leading-snug text-[#172824]">Création de boutique en ligne</h3>
-                    <p class="mb-7 text-[15px] leading-7 svc-text">
-                        Une boutique en ligne WooCommerce pour vendre vos produits ou
-                        vos services sur internet : catalogue, panier, paiement sécurisé,
-                        gestion des stocks et des livraisons. Chaque fiche produit est
-                        pensée pour rassurer vos clients et se positionner sur Google.
-                    </p>
-                    <div class="mt-auto flex flex-wrap gap-2">
-                        {% for tag in ['WooCommerce', 'E-commerce', 'Paiement sécurisé', 'SEO'] %}
-                            <span class="rounded-full bg-[#fae9e1] px-3 py-2 svc-tag font-semibold uppercase tracking-wider text-[#263633]">{{ tag }}</span>
-                        {% endfor %}
-                    </div>
-                    <a href="{{ path('app_tarifs') }}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
-                        Voir mes tarifs de boutique en ligne <span aria-hidden="true">↗</span>
-                    </a>
-                </article>
+    {# SITE VITRINE #}
 
-                {# SYMFONY #}
-                <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-8 shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
-                    <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#e5ebe7] font-mono text-xl text-[#172824]" aria-hidden="true">&lt;/&gt;</div>
-                    <h3 class="mb-4 font-display text-[24px] leading-snug text-[#172824]">Développement web sur mesure</h3>
-                    <p class="mb-7 text-[15px] leading-7 svc-text">
-                        Quand un CMS classique ne suffit plus, je développe avec Symfony
-                        des sites et des applications web sur mesure : espace client,
-                        outil de gestion, plateforme métier, connexion à vos outils par
-                        API. Une solution sécurisée et évolutive, construite autour de
-                        votre façon de travailler.
-                    </p>
-                    <div class="mt-auto flex flex-wrap gap-2">
-                        {% for tag in ['Symfony', 'Application web', 'Sur mesure', 'API'] %}
-                            <span class="rounded-full bg-[#fae9e1] px-3 py-2 svc-tag font-semibold uppercase tracking-wider text-[#263633]">{{ tag }}</span>
-                        {% endfor %}
-                    </div>
-                    {# Maillage interne vers la page Symfony Toulouse #}
-                    <a href="{{ path('app_developpement_symfony_toulouse') }}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
-                        Découvrir le développement d'applications Symfony à Toulouse <span aria-hidden="true">↗</span>
-                    </a>
-                </article>
+    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-10 lg:min-h-[580px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
-                {# REFONTE #}
-                <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-8 shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
-                    <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#fae4da] text-3xl text-[#d67c5d]" aria-hidden="true">↻</div>
-                    <h3 class="mb-4 font-display text-[24px] leading-snug text-[#172824]">Refonte de site internet</h3>
-                    <p class="mb-7 text-[15px] leading-7 svc-text">
-                        Votre site est vieillissant, lent ou ne vous ressemble plus ?
-                        Une refonte permet de moderniser le webdesign, d'améliorer
-                        l'ergonomie et la vitesse, et de repartir sur de bonnes bases
-                        pour le référencement. Je commence par un audit de l'existant,
-                        puis je soigne la migration des pages et des redirections pour
-                        ne pas perdre le positionnement que vous avez déjà acquis.
-                    </p>
-                    <div class="mt-auto flex flex-wrap gap-2">
-                        {% for tag in ['Refonte de site', 'Webdesign', 'Ergonomie', 'SEO'] %}
-                            <span class="rounded-full bg-[#fae9e1] px-3 py-2 svc-tag font-semibold uppercase tracking-wider text-[#263633]">{{ tag }}</span>
-                        {% endfor %}
-                    </div>
-                </article>
+        <div class="mb-6 lg:mb-8 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
 
-                {# RÉDACTION WEB & SEO #}
-                <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-8 shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
-                    <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
-                        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/>
-                            <path d="M13.5 6.5l3 3"/>
-                        </svg>
-                    </div>
-                    <h3 class="mb-4 font-display text-[24px] leading-snug text-[#172824]">Rédaction web et SEO</h3>
-                    <p class="mb-7 text-[15px] leading-7 svc-text">
-                        J'écris des textes clairs, utiles à vos visiteurs et optimisés pour Google
-                        (tout cela est inclus dans la création de site et d'applis). Je fais également
-                        l'optimisation technique. Un référencement naturel pensé dans la durée,
-                        pour gagner en visibilité locale.
-                    </p>
-                    <div class="mt-auto flex flex-wrap gap-2">
-                        {% for tag in ['Rédaction web SEO', 'Référencement naturel', 'Blog', 'SEO local'] %}
-                            <span class="rounded-full bg-[#fae9e1] px-3 py-2 svc-tag font-semibold uppercase tracking-wider text-[#263633]">{{ tag }}</span>
-                        {% endfor %}
-                    </div>
-                </article>
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 
-                {# MAINTENANCE WORDPRESS #}
-                <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-8 shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
-                    <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
-                        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.5 17.2a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.1-.5-.5-2.1 2.4-2.4z"/>
-                        </svg>
-                    </div>
-                    <h3 class="mb-4 font-display text-[24px] leading-snug text-[#172824]">Maintenance WordPress</h3>
-                    <p class="mb-7 text-[15px] leading-7 svc-text">
-                        Un site WordPress se met à jour, se sauvegarde et se surveille.
-                        Je m'en occupe pour vous : mises à jour du site, du thème et des
-                        extensions, sauvegardes, sécurité, suivi des performances et petites
-                        modifications de contenu. Vous évitez les pannes, les failles et les
-                        mauvaises surprises, et vous gardez un site rapide et fiable.
-                    </p>
-                    <div class="mt-auto flex flex-wrap gap-2">
-                        {% for tag in ['Maintenance WordPress', 'Mises à jour', 'Sécurité', 'Sauvegardes'] %}
-                            <span class="rounded-full bg-[#fae9e1] px-3 py-2 svc-tag font-semibold uppercase tracking-wider text-[#263633]">{{ tag }}</span>
-                        {% endfor %}
-                    </div>
+                <rect x="2.5" y="3.5" width="19" height="17" rx="2"/>
+                <path d="M2.5 8h19"/>
+                <circle cx="6" cy="5.8" r=".6" fill="currentColor" stroke="none"/>
+                <circle cx="8.5" cy="5.8" r=".6" fill="currentColor" stroke="none"/>
+                <path d="M6 12h7"/>
+                <path d="M6 15h12"/>
+                <path d="M6 18h9"/>
+
+            </svg>
+
+        </div>
+
+        <h3 class="mb-4 lg:mb-6 font-display text-[24px] leading-snug text-[#172824]">
+            Création de site vitrine et One Page
+        </h3>
+
+        <p class="mb-7 lg:mb-10 text-[15px] leading-7 lg:leading-8 svc-text">
+            Un site vitrine ou une one page pour présenter votre activité,
+            vos services et votre savoir-faire, et donner envie à vos futurs
+            clients de vous contacter. Le design est personnalisé, lisible
+            sur mobile et optimisé dès le départ pour le référencement naturel.
+        </p>
+
+        <div class="mt-auto flex flex-wrap gap-2">
+
+            {% for tag in ['WordPress', 'Site vitrine', 'One Page', 'Responsive'] %}
+
+                <span class="rounded-full bg-[#fae9e1] px-3 py-2 svc-tag font-semibold uppercase tracking-wider text-[#263633]">
+                    {{ tag }}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+        <a href="{{ path('app_tarifs') }}"
+           class="mt-6 inline-flex items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
+
+            Voir mes tarifs de création de site
+            <span aria-hidden="true">↗</span>
+
+        </a>
+
+    </article>
+
+
+    {# E-COMMERCE #}
+
+    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-10 lg:min-h-[580px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+
+        <div class="mb-6 lg:mb-8 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#fae4da] text-2xl text-[#d67c5d]" aria-hidden="true">
+            🛒
+        </div>
+
+        <h3 class="mb-4 lg:mb-6 font-display text-[24px] leading-snug text-[#172824]">
+            Création de boutique en ligne
+        </h3>
+
+        <p class="mb-7 lg:mb-10 text-[15px] leading-7 lg:leading-8 svc-text">
+            Une boutique en ligne WooCommerce pour vendre vos produits ou
+            vos services sur internet : catalogue, panier, paiement sécurisé,
+            gestion des stocks et des livraisons. Chaque fiche produit est
+            pensée pour rassurer vos clients et se positionner sur Google.
+        </p>
+
+        <div class="mt-auto flex flex-wrap gap-2">
+
+            {% for tag in ['WooCommerce', 'E-commerce', 'Paiement sécurisé', 'SEO'] %}
+
+                <span class="rounded-full bg-[#fae9e1] px-3 py-2 svc-tag font-semibold uppercase tracking-wider text-[#263633]">
+                    {{ tag }}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+        <a href="{{ path('app_tarifs') }}"
+           class="mt-6 inline-flex items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
+
+            Voir mes tarifs de boutique en ligne
+            <span aria-hidden="true">↗</span>
+
+        </a>
+
+    </article>
+
+
+    {# SYMFONY #}
+
+    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-10 lg:min-h-[580px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+
+        <div class="mb-6 lg:mb-8 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#e5ebe7] font-mono text-xl text-[#172824]" aria-hidden="true">
+            &lt;/&gt;
+        </div>
+
+        <h3 class="mb-4 lg:mb-6 font-display text-[24px] leading-snug text-[#172824]">
+            Développement web sur mesure
+        </h3>
+
+        <p class="mb-7 lg:mb-10 text-[15px] leading-7 lg:leading-8 svc-text">
+            Quand un CMS classique ne suffit plus, je développe avec Symfony
+            des sites et des applications web sur mesure : espace client,
+            outil de gestion, plateforme métier, connexion à vos outils par
+            API. Une solution sécurisée et évolutive, construite autour de
+            votre façon de travailler.
+        </p>
+
+        <div class="mt-auto flex flex-wrap gap-2">
+
+            {% for tag in ['Symfony', 'Application web', 'Sur mesure', 'API'] %}
+
+                <span class="rounded-full bg-[#fae9e1] px-3 py-2 svc-tag font-semibold uppercase tracking-wider text-[#263633]">
+                    {{ tag }}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+        {# Maillage interne vers la page Symfony Toulouse #}
+
+        <a href="{{ path('app_developpement_symfony_toulouse') }}"
+           class="mt-6 inline-flex items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
+
+            Découvrir le développement d'applications Symfony à Toulouse
+            <span aria-hidden="true">↗</span>
+
+        </a>
+
+    </article>
+
+
+    {# REFONTE #}
+
+    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-10 lg:min-h-[580px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+
+        <div class="mb-6 lg:mb-8 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#fae4da] text-3xl text-[#d67c5d]" aria-hidden="true">
+            ↻
+        </div>
+
+        <h3 class="mb-4 lg:mb-6 font-display text-[24px] leading-snug text-[#172824]">
+            Refonte de site internet
+        </h3>
+
+        <p class="mb-7 lg:mb-10 text-[15px] leading-7 lg:leading-8 svc-text">
+            Votre site est vieillissant, lent ou ne vous ressemble plus ?
+            Une refonte permet de moderniser le webdesign, d'améliorer
+            l'ergonomie et la vitesse, et de repartir sur de bonnes bases
+            pour le référencement. Je commence par un audit de l'existant,
+            puis je soigne la migration des pages et des redirections pour
+            ne pas perdre le positionnement que vous avez déjà acquis.
+        </p>
+
+        <div class="mt-auto flex flex-wrap gap-2">
+
+            {% for tag in ['Refonte de site', 'Webdesign', 'Ergonomie', 'SEO'] %}
+
+                <span class="rounded-full bg-[#fae9e1] px-3 py-2 svc-tag font-semibold uppercase tracking-wider text-[#263633]">
+                    {{ tag }}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+    </article>
+
+
+    {# RÉDACTION WEB & SEO #}
+
+    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-10 lg:min-h-[580px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+
+        <div class="mb-6 lg:mb-8 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
+
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/>
+                <path d="M13.5 6.5l3 3"/>
+
+            </svg>
+
+        </div>
+
+        <h3 class="mb-4 lg:mb-6 font-display text-[24px] leading-snug text-[#172824]">
+            Rédaction web et SEO
+        </h3>
+
+        <p class="mb-7 lg:mb-10 text-[15px] leading-7 lg:leading-8 svc-text">
+            J'écris des textes clairs, utiles à vos visiteurs et optimisés pour Google
+            (tout cela est inclus dans la création de site et d'applis). Je fais également
+            l'optimisation technique. Un référencement naturel pensé dans la durée,
+            pour gagner en visibilité locale.
+        </p>
+
+        <div class="mt-auto flex flex-wrap gap-2">
+
+            {% for tag in ['Rédaction web SEO', 'Référencement naturel', 'Blog', 'SEO local'] %}
+
+                <span class="rounded-full bg-[#fae9e1] px-3 py-2 svc-tag font-semibold uppercase tracking-wider text-[#263633]">
+                    {{ tag }}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+    </article>
+
+
+    {# MAINTENANCE WORDPRESS #}
+
+    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-10 lg:min-h-[580px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+
+        <div class="mb-6 lg:mb-8 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
+
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.5 17.2a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.1-.5-.5-2.1 2.4-2.4z"/>
+
+            </svg>
+
+        </div>
+
+        <h3 class="mb-4 lg:mb-6 font-display text-[24px] leading-snug text-[#172824]">
+            Maintenance WordPress
+        </h3>
+
+        <p class="mb-7 lg:mb-10 text-[15px] leading-7 lg:leading-8 svc-text">
+            Un site WordPress se met à jour, se sauvegarde et se surveille.
+            Je m'en occupe pour vous : mises à jour du site, du thème et des
+            extensions, sauvegardes, sécurité, suivi des performances et petites
+            modifications de contenu. Vous évitez les pannes, les failles et les
+            mauvaises surprises, et vous gardez un site rapide et fiable.
+        </p>
+
+        <div class="mt-auto flex flex-wrap gap-2">
+
+            {% for tag in ['Maintenance WordPress', 'Mises à jour', 'Sécurité', 'Sauvegardes'] %}
+
+                <span class="rounded-full bg-[#fae9e1] px-3 py-2 svc-tag font-semibold uppercase tracking-wider text-[#263633]">
+                    {{ tag }}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+    </article>
+
+</div>
+
                      
                     
 

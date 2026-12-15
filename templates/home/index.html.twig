@@ -727,142 +727,106 @@ document.addEventListener('DOMContentLoaded', function () {
 
 </div>
 
+{# =================================================
+   COLONNE GAUCHE — FRISE ET CONTACT
+================================================= #}
 
-                {# =================================================
-                   COLONNE GAUCHE — FRISE ET CONTACT
-                ================================================= #}
+<div class="lg:col-start-1 lg:row-start-2 lg:pt-12">
 
-                <div class="lg:col-start-1 lg:row-start-2 lg:pt-12">
+    {# FRISE VERTICALE SINUEUSE RESPONSIVE #}
 
-                    {# FRISE VERTICALE SINUEUSE #}
+    <div class="relative w-full max-w-[360px] mr-auto">
 
-                    <div class="relative max-w-[360px] mx-auto lg:mx-0">
+        {# COURBE TERRACOTTA — MOBILE #}
 
-                        {# COURBE TERRACOTTA #}
+        <svg class="lg:hidden absolute top-0 left-0 w-[130px] h-[560px] pointer-events-none"
+             viewBox="0 0 130 560"
+             aria-hidden="true">
 
-                        <svg viewBox="0 0 340 560"
-                             class="absolute inset-0 w-full h-full pointer-events-none"
-                             preserveAspectRatio="none"
-                             aria-hidden="true">
+            <path
+                d="M30 38
+                   C30 108 80 108 80 178
+                   S30 248 30 318
+                   S80 388 80 458"
+                fill="none"
+                stroke="#C9653B"
+                stroke-width="1.6"
+            />
 
-                            <path
-                                d="M30 35
-                                   C30 105 100 105 100 175
-                                   S30 245 30 315
-                                   S100 385 100 455"
-                                fill="none"
-                                stroke="#C9653B"
-                                stroke-width="1.6"
-                                vector-effect="non-scaling-stroke"
-                            />
+        </svg>
 
-                        </svg>
+        {# COURBE TERRACOTTA — DESKTOP #}
 
-                        {# ÉTAPE 01 #}
+        <svg class="hidden lg:block absolute top-0 left-0 w-[130px] h-[800px] pointer-events-none"
+             viewBox="0 0 130 800"
+             aria-hidden="true">
 
-                        <div class="relative min-h-[140px] flex items-start gap-4 pt-2">
+            <path
+                d="M30 38
+                   C30 138 80 138 80 238
+                   S30 338 30 438
+                   S80 538 80 638"
+                fill="none"
+                stroke="#C9653B"
+                stroke-width="1.6"
+            />
 
-                            <div class="relative z-10 w-[60px] h-[60px] shrink-0 rounded-full border border-[#00687A] bg-[#FBF8F3] p-1.5">
+        </svg>
 
-                                <div class="w-full h-full rounded-full bg-[#00687A] text-white flex items-center justify-center font-display text-xl">
-                                    01
-                                </div>
+        {% set etapes = [
+            {
+                numero: '01',
+                titre: 'Comprendre',
+                texte: 'Vos besoins, vos utilisateurs et vos objectifs.'
+            },
+            {
+                numero: '02',
+                titre: 'Concevoir',
+                texte: 'Une expérience claire, moderne et adaptée.'
+            },
+            {
+                numero: '03',
+                titre: 'Développer',
+                texte: 'WordPress ou Symfony selon la nature du projet.'
+            },
+            {
+                numero: '04',
+                titre: 'Faire évoluer',
+                texte: 'Maintenance, contenu, SEO et évolutions futures.'
+            }
+        ] %}
 
-                            </div>
+        {% for etape in etapes %}
 
-                            <div class="pt-1">
+            <div class="relative h-[140px] lg:h-[200px] flex items-start gap-4 pt-2 {{ loop.index is even ? 'pl-[50px]' : 'pl-0' }}">
 
-                                <h3 class="font-display text-xl text-[#172824] mb-2">
-                                    Comprendre
-                                </h3>
+                <div class="relative z-10 w-[60px] h-[60px] shrink-0 rounded-full border border-[#00687A] bg-[#FBF8F3] p-1.5">
 
-                                <p class="text-sm text-ink-soft leading-relaxed">
-                                    Vos besoins, vos utilisateurs et vos objectifs.
-                                </p>
+                    <div class="w-full h-full rounded-full bg-[#00687A] text-white flex items-center justify-center font-display text-xl">
 
-                            </div>
-
-                        </div>
-
-                        {# ÉTAPE 02 #}
-
-                        <div class="relative min-h-[140px] flex items-start gap-4 pt-2 pl-[20.588%]">
-
-                            <div class="relative z-10 w-[60px] h-[60px] shrink-0 rounded-full border border-[#00687A] bg-[#FBF8F3] p-1.5">
-
-                                <div class="w-full h-full rounded-full bg-[#00687A] text-white flex items-center justify-center font-display text-xl">
-                                    02
-                                </div>
-
-                            </div>
-
-                            <div class="pt-1">
-
-                                <h3 class="font-display text-xl text-[#172824] mb-2">
-                                    Concevoir
-                                </h3>
-
-                                <p class="text-sm text-ink-soft leading-relaxed">
-                                    Une expérience claire, moderne et adaptée.
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                        {# ÉTAPE 03 #}
-
-                        <div class="relative min-h-[140px] flex items-start gap-4 pt-2">
-
-                            <div class="relative z-10 w-[60px] h-[60px] shrink-0 rounded-full border border-[#00687A] bg-[#FBF8F3] p-1.5">
-
-                                <div class="w-full h-full rounded-full bg-[#00687A] text-white flex items-center justify-center font-display text-xl">
-                                    03
-                                </div>
-
-                            </div>
-
-                            <div class="pt-1">
-
-                                <h3 class="font-display text-xl text-[#172824] mb-2">
-                                    Développer
-                                </h3>
-
-                                <p class="text-sm text-ink-soft leading-relaxed">
-                                    WordPress ou Symfony selon la nature du projet.
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                        {# ÉTAPE 04 #}
-
-                        <div class="relative min-h-[140px] flex items-start gap-4 pt-2 pl-[20.588%]">
-
-                            <div class="relative z-10 w-[60px] h-[60px] shrink-0 rounded-full border border-[#00687A] bg-[#FBF8F3] p-1.5">
-
-                                <div class="w-full h-full rounded-full bg-[#00687A] text-white flex items-center justify-center font-display text-xl">
-                                    04
-                                </div>
-
-                            </div>
-
-                            <div class="pt-1">
-
-                                <h3 class="font-display text-xl text-[#172824] mb-2">
-                                    Faire évoluer
-                                </h3>
-
-                                <p class="text-sm text-ink-soft leading-relaxed">
-                                    Maintenance, contenu, SEO et évolutions futures.
-                                </p>
-
-                            </div>
-
-                        </div>
+                        {{ etape.numero }}
 
                     </div>
+
+                </div>
+
+                <div class="pt-1 min-w-0">
+
+                    <h3 class="font-display text-xl text-[#172824] mb-2">
+                        {{ etape.titre }}
+                    </h3>
+
+                    <p class="text-sm text-ink-soft leading-relaxed">
+                        {{ etape.texte }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
 
                     {# APPEL À L'ACTION #}
 

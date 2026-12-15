@@ -989,13 +989,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
            
-{# CARROUSEL #}
+{# =========================================================
+   CARROUSEL DES SERVICES
+========================================================= #}
 
 <div id="services-carousel" role="region" aria-label="Mes services" tabindex="0">
 
     {# SITE VITRINE #}
 
-    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-10 lg:min-h-[580px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-8 lg:min-h-[460px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
         <div class="mb-6 lg:mb-8 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
 
@@ -1013,18 +1015,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
         </div>
 
-        <h3 class="mb-4 lg:mb-6 font-display text-[24px] leading-snug text-[#172824]">
+        <h3 class="mb-4 lg:mb-5 font-display text-[24px] lg:text-[28px] leading-snug text-[#172824]">
             Création de site vitrine et One Page
         </h3>
 
-        <p class="mb-7 lg:mb-10 text-[15px] leading-7 lg:leading-8 svc-text">
+        <p class="mb-7 text-[15px] leading-7 svc-text lg:text-base lg:leading-relaxed lg:text-ink-soft">
             Un site vitrine ou une one page pour présenter votre activité,
             vos services et votre savoir-faire, et donner envie à vos futurs
             clients de vous contacter. Le design est personnalisé, lisible
             sur mobile et optimisé dès le départ pour le référencement naturel.
         </p>
 
-        <div class="mt-auto flex flex-wrap gap-2">
+        <div class="mt-auto lg:mt-4 flex flex-wrap gap-2">
 
             {% for tag in ['WordPress', 'Site vitrine', 'One Page', 'Responsive'] %}
 
@@ -1046,27 +1048,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
     </article>
 
-
     {# E-COMMERCE #}
 
-    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-10 lg:min-h-[580px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-8 lg:min-h-[460px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
         <div class="mb-6 lg:mb-8 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#fae4da] text-2xl text-[#d67c5d]" aria-hidden="true">
             🛒
         </div>
 
-        <h3 class="mb-4 lg:mb-6 font-display text-[24px] leading-snug text-[#172824]">
+        <h3 class="mb-4 lg:mb-5 font-display text-[24px] lg:text-[28px] leading-snug text-[#172824]">
             Création de boutique en ligne
         </h3>
 
-        <p class="mb-7 lg:mb-10 text-[15px] leading-7 lg:leading-8 svc-text">
+        <p class="mb-7 text-[15px] leading-7 svc-text lg:text-base lg:leading-relaxed lg:text-ink-soft">
             Une boutique en ligne WooCommerce pour vendre vos produits ou
             vos services sur internet : catalogue, panier, paiement sécurisé,
             gestion des stocks et des livraisons. Chaque fiche produit est
             pensée pour rassurer vos clients et se positionner sur Google.
         </p>
 
-        <div class="mt-auto flex flex-wrap gap-2">
+        <div class="mt-auto lg:mt-4 flex flex-wrap gap-2">
 
             {% for tag in ['WooCommerce', 'E-commerce', 'Paiement sécurisé', 'SEO'] %}
 
@@ -1088,20 +1089,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
     </article>
 
-
     {# SYMFONY #}
 
-    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-10 lg:min-h-[580px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-8 lg:min-h-[460px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
         <div class="mb-6 lg:mb-8 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#e5ebe7] font-mono text-xl text-[#172824]" aria-hidden="true">
             &lt;/&gt;
         </div>
 
-        <h3 class="mb-4 lg:mb-6 font-display text-[24px] leading-snug text-[#172824]">
+        <h3 class="mb-4 lg:mb-5 font-display text-[24px] lg:text-[28px] leading-snug text-[#172824]">
             Développement web sur mesure
         </h3>
 
-        <p class="mb-7 lg:mb-10 text-[15px] leading-7 lg:leading-8 svc-text">
+        <p class="mb-7 text-[15px] leading-7 svc-text lg:text-base lg:leading-relaxed lg:text-ink-soft">
             Quand un CMS classique ne suffit plus, je développe avec Symfony
             des sites et des applications web sur mesure : espace client,
             outil de gestion, plateforme métier, connexion à vos outils par
@@ -1109,7 +1109,7 @@ document.addEventListener('DOMContentLoaded', function () {
             votre façon de travailler.
         </p>
 
-        <div class="mt-auto flex flex-wrap gap-2">
+        <div class="mt-auto lg:mt-4 flex flex-wrap gap-2">
 
             {% for tag in ['Symfony', 'Application web', 'Sur mesure', 'API'] %}
 
@@ -1121,8 +1121,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         </div>
 
-        {# Maillage interne vers la page Symfony Toulouse #}
-
         <a href="{{ path('app_developpement_symfony_toulouse') }}"
            class="mt-6 inline-flex items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
 
@@ -1133,20 +1131,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
     </article>
 
-
     {# REFONTE #}
 
-    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-10 lg:min-h-[580px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-8 lg:min-h-[460px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
         <div class="mb-6 lg:mb-8 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#fae4da] text-3xl text-[#d67c5d]" aria-hidden="true">
             ↻
         </div>
 
-        <h3 class="mb-4 lg:mb-6 font-display text-[24px] leading-snug text-[#172824]">
+        <h3 class="mb-4 lg:mb-5 font-display text-[24px] lg:text-[28px] leading-snug text-[#172824]">
             Refonte de site internet
         </h3>
 
-        <p class="mb-7 lg:mb-10 text-[15px] leading-7 lg:leading-8 svc-text">
+        <p class="mb-7 text-[15px] leading-7 svc-text lg:text-base lg:leading-relaxed lg:text-ink-soft">
             Votre site est vieillissant, lent ou ne vous ressemble plus ?
             Une refonte permet de moderniser le webdesign, d'améliorer
             l'ergonomie et la vitesse, et de repartir sur de bonnes bases
@@ -1155,7 +1152,7 @@ document.addEventListener('DOMContentLoaded', function () {
             ne pas perdre le positionnement que vous avez déjà acquis.
         </p>
 
-        <div class="mt-auto flex flex-wrap gap-2">
+        <div class="mt-auto lg:mt-4 flex flex-wrap gap-2">
 
             {% for tag in ['Refonte de site', 'Webdesign', 'Ergonomie', 'SEO'] %}
 
@@ -1169,10 +1166,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     </article>
 
+    {# RÉDACTION WEB ET SEO #}
 
-    {# RÉDACTION WEB & SEO #}
-
-    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-10 lg:min-h-[580px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-8 lg:min-h-[460px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
         <div class="mb-6 lg:mb-8 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
 
@@ -1185,18 +1181,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
         </div>
 
-        <h3 class="mb-4 lg:mb-6 font-display text-[24px] leading-snug text-[#172824]">
+        <h3 class="mb-4 lg:mb-5 font-display text-[24px] lg:text-[28px] leading-snug text-[#172824]">
             Rédaction web et SEO
         </h3>
 
-        <p class="mb-7 lg:mb-10 text-[15px] leading-7 lg:leading-8 svc-text">
+        <p class="mb-7 text-[15px] leading-7 svc-text lg:text-base lg:leading-relaxed lg:text-ink-soft">
             J'écris des textes clairs, utiles à vos visiteurs et optimisés pour Google
             (tout cela est inclus dans la création de site et d'applis). Je fais également
             l'optimisation technique. Un référencement naturel pensé dans la durée,
             pour gagner en visibilité locale.
         </p>
 
-        <div class="mt-auto flex flex-wrap gap-2">
+        <div class="mt-auto lg:mt-4 flex flex-wrap gap-2">
 
             {% for tag in ['Rédaction web SEO', 'Référencement naturel', 'Blog', 'SEO local'] %}
 
@@ -1210,10 +1206,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     </article>
 
-
     {# MAINTENANCE WORDPRESS #}
 
-    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-10 lg:min-h-[580px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+    <article class="group flex flex-col rounded-[26px] border border-[#E7DDD2] bg-white/70 p-7 lg:p-8 lg:min-h-[460px] shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
         <div class="mb-6 lg:mb-8 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
 
@@ -1225,11 +1220,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         </div>
 
-        <h3 class="mb-4 lg:mb-6 font-display text-[24px] leading-snug text-[#172824]">
+        <h3 class="mb-4 lg:mb-5 font-display text-[24px] lg:text-[28px] leading-snug text-[#172824]">
             Maintenance WordPress
         </h3>
 
-        <p class="mb-7 lg:mb-10 text-[15px] leading-7 lg:leading-8 svc-text">
+        <p class="mb-7 text-[15px] leading-7 svc-text lg:text-base lg:leading-relaxed lg:text-ink-soft">
             Un site WordPress se met à jour, se sauvegarde et se surveille.
             Je m'en occupe pour vous : mises à jour du site, du thème et des
             extensions, sauvegardes, sécurité, suivi des performances et petites
@@ -1237,7 +1232,7 @@ document.addEventListener('DOMContentLoaded', function () {
             mauvaises surprises, et vous gardez un site rapide et fiable.
         </p>
 
-        <div class="mt-auto flex flex-wrap gap-2">
+        <div class="mt-auto lg:mt-4 flex flex-wrap gap-2">
 
             {% for tag in ['Maintenance WordPress', 'Mises à jour', 'Sécurité', 'Sauvegardes'] %}
 
@@ -1252,7 +1247,6 @@ document.addEventListener('DOMContentLoaded', function () {
     </article>
 
 </div>
-
                      
                     
 

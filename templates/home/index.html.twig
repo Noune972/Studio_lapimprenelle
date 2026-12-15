@@ -334,131 +334,119 @@ document.addEventListener('DOMContentLoaded', function () {
 
             
 
+
 {# =========================================================
-   FRISE ALGORITHMIQUE — SIGNATURE STUDIO TEMPO
+   COCON ORBITAL — SIGNATURE STUDIO TEMPO
 ========================================================= #}
 
-{# VERSION DESKTOP #}
-
-<div class="hidden lg:block absolute -right-52 xl:-right-60 -top-14 w-[90%] h-[120%] pointer-events-none z-0 overflow-visible"
+<div class="absolute -inset-x-5 -inset-y-8
+            sm:-inset-x-8 sm:-inset-y-10
+            lg:-left-12 lg:-right-40
+            lg:-top-14 lg:-bottom-14
+            pointer-events-none z-0 overflow-visible"
      aria-hidden="true">
 
     <svg class="absolute inset-0 w-full h-full overflow-visible"
-         viewBox="0 0 380 720"
-         fill="none"
-         xmlns="http://www.w3.org/2000/svg"
-         preserveAspectRatio="xMidYMid meet">
-
-        {# RUBAN À DOUBLE TORSION #}
-
-        {% for i in 0..23 %}
-
-            <path
-                d="M{{ 35 + i * 8 }} 10
-
-                   C{{ 440 - i * 5 }} {{ -30 + i * 5 }}
-                    {{ 420 - i * 9 }} 180
-                    {{ 145 + i * 4 }} 255
-
-                   S{{ 30 + i * 8 }} 400
-                    {{ 215 + i * 3 }} 465
-
-                   S{{ 430 - i * 5 }} 660
-                    {{ 30 + i * 9 }} 710"
-
-                stroke="{{ i % 8 == 0 ? '#C9653B' : '#00687A' }}"
-
-                stroke-width="{{ i % 8 == 0 ? '1.8' : '1.1' }}"
-
-                opacity="{{ i % 8 == 0 ? '0.95' : '0.7' }}"
-
-                stroke-linecap="round"
-                vector-effect="non-scaling-stroke"
-            />
-
-        {% endfor %}
-
-        {# PONCTUATIONS GRAPHIQUES #}
-
-        <circle cx="315" cy="120" r="7"
-                fill="#C9653B"/>
-
-        <circle cx="315" cy="120" r="13"
-                stroke="#C9653B"
-                stroke-width="0.8"/>
-
-        <circle cx="230" cy="280" r="5"
-                fill="#00687A"/>
-
-        <circle cx="190" cy="395" r="4"
-                fill="#C9653B"/>
-
-        <circle cx="320" cy="560" r="9"
-                fill="#C9653B"/>
-
-        <circle cx="320" cy="560" r="17"
-                stroke="#C9653B"
-                stroke-width="0.8"/>
-
-        <circle cx="240" cy="680" r="5"
-                fill="#00687A"/>
-
-    </svg>
-
-</div>
-
-
-{# VERSION MOBILE ET TABLETTE #}
-
-<div class="lg:hidden absolute -bottom-16 -left-[5%] w-[110%] h-[180px] sm:h-[220px] pointer-events-none z-0 overflow-visible"
-     aria-hidden="true">
-
-    <svg class="w-full h-full overflow-visible"
-         viewBox="0 0 360 180"
+         viewBox="0 0 440 540"
          fill="none"
          xmlns="http://www.w3.org/2000/svg"
          preserveAspectRatio="none">
 
-        {% for i in 0..23 %}
+        {# HALO BLEU PÉTROLE TRÈS DOUX #}
 
-            <path
-                d="M0 {{ 15 + i * 4 }}
+        <ellipse
+            cx="220"
+            cy="270"
+            rx="205"
+            ry="245"
+            fill="#00687A"
+            opacity=".055"
+        />
 
-                   C85 {{ 180 - i * 3 }}
-                    110 {{ 20 + i * 4 }}
-                    180 {{ 90 + i * 2 }}
+        {# COURBES ORBITALES ENVELOPPANTES #}
 
-                   S280 {{ 180 - i * 3 }}
-                    360 {{ 10 + i * 4 }}"
+        {% for i in 0..14 %}
 
-                stroke="{{ i % 8 == 0 ? '#C9653B' : '#00687A' }}"
+            <ellipse
+                cx="220"
+                cy="270"
 
-                stroke-width="{{ i % 8 == 0 ? '1.6' : '0.85' }}"
+                rx="{{ 145 + i * 4.5 }}"
+                ry="{{ 255 - i * 3.5 }}"
 
-                opacity="{{ i % 8 == 0 ? '0.95' : '0.7' }}"
+                transform="rotate({{ -32 + i * 4.5 }} 220 270)"
 
-                stroke-linecap="round"
+                stroke="#00687A"
+
+                stroke-width="{{ i % 5 == 0 ? '1.6' : '0.85' }}"
+
+                opacity="{{ 0.35 + i * 0.035 }}"
+
                 vector-effect="non-scaling-stroke"
             />
 
         {% endfor %}
 
-        <circle cx="45" cy="105" r="5"
-                fill="#C9653B"/>
+        {# ORBITE EXTÉRIEURE #}
 
-        <circle cx="180" cy="125" r="4"
-                fill="#00687A"/>
+        <ellipse
+            cx="220"
+            cy="270"
+            rx="215"
+            ry="255"
+            stroke="#00687A"
+            stroke-width=".8"
+            opacity=".3"
+            vector-effect="non-scaling-stroke"
+        />
 
-        <circle cx="310" cy="115" r="7"
-                fill="#C9653B"/>
+        {# PONCTUATIONS BLEU PÉTROLE #}
 
-        <circle cx="310" cy="115" r="13"
-                stroke="#C9653B"
-                stroke-width="0.8"/>
+        <circle
+            cx="408"
+            cy="145"
+            r="8"
+            fill="#00687A"
+        />
+
+        <circle
+            cx="390"
+            cy="405"
+            r="5"
+            fill="#00687A"
+            opacity=".65"
+        />
+
+        <circle
+            cx="55"
+            cy="105"
+            r="4"
+            fill="#00687A"
+            opacity=".5"
+        />
+
+        {# UNIQUE TOUCHE TERRACOTTA #}
+
+        <circle
+            cx="315"
+            cy="510"
+            r="5"
+            fill="#C9653B"
+        />
+
+        <circle
+            cx="315"
+            cy="510"
+            r="12"
+            stroke="#00687A"
+            stroke-width=".8"
+            opacity=".6"
+        />
 
     </svg>
 
 </div>
+
 
 
             {# PHOTO #}

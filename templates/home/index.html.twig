@@ -333,37 +333,44 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="relative max-w-[500px] mx-auto rounded-[2rem] overflow-visible group">
 
             
+
 {# =========================================================
    FRISE ALGORITHMIQUE — SIGNATURE STUDIO TEMPO
 ========================================================= #}
 
-<div class="absolute -right-10 sm:-right-20 lg:-right-36 -top-4 lg:-top-8 w-[45%] sm:w-[50%] h-[112%] pointer-events-none z-0 overflow-visible"
+{# VERSION DESKTOP #}
+
+<div class="hidden lg:block absolute -right-52 xl:-right-60 -top-14 w-[90%] h-[120%] pointer-events-none z-0 overflow-visible"
      aria-hidden="true">
 
     <svg class="absolute inset-0 w-full h-full overflow-visible"
-         viewBox="0 0 260 620"
+         viewBox="0 0 380 720"
          fill="none"
          xmlns="http://www.w3.org/2000/svg"
-         preserveAspectRatio="xMidYMid meet"
-         aria-hidden="true">
+         preserveAspectRatio="xMidYMid meet">
 
-        {# COURBES ALGORITHMIQUES #}
+        {# RUBAN À DOUBLE TORSION #}
 
-        {% for i in 0..16 %}
+        {% for i in 0..23 %}
 
             <path
-                d="M{{ 65 + i * 7 }} 8
-                   C{{ 290 - i * 5 }} 100
-                    {{ -35 + i * 9 }} 180
-                    {{ 75 + i * 5 }} 300
-                   S{{ 285 - i * 6 }} 460
-                    {{ 55 + i * 8 }} 610"
+                d="M{{ 35 + i * 8 }} 10
 
-                stroke="{{ i == 8 ? '#C9653B' : '#00687A' }}"
+                   C{{ 440 - i * 5 }} {{ -30 + i * 5 }}
+                    {{ 420 - i * 9 }} 180
+                    {{ 145 + i * 4 }} 255
 
-                stroke-width="{{ i == 8 ? '1.8' : '0.85' }}"
+                   S{{ 30 + i * 8 }} 400
+                    {{ 215 + i * 3 }} 465
 
-                opacity="{{ i == 8 ? '1' : '0.55' }}"
+                   S{{ 430 - i * 5 }} 660
+                    {{ 30 + i * 9 }} 710"
+
+                stroke="{{ i % 8 == 0 ? '#C9653B' : '#00687A' }}"
+
+                stroke-width="{{ i % 8 == 0 ? '1.8' : '1.1' }}"
+
+                opacity="{{ i % 8 == 0 ? '0.95' : '0.7' }}"
 
                 stroke-linecap="round"
                 vector-effect="non-scaling-stroke"
@@ -373,29 +380,86 @@ document.addEventListener('DOMContentLoaded', function () {
 
         {# PONCTUATIONS GRAPHIQUES #}
 
-        <circle cx="188"
-                cy="115"
-                r="5"
+        <circle cx="315" cy="120" r="7"
                 fill="#C9653B"/>
 
-        <circle cx="115"
-                cy="285"
-                r="3.5"
+        <circle cx="315" cy="120" r="13"
+                stroke="#C9653B"
+                stroke-width="0.8"/>
+
+        <circle cx="230" cy="280" r="5"
                 fill="#00687A"/>
 
-        <circle cx="198"
-                cy="455"
-                r="4"
+        <circle cx="190" cy="395" r="4"
                 fill="#C9653B"/>
 
-        <circle cx="119"
-                cy="590"
-                r="3"
+        <circle cx="320" cy="560" r="9"
+                fill="#C9653B"/>
+
+        <circle cx="320" cy="560" r="17"
+                stroke="#C9653B"
+                stroke-width="0.8"/>
+
+        <circle cx="240" cy="680" r="5"
                 fill="#00687A"/>
 
     </svg>
 
 </div>
+
+
+{# VERSION MOBILE ET TABLETTE #}
+
+<div class="lg:hidden absolute -bottom-16 -left-[5%] w-[110%] h-[180px] sm:h-[220px] pointer-events-none z-0 overflow-visible"
+     aria-hidden="true">
+
+    <svg class="w-full h-full overflow-visible"
+         viewBox="0 0 360 180"
+         fill="none"
+         xmlns="http://www.w3.org/2000/svg"
+         preserveAspectRatio="none">
+
+        {% for i in 0..23 %}
+
+            <path
+                d="M0 {{ 15 + i * 4 }}
+
+                   C85 {{ 180 - i * 3 }}
+                    110 {{ 20 + i * 4 }}
+                    180 {{ 90 + i * 2 }}
+
+                   S280 {{ 180 - i * 3 }}
+                    360 {{ 10 + i * 4 }}"
+
+                stroke="{{ i % 8 == 0 ? '#C9653B' : '#00687A' }}"
+
+                stroke-width="{{ i % 8 == 0 ? '1.6' : '0.85' }}"
+
+                opacity="{{ i % 8 == 0 ? '0.95' : '0.7' }}"
+
+                stroke-linecap="round"
+                vector-effect="non-scaling-stroke"
+            />
+
+        {% endfor %}
+
+        <circle cx="45" cy="105" r="5"
+                fill="#C9653B"/>
+
+        <circle cx="180" cy="125" r="4"
+                fill="#00687A"/>
+
+        <circle cx="310" cy="115" r="7"
+                fill="#C9653B"/>
+
+        <circle cx="310" cy="115" r="13"
+                stroke="#C9653B"
+                stroke-width="0.8"/>
+
+    </svg>
+
+</div>
+
 
             {# PHOTO #}
             <div class="relative z-10 rounded-[2rem] overflow-hidden shadow-lg">

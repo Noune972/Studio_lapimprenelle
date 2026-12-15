@@ -325,148 +325,239 @@ document.addEventListener('DOMContentLoaded', function () {
 
     </div>
 
-   {# =====================================================
+  {# =====================================================
    COLONNE PHOTO
 ===================================================== #}
 
 <div class="relative min-w-0">
 
     <div class="relative isolate
-                max-w-[500px]
-                mx-auto
-                my-16 sm:my-20 lg:my-0
-                px-8 sm:px-12 lg:px-0
+                max-w-[500px] mx-auto
                 rounded-[2rem]
-                overflow-visible
-                group">
+                overflow-visible group">
+        
+{# =====================================================
+   FLEURS DE CODE — SIGNATURE STUDIO TEMPO
+===================================================== #}
 
-        {# =========================================================
-           SCULPTURE DE PAPIER — SIGNATURE STUDIO TEMPO
-        ========================================================= #}
-
-{# VERSION DESKTOP — INCHANGÉE #}
-
-<div class="hidden lg:block absolute
-            -left-16 -right-40
-            -top-14 -bottom-14
-            pointer-events-none z-0 overflow-visible"
+<div class="absolute
+            -right-10 sm:-right-16 lg:-right-40
+            -top-12 lg:-top-16
+            w-[55%] sm:w-[60%] lg:w-[70%]
+            h-[125%]
+            pointer-events-none
+            z-0 overflow-visible"
      aria-hidden="true">
 
     <svg class="absolute inset-0 w-full h-full overflow-visible"
-         viewBox="0 0 440 560"
+         viewBox="0 0 280 580"
          fill="none"
          xmlns="http://www.w3.org/2000/svg"
          preserveAspectRatio="none">
 
-        <path
-            d="M30 465
-               C-15 140 100 -45 290 35
-               C455 90 475 420 340 520
-               Q130 585 30 465Z"
-            fill="#C5DAD9"
-        />
+        {# TIGE PRINCIPALE ORGANIQUE #}
 
         <path
-            d="M43 465
-               C0 150 115 -25 305 55
-               C445 105 465 415 325 515
-               Q145 570 43 465Z"
-            fill="#A8C8CB"
+            d="M30 565
+               C240 510 160 410 210 310
+               S270 130 170 15"
+            stroke="#00687A"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            opacity=".7"
         />
 
-        <path
-            d="M56 465
-               C15 160 130 -5 320 75
-               C435 120 455 410 310 510
-               Q160 555 56 465Z"
-            fill="#80B1B8"
-        />
+        {# RAMIFICATION SECONDAIRE #}
 
         <path
-            d="M69 465
-               C30 170 145 15 335 95
-               C425 135 445 405 295 505
-               Q175 540 69 465Z"
-            fill="#4C929D"
+            d="M155 460
+               C260 420 270 340 230 280"
+            stroke="#00687A"
+            stroke-width="1"
+            stroke-linecap="round"
+            opacity=".45"
         />
 
-        <path
-            d="M82 465
-               C45 180 160 35 350 115
-               C415 150 435 400 280 500
-               Q190 525 82 465Z"
-            fill="#00687A"
-        />
+        {# FLEURS ALGORITHMIQUES #}
+
+        {% set flowers = [
+            {x: 185, y: 55, r: 42, color: '#00687A'},
+            {x: 228, y: 175, r: 56, color: '#43234F'},
+            {x: 207, y: 305, r: 43, color: '#00687A'},
+            {x: 235, y: 420, r: 35, color: '#00687A'},
+            {x: 140, y: 525, r: 38, color: '#00687A'}
+        ] %}
+
+        {% for flower in flowers %}
+
+            <g transform="translate({{ flower.x }} {{ flower.y }})">
+
+                {% for i in 0..11 %}
+
+                    <ellipse
+                        cx="0"
+                        cy="0"
+                        rx="{{ flower.r * 0.25 }}"
+                        ry="{{ flower.r }}"
+                        transform="rotate({{ i * 15 }})"
+                        stroke="{{ flower.color }}"
+                        stroke-width="1"
+                        opacity=".75"
+                    />
+
+                {% endfor %}
+
+                <circle
+                    cx="0"
+                    cy="0"
+                    r="4"
+                    fill="{{ loop.index is odd ? '#B52B40' : '#43234F' }}"
+                />
+
+            </g>
+
+        {% endfor %}
+
+        {# FEUILLES ORGANIQUES #}
+
+        <ellipse cx="176" cy="115"
+                 rx="8" ry="24"
+                 transform="rotate(-40 176 115)"
+                 fill="#00687A" opacity=".4"/>
+
+        <ellipse cx="245" cy="250"
+                 rx="9" ry="26"
+                 transform="rotate(40 245 250)"
+                 fill="#00687A" opacity=".55"/>
+
+        <ellipse cx="182" cy="370"
+                 rx="8" ry="22"
+                 transform="rotate(-45 182 370)"
+                 fill="#43234F" opacity=".55"/>
+
+        <ellipse cx="185" cy="480"
+                 rx="9" ry="25"
+                 transform="rotate(45 185 480)"
+                 fill="#00687A" opacity=".45"/>
+
+        {# FRAGMENTS DE CODE #}
+
+        <g font-family="monospace"
+           font-weight="500"
+           fill="#43234F"
+           opacity=".8">
+
+            <text x="225" y="105" font-size="17">
+                &lt;/&gt;
+            </text>
+
+            <text x="238" y="285" font-size="19">
+                &#123; &#125;
+            </text>
+
+            <text x="230" y="365" font-size="15">
+                =&gt;
+            </text>
+
+            <text x="205" y="495" font-size="12">
+                0101
+            </text>
+
+            <text x="125" y="10" font-size="12">
+                function()
+            </text>
+
+        </g>
+
+        {# MICRO-ACCENTS ROUGE CARMIN #}
+
+        <g fill="#B52B40">
+
+            <circle cx="255" cy="125" r="3.5"/>
+            <circle cx="265" cy="240" r="3"/>
+            <circle cx="245" cy="335" r="4"/>
+            <circle cx="205" cy="455" r="2.5"/>
+            <circle cx="175" cy="560" r="3"/>
+
+            <path d="M250 70 h10 v1.5 h-10Z"/>
+            <path d="M254 66 h1.5 v10 h-1.5Z"/>
+
+        </g>
 
     </svg>
 
 </div>
 
-
-{# VERSION MOBILE — ÉCRIN PLUS GÉNÉREUX #}
+{# =====================================================
+   RAPPEL GRAPHIQUE — MOBILE ET TABLETTE
+===================================================== #}
 
 <div class="lg:hidden absolute
-            inset-x-0
-            -top-16 -bottom-16
-            sm:-top-20 sm:-bottom-20
-            pointer-events-none z-0 overflow-visible"
+            -left-4 -top-12
+            w-[150px] h-[110px]
+            pointer-events-none
+            z-0 overflow-visible"
      aria-hidden="true">
 
-    <svg class="absolute inset-0 w-full h-full"
-         viewBox="0 0 360 480"
+    <svg viewBox="0 0 160 120"
+         class="w-full h-full overflow-visible"
          fill="none"
-         xmlns="http://www.w3.org/2000/svg"
-         preserveAspectRatio="none">
-
-        {# COUCHE 01 — BLEU BRUME #}
+         xmlns="http://www.w3.org/2000/svg">
 
         <path
-            d="M18 365
-               C-20 100 85 -25 255 20
-               C370 50 380 310 280 430
-               Q130 510 18 365Z"
-            fill="#C5DAD9"
+            d="M5 110 Q15 15 145 35"
+            stroke="#00687A"
+            stroke-width="1.4"
+            opacity=".65"
         />
 
-        {# COUCHE 02 — BLEU PASTEL #}
+        <g transform="translate(48 36)">
 
-        <path
-            d="M29 365
-               C-5 115 100 -5 265 40
-               C360 70 370 310 270 415
-               Q140 490 29 365Z"
-            fill="#A8C8CB"
-        />
+            {% for i in 0..11 %}
 
-        {# COUCHE 03 — BLEU DOUX #}
+                <ellipse
+                    rx="8"
+                    ry="32"
+                    transform="rotate({{ i * 15 }})"
+                    stroke="#00687A"
+                    stroke-width=".9"
+                    opacity=".8"
+                />
 
-        <path
-            d="M40 365
-               C10 130 115 15 275 60
-               C350 90 360 310 260 400
-               Q150 470 40 365Z"
-            fill="#80B1B8"
-        />
+            {% endfor %}
 
-        {# COUCHE 04 — BLEU INTERMÉDIAIRE #}
+            <circle r="3.5" fill="#B52B40"/>
 
-        <path
-            d="M51 365
-               C25 145 130 35 285 80
-               C340 110 350 310 250 385
-               Q160 450 51 365Z"
-            fill="#4C929D"
-        />
+        </g>
 
-        {# COUCHE 05 — BLEU PÉTROLE #}
+        <g transform="translate(112 30)">
 
-        <path
-            d="M62 365
-               C40 160 145 55 295 100
-               C330 130 340 310 240 370
-               Q170 430 62 365Z"
-            fill="#00687A"
-        />
+            {% for i in 0..9 %}
+
+                <ellipse
+                    rx="5"
+                    ry="22"
+                    transform="rotate({{ i * 18 }})"
+                    stroke="#43234F"
+                    stroke-width=".9"
+                    opacity=".75"
+                />
+
+            {% endfor %}
+
+            <circle r="3" fill="#B52B40"/>
+
+        </g>
+
+        <text x="5" y="80"
+              font-family="monospace"
+              font-size="13"
+              fill="#43234F">
+            &lt;/&gt;
+        </text>
+
+        <circle cx="80" cy="12" r="3" fill="#B52B40"/>
+        <circle cx="145" cy="17" r="2" fill="#B52B40"/>
 
     </svg>
 

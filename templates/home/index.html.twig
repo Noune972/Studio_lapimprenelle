@@ -638,61 +638,82 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 
 
-    {# =========================================================
-       BANDEAU — TOULOUSE & PARTOUT EN FRANCE
-    ========================================================= #}
-    <section class="bg-[#00687A] py-12 sm:py-14" aria-labelledby="ancrage-local-title">
+   {# =========================================================
+   BANDEAU — TOULOUSE & PARTOUT EN FRANCE
+========================================================= #}
 
-        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+<section class="bg-[#00687A] py-12 sm:py-14"
+         aria-labelledby="ancrage-local-title">
 
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 lg:gap-12">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
 
-                <div class="max-w-3xl">
+        <div class="w-full">
 
-                    <p class="text-white text-xs font-semibold tracking-[0.18em] uppercase mb-4">
-                        Toulouse, en France &amp; à l'international
-                    </p>
+            <p class="text-white text-xs font-semibold
+                      tracking-[0.18em] uppercase mb-6">
+                Toulouse, en France &amp; à l'international
+            </p>
 
-                    <h2 id="ancrage-local-title" class="font-display text-2xl sm:text-3xl text-white leading-snug mb-4font-display text-3xl leading-[1.12] text-[#172824] sm:text-3xl lg:text-[3.6rem]  ">
-                        Votre partenaire web à Toulouse
-                    </h2>
+            <h2 id="ancrage-local-title"
+                class="font-display text-3xl sm:text-4xl
+                       lg:text-[3.6rem] leading-[1.12]
+                       text-white mb-5">
 
-                    <p class="text-white leading-relaxed">
-                        Basée à Toulouse, je travaille étroitement avec les entreprises
-                        de l'agglomération en discutant autour d'un bon latté. Mais également
-                        partout en France et à l'international par les moyens de communication digitaux.
-                        J'accompagne toutes les structures : professions libérales, artisans,
-                        startups, PME, TPE, commerçants, entrepreneurs.
-                    </p>
+                Votre partenaire web à Toulouse
 
-                </div>
+            </h2>
 
-            </div>
+            <p class="w-full text-base lg:text-lg
+                      text-white leading-relaxed">
 
-            {# Zones d'intervention #}
-            <ul class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-8 pt-7 border-t border-white/25 text-sm text-white">
-                {% for ville in [
-                    'Toulouse',
-                    'Blagnac',
-                    'Colomiers',
-                    'Tournefeuille',
-                    'Balma',
-                    "L'Union",
-                    'Ramonville',
-                    'Muret',
-                    'Partout en France',
-                    "À l'international"
-                ] %}
-                    <li class="flex items-center gap-3">
-                        {{ ville }}
-                        {% if not loop.last %}<span class="text-white/50" aria-hidden="true">·</span>{% endif %}
-                    </li>
-                {% endfor %}
-            </ul>
+                Basée à Toulouse, je travaille étroitement avec les entreprises
+                de l'agglomération en discutant autour d'un bon latté. Mais également
+                partout en France et à l'international par les moyens de communication digitaux.
+                J'accompagne toutes les structures : professions libérales, artisans,
+                startups, PME, TPE, commerçants, entrepreneurs.
+
+            </p>
 
         </div>
 
-    </section>
+        {# Zones d'intervention #}
+
+        <ul class="flex flex-wrap items-center
+                   gap-x-3 gap-y-2 mt-8 pt-7
+                   border-t border-white/25
+                   text-sm text-white">
+
+            {% for ville in [
+                'Toulouse',
+                'Blagnac',
+                'Colomiers',
+                'Tournefeuille',
+                'Balma',
+                "L'Union",
+                'Ramonville',
+                'Muret',
+                'Partout en France',
+                "À l'international"
+            ] %}
+
+                <li class="flex items-center gap-3">
+
+                    {{ ville }}
+
+                    {% if not loop.last %}
+                        <span class="text-white/50"
+                              aria-hidden="true">·</span>
+                    {% endif %}
+
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</section>
 
 
    

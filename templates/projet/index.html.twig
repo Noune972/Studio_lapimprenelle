@@ -54,6 +54,16 @@
 .tempo-final-art {min-width:0;}
 .tempo-final-art .manifest-flower {width:100%;max-height:250px;opacity:1;overflow:visible;}
 @media(max-width:767px){.tempo-final-contact {grid-template-columns:minmax(0,1fr);gap:1rem;}.tempo-final-art .manifest-flower {max-height:190px;margin:auto;}}
+
+/* Hero crème — uniquement la page Réalisations */
+.tempo-portfolio .manifest-hero.manifest-hero-cream {background:#F5F1E9;color:#172824;padding:clamp(3rem,6vw,6rem) 0 clamp(4rem,7vw,7rem)}
+.manifest-hero-cream .manifest-inner {max-width:1280px;padding-inline:clamp(1.5rem,4vw,2.5rem);grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+.manifest-hero-cream .manifest-label {color:#C9653B}
+.manifest-hero-cream h1 {color:#172824;font-size:clamp(2.5rem,5vw,4.8rem)}
+.manifest-hero-cream h1 span {color:#00687A}
+.manifest-hero-cream p {color:#172824;max-width:42rem}
+.manifest-hero-cream .manifest-wave {height:clamp(30px,5vw,65px)}
+@media(max-width:767px){.manifest-hero-cream .manifest-inner {grid-template-columns:minmax(0,1fr)}.manifest-hero-cream .manifest-flower {max-width:260px;max-height:230px}}
 </style>
 {% macro flowers(light = false, small = false) %}
 <svg class="manifest-flower" viewBox="0 0 340 300" fill="none" aria-hidden="true" focusable="false">
@@ -85,7 +95,7 @@
        HERO — RYTHME ÉDITORIAL
     ========================================================= #}
 
-    <section class="manifest-hero"><div class="manifest-inner"><div><div class="manifest-label">Réalisations</div><h1 class="font-display">
+    <section class="manifest-hero manifest-hero-cream"><div class="manifest-inner"><div><div class="manifest-label">Réalisations</div><h1 class="font-display">
                     Des projets pensés
                     <span class="block">
                         pour convertir.
@@ -95,7 +105,7 @@
                     découvrez une sélection de projets conçus pour répondre
                     à des objectifs concrets et offrir une expérience claire,
                     élégante et efficace.
-                </p></div><div>{{ _self.flowers(true) }}</div></div><svg class="manifest-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 65 C250 -20 470 110 780 62 S1200 100 1440 12 V100 H0Z" fill="#FBF8F3"/></svg></section>
+                </p></div><div>{{ _self.flowers(false) }}</div></div><svg class="manifest-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 C250 8 470 88 780 42 S1200 80 1440 22" fill="none" stroke="#00687A" stroke-width="1.2"/><path d="M0 68 C300 105 490 12 800 65 S1200 35 1440 60" fill="none" stroke="#C9653B" stroke-width="1"/></svg></section>
 
 
     {# =========================================================

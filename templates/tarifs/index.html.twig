@@ -14,15 +14,7 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
     ========================================================= #}
     <section class="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-16 lg:pt-24 pb-14 lg:pb-16">
 
-        {# Quelques formes Tempo uniquement dans le coin supérieur droit #}
-        <div class="pointer-events-none absolute right-0 top-0 hidden lg:block w-[390px] h-[230px]" aria-hidden="true">
-            <div class="absolute -right-16 -top-24 w-64 h-64 rounded-full bg-[#00687A]"></div>
-            <div class="absolute right-28 -top-20 w-56 h-56 rounded-full bg-[#E9DFD1]"></div>
-            <div class="absolute right-8 top-8 w-48 h-24 rounded-[50%] border border-[#C9653B]/70 rotate-[-18deg]"></div>
-            <span class="absolute right-24 top-[72px] w-3 h-3 rounded-full bg-[#C9653B]"></span>
-        </div>
-
-        <div class="relative z-10 grid lg:grid-cols-[1.15fr_.85fr] gap-12 items-end">
+        <div class="relative z-10 grid lg:grid-cols-[1.15fr_.85fr] gap-6 lg:gap-12 items-center">
             <div>
                 <div class="flex items-center gap-4 mb-6">
                     <span class="w-9 h-[2px] bg-[#C9653B]"></span>
@@ -33,15 +25,21 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
 
                 <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.8rem] leading-[1.02] tracking-[-0.035em] max-w-3xl">
                     Tarifs sites internet
-                     <span class="text-[#C9653B]">Toulouse.</span>
+                     <span class="text-[#00687A] block italic">Toulouse.</span>
                 </h1>
 
             </div>
 
-            <div class="hidden lg:flex justify-end pb-3 pr-16">
-                <p class="font-display italic text-2xl leading-snug text-[#00687A] rotate-[-6deg]">
-                    Le web<br>à votre rythme.
-                </p>
+            {# Rosace Studio Tempo #}
+            <div class="flex justify-center lg:justify-end lg:pr-16" aria-hidden="true">
+                <svg viewBox="0 0 240 240" class="w-32 h-32 sm:w-40 sm:h-40 lg:w-56 lg:h-56" fill="none">
+                    {% for i in 0..15 %}
+                        <ellipse cx="120" cy="77" rx="25" ry="65"
+                                 transform="rotate({{ i * 22.5 }} 120 120)"
+                                 stroke="#00687A" stroke-width="1.2"/>
+                    {% endfor %}
+                    <circle cx="120" cy="120" r="5" fill="#C9653B"/>
+                </svg>
             </div>
         </div>
     </section>
@@ -100,11 +98,11 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
             </div>
             <div class="flex items-center gap-3" aria-label="Navigation des offres">
                 <button type="button" data-offers-prev onclick="(function(b){const t=b.closest('section').querySelector('[data-offers-track]');const c=t.querySelector('[data-offers-card]');t.scrollBy({left:-(c.getBoundingClientRect().width+parseFloat(getComputedStyle(t).gap||0)),behavior:'smooth'});})(this)" aria-label="Voir les offres précédentes"
-                        class="w-12 h-12 rounded-full border border-[#00678A]/30 text-[#00678A] flex items-center justify-center transition hover:bg-[#00678A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9653B]">
+                        class="w-12 h-12 rounded-full border border-[#00687A]/30 text-[#00687A] flex items-center justify-center transition hover:bg-[#00687A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9653B]">
                     <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
                 </button>
                 <button type="button" data-offers-next onclick="(function(b){const t=b.closest('section').querySelector('[data-offers-track]');const c=t.querySelector('[data-offers-card]');t.scrollBy({left:c.getBoundingClientRect().width+parseFloat(getComputedStyle(t).gap||0),behavior:'smooth'});})(this)" aria-label="Voir les offres suivantes"
-                        class="w-12 h-12 rounded-full bg-[#00678A] text-white flex items-center justify-center transition hover:bg-[#00536F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9653B]">
+                        class="w-12 h-12 rounded-full bg-[#00687A] text-white flex items-center justify-center transition hover:bg-[#005966] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9653B]">
                     <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
                 </button>
             </div>
@@ -115,13 +113,13 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
             {% for offer in offers %}
                 {% set isBlue = loop.index is odd %}
                 <article data-offers-card
-         class="tempo-offers-card group relative shrink-0 snap-start rounded-[1.65rem] overflow-hidden flex flex-col px-3 py-5 sm:px-7 sm:py-8 border transition-shadow duration-300 hover:shadow-[0_20px_50px_rgba(0,42,60,0.12)] {{ isBlue ? 'bg-[#00678A] border-[#00678A] text-white' : 'bg-[#FBF8F3] border-[#DED5C9] text-[#263C42]' }}">
+         class="tempo-offers-card group relative shrink-0 snap-start rounded-[1.65rem] overflow-hidden flex flex-col px-3 py-5 sm:px-7 sm:py-8 border transition-shadow duration-300 hover:shadow-[0_20px_50px_rgba(0,42,60,0.12)] {{ isBlue ? 'bg-[#00687A] border-[#00687A] text-white' : 'bg-[#FBF8F3] border-[#DED5C9] text-[#263C42]' }}">
                     <div class="pointer-events-none absolute -right-12 -top-16 w-44 h-44 rounded-full border {{ isBlue ? 'border-white/15' : 'border-[#C9653B]/20' }}" aria-hidden="true"></div>
-                    <div class="pointer-events-none absolute -right-4 -top-10 w-28 h-28 rounded-full {{ isBlue ? 'bg-white/5' : 'bg-[#00678A]/5' }}" aria-hidden="true"></div>
+                    <div class="pointer-events-none absolute -right-4 -top-10 w-28 h-28 rounded-full {{ isBlue ? 'bg-white/5' : 'bg-[#00687A]/5' }}" aria-hidden="true"></div>
 
                     <div class="relative flex items-center justify-between gap-4">
                         <span class="text-xs font-semibold tracking-[0.18em] {{ isBlue ? 'text-white/75' : 'text-[#C9653B]' }}">{{ '%02d'|format(loop.index) }} / {{ '%02d'|format(offers|length) }}</span>
-                        <div class="w-14 h-14 rounded-[1.1rem] flex items-center justify-center {{ isBlue ? 'bg-white/15 text-white' : 'bg-[#00678A]/10 text-[#00678A]' }}">
+                        <div class="w-14 h-14 rounded-[1.1rem] flex items-center justify-center {{ isBlue ? 'bg-white/15 text-white' : 'bg-[#00687A]/10 text-[#00687A]' }}">
                             {% if offer.icon == 'shield' %}
                                 <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
                             {% elseif offer.icon == 'page' %}
@@ -138,7 +136,7 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
                         </div>
                     </div>
 
-                    <h3 class="relative font-display text-lg sm:text-[1.65rem] leading-tight mt-5 sm:mt-7 {{ isBlue ? 'text-white' : 'text-[#00678A]' }}">{{ offer.type }}</h3>
+                    <h3 class="relative font-display text-lg sm:text-[1.65rem] leading-tight mt-5 sm:mt-7 {{ isBlue ? 'text-white' : 'text-[#00687A]' }}">{{ offer.type }}</h3>
                     <div class="relative mt-5 min-h-[78px]">
                         {% if offer.priceLabel %}<p class="text-[11px] uppercase tracking-[0.18em] mb-2 {{ isBlue ? 'text-white/70' : 'text-ink-soft' }}">{{ offer.priceLabel }}</p>{% endif %}
  {% if isBlue %}
@@ -146,7 +144,7 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
         {{ offer.price }}
     </p>
 {% else %}
-    <p style="font-size: 36px; font-weight: 700; line-height: 1.2; color: #00678A;">
+    <p style="font-size: 36px; font-weight: 700; line-height: 1.2; color: #00687A;">
         {{ offer.price }}
     </p>
 {% endif %}
@@ -196,6 +194,7 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
     width: 100%;
     flex-basis: 100%;
 }
+        }
         @media (min-width: 1024px) {
             #offres .tempo-offers-card { width: calc((100% - 48px) / 3); flex-basis: calc((100% - 48px) / 3); }
             #offres .tempo-offers-track { gap: 24px; }
@@ -210,15 +209,15 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
         #offres a.tempo-offers-cta-light,
         #offres a.tempo-offers-cta-light:visited {
             background-color: #fff;
-            color: #00678A !important;
+            color: #00687A !important;
         }
         #offres a.tempo-offers-cta-dark,
         #offres a.tempo-offers-cta-dark:visited {
-            background-color: #00678A;
+            background-color: #00687A;
             color: #fff !important;
         }
         #offres a.tempo-offers-cta-light:hover { background-color: #F3E9DE; }
-        #offres a.tempo-offers-cta-dark:hover { background-color: #00536F; }
+        #offres a.tempo-offers-cta-dark:hover { background-color: #005966; }
 
         /* Accent terracotta, sur les deux types de cartes */
         #offres .tempo-offers-card { box-shadow: 0 8px 24px rgba(0, 42, 60, .06); }
@@ -491,50 +490,37 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
        CTA FINAL
     ========================================================= #}
     <section class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pb-12">
-        <div class="relative overflow-hidden rounded-[2.2rem] bg-[#EADBC9]
+        <div class="relative overflow-hidden rounded-[2.2rem] bg-[#00687A] text-white
                     px-7 sm:px-10 lg:px-14 py-14 lg:py-16 reveal">
-
-            <svg class="absolute inset-x-0 bottom-0 w-full h-40 opacity-90 pointer-events-none"
-                 viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 110 C120 20,210 145,340 88 S520 35,650 105 S850 145,970 70 S1110 30,1200 80"
-                      fill="none" stroke="#C9653B" stroke-width="1.4"/>
-                <circle cx="340" cy="88" r="5" fill="#C9653B"/>
-                <circle cx="650" cy="105" r="5" fill="#00687A"/>
-                <circle cx="970" cy="70" r="5" fill="#C9653B"/>
-            </svg>
-
-            <div class="absolute -right-16 -bottom-28 w-80 h-80 rounded-full bg-[#D9C0A2]/35"></div>
-            <div class="absolute right-24 -bottom-36 w-64 h-64 rounded-full bg-[#C9653B]/12"></div>
-            <div class="absolute right-[-55px] top-[-45px] w-44 h-44 rounded-full bg-[#81998F]/20"></div>
 
             <div class="relative z-10 grid lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-16 items-end">
 
                 <div>
                     <div class="flex items-center gap-4 mb-5">
-                        <span class="w-9 h-[2px] bg-[#C9653B]"></span>
-                        <span class="text-xs uppercase tracking-[0.2em] text-[#C9653B] font-semibold">
+                        <span class="w-9 h-[2px] bg-white/70"></span>
+                        <span class="text-xs uppercase tracking-[0.2em] text-white/85 font-semibold">
                             Un projet en tête ?
                         </span>
                     </div>
 
                     <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.9rem]
-                               leading-[1.08] text-[#00687A] max-w-xl">
+                               leading-[1.08] text-white max-w-xl">
                         Votre projet mérite mieux
                         qu'un tarif générique.
                     </h2>
                 </div>
 
                 <div>
-                    <p class="text-ink-soft leading-7 max-w-md">
+                    <p class="text-white/90 leading-7 max-w-md">
                         Échangeons sur vos besoins pour définir ensemble
                         la solution la plus adaptée, au bon rythme.
                     </p>
 
                     <a href="{{ path('app_contact') }}"
                        class="mt-7 inline-flex items-center gap-3 rounded-full
-                              bg-[#00687A] text-white px-6 py-3.5
+                              bg-white text-[#00687A] px-6 py-3.5
                               text-sm font-semibold transition-all duration-300
-                              hover:bg-[#005966] hover:-translate-y-0.5 hover:shadow-lg">
+                              hover:bg-[#F0F7F7] hover:-translate-y-0.5 hover:shadow-lg">
                         Parlons de votre projet
                         <span>→</span>
                     </a>

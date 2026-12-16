@@ -30,8 +30,8 @@
 
 
         <div class="grid
-                    grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(120px,0.38fr)_minmax(0,1.15fr)]
-                    gap-6 lg:gap-5 xl:gap-8
+                    grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(180px,0.60fr)_minmax(0,1.15fr)]
+                    gap-6 lg:gap-5 xl:gap-6
                     items-center">
 
 
@@ -241,14 +241,14 @@
 
             {# FLEURS DE CODE — mêmes ellipses que sur la home #}
             <div class="min-w-0 w-full flex justify-center" aria-hidden="true">
-                <svg class="hidden lg:block w-full h-auto" viewBox="0 0 280 580" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M30 565 C240 510 160 410 210 310 S270 130 170 15" stroke="#00687A" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+                <svg class="hidden lg:block w-full h-auto" viewBox="45 -15 245 610" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 565 C240 510 160 410 210 310 S270 130 170 15" stroke="#00687A" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
                     <path d="M155 460 C260 420 270 340 230 280" stroke="#00687A" stroke-width="1" opacity=".45"/>
-                    {% set flowers = [{x:185,y:55,r:42,color:'#00687A'},{x:210,y:175,r:56,color:'#43234F'},{x:175,y:305,r:43,color:'#00687A'},{x:225,y:420,r:35,color:'#00687A'},{x:140,y:525,r:38,color:'#00687A'}] %}
+                    {% set flowers = [{x:170,y:65,r:58,color:'#00687A'},{x:200,y:185,r:72,color:'#43234F'},{x:160,y:310,r:59,color:'#00687A'},{x:215,y:425,r:52,color:'#00687A'},{x:125,y:530,r:48,color:'#00687A'}] %}
                     {% for flower in flowers %}
                         <g transform="translate({{ flower.x }} {{ flower.y }})">
                             {% for i in 0..11 %}
-                                <ellipse rx="{{ flower.r * 0.25 }}" ry="{{ flower.r }}" transform="rotate({{ i * 15 }})" stroke="{{ flower.color }}" stroke-width="1" opacity=".75"/>
+                                <ellipse rx="{{ flower.r * 0.25 }}" ry="{{ flower.r }}" transform="rotate({{ i * 15 }})" stroke="{{ flower.color }}" stroke-width="1.2" opacity=".85"/>
                             {% endfor %}
                             <circle r="4" fill="{{ loop.index is odd ? '#B52B40' : '#43234F' }}"/>
                         </g>
@@ -376,7 +376,7 @@
                     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
                     {{ form_start(form, {
                         attr: {
-                            class: 'space-y-5'
+                            class: 'space-y-5 min-w-0'
                         }
                     }) }}
 
@@ -510,10 +510,10 @@
 
 
                         {# =============================================
-                           TYPE DE PROJET + BUDGET
+                           TYPE DE PROJET
                         ============================================= #}
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-5">
+                        <div class="min-w-0">
 
 
                             {# TYPE DE PROJET #}
@@ -545,6 +545,8 @@
                             </div>
 
 
+
+                        </div>
 
                         {# =============================================
                            MESSAGE

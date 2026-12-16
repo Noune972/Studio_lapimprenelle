@@ -25,7 +25,7 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
 
                 <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.8rem] leading-[1.02] tracking-[-0.035em] max-w-3xl">
                     Tarifs sites internet
-                     <span class="text-[#00687A] block italic">Toulouse.</span>
+                     <span class="text-[#C9653B]">Toulouse.</span>
                 </h1>
 
             </div>
@@ -230,25 +230,22 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
         #offres [data-offers-next] { background: #C9653B !important; }
         #offres [data-offers-next]:hover { background: #AE512D !important; }
         #offres [data-offers-prev] { border-color: #C9653B !important; }
-        /* Deux offres côte à côte, même sur un téléphone */
+        /* Mobile : une offre lisible et aperçu de la suivante */
         @media (max-width: 639px) {
-            #offres .tempo-offers-track { gap: 10px; }
+            #offres .tempo-offers-track { gap: 12px; align-items: stretch; }
             #offres .tempo-offers-card {
-                width: calc((100% - 10px) / 2);
-                flex-basis: calc((100% - 10px) / 2);
-                padding: 18px 10px;
-                min-height: 520px;
-                border-radius: 22px !important;
+                width: 88%; flex-basis: 88%; min-height: 0;
+                padding: 22px 18px; border-radius: 24px !important;
             }
-            #offres .tempo-offers-card::after { left: 15px; right: 15px; }
-            #offres .tempo-offers-card h3 { font-size: 1.1rem; line-height: 1.2; overflow-wrap: anywhere; }
-            #offres .tempo-offers-card h3 + div p:last-child { font-size: 1.5rem; line-height: 1.1; overflow-wrap: anywhere; }
-            #offres .tempo-offers-card ul { margin-bottom: 18px; }
-            #offres .tempo-offers-card li { font-size: 11px; line-height: 1.4; gap: 5px; }
-            #offres .tempo-offers-card > p { font-size: 12px; line-height: 1.45; }
-            #offres .tempo-offers-card > div:first-of-type > div { width: 36px; height: 36px; border-radius: 12px; }
-            #offres .tempo-offers-card > div:first-of-type > div svg { width: 21px; height: 21px; }
-            #offres a.tempo-offers-cta { font-size: 11px; padding: 9px 5px; gap: 3px; text-align: center; min-height: 48px; }
+            #offres .tempo-offers-card > div:first-of-type > span { white-space: nowrap; }
+            #offres .tempo-offers-card h3 { font-size: 24px; line-height: 1.2; margin-top: 16px; }
+            #offres .tempo-offers-card h3 + div { min-height: 0; margin-top: 14px; }
+            #offres .tempo-offers-card h3 + div p:last-child { font-size: 36px !important; line-height: 1.15 !important; overflow-wrap: anywhere; }
+            #offres .tempo-offers-card > p { font-size: 14px; line-height: 1.5; min-height: 0; margin-top: 12px; }
+            #offres .tempo-offers-card ul { margin-bottom: 20px; }
+            #offres .tempo-offers-card li { font-size: 14px; line-height: 1.5; gap: 8px; }
+            #offres .tempo-offers-card > div:first-of-type > div { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; }
+            #offres a.tempo-offers-cta { font-size: 14px; padding: 12px 10px; gap: 8px; text-align: center; min-height: 48px; }
         }
 
     </style>

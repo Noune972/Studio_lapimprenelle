@@ -72,6 +72,44 @@
     @media (prefers-reduced-motion: reduce) {
         .tempo-rhythm > span { transition: none; }
     }
+
+    /* Studio Tempo — refonte graphique uniquement */
+    .tempo-hero {display:grid; grid-template-columns:minmax(0,1fr); align-items:center; gap:1.5rem; background:transparent; padding-inline:0;}
+    .tempo-hero h1 {color:#00687A;}
+    .tempo-hero h1 + p {font-size:clamp(1.15rem,2vw,1.65rem); margin-top:1.25rem; line-height:1.5;}
+    .tempo-flowers {display:block;width:100%;height:auto;min-width:0;}
+    .tempo-rhythm,.tempo-sequence {display:none!important;}
+    .tempo-card {min-width:0; overflow-wrap:anywhere;}
+    .tempo-card h2,.tempo-card h3 {text-wrap:balance;}
+    .tempo-offers {padding-inline:0; background:transparent; color:#172824; overflow:visible;}
+    .tempo-offers > .relative > div:first-child {background:#00687A;color:white;padding:clamp(1.25rem,4vw,3rem);border-radius:2rem;}
+    .tempo-offers article {background:#00687A; color:white; border:1px solid #00687A;}
+    .tempo-offers article:nth-of-type(even) {background:#FBF8F3;color:#172824;border-color:#D9C8A9;}
+    .tempo-offers article:nth-of-type(even) [class*="text-white"] {color:#172824;}
+    .tempo-offers article:nth-of-type(even) [class*="text-[#F1A579]"] {color:#A84B29;}
+    .tempo-offers article:nth-of-type(even) [class*="bg-white/"] {background:#00687A0D;}
+    .tempo-offers article:nth-of-type(even) [class*="border-white/"] {border-color:#00687A30;}
+    .tempo-offers article:nth-of-type(even) a {color:#00687A;}
+    .tempo-offers article:nth-of-type(even) a[class*="bg-[#00687A]"] {color:white;}
+    .tempo-final {color:white;}
+    .tempo-final h2 span {color:#F1A579;}
+    .tempo-final a {background:white;color:#00687A;}
+    .tempo-final a:hover {background:#FBF8F3;color:#00687A;}
+    @media(min-width:1024px){.tempo-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;}}
+    @media(max-width:639px){.tempo-offers article{padding:1.25rem;gap:1.5rem;} .tempo-card p,.tempo-card li{font-size:1rem;line-height:1.65;} .tempo-hero{padding-block:1.5rem;} .tempo-offers article > div{min-width:0;} }
+
+    /* Rosaces : espaces réservés, sans superposition du contenu */
+    .tempo-expertise-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;}
+    .tempo-expertise-heading > div{margin-bottom:0;}
+    .tempo-expertise-art{display:block;width:min(100%,300px);height:auto;}
+    .tempo-divider-wrap{padding:0 1.5rem 2rem;display:flex;justify-content:center;}
+    .tempo-divider-art{display:block;width:min(100%,600px);height:auto;}
+    .tempo-method-art{display:block;width:min(100%,300px);height:auto;margin:2rem auto 0;}
+    .tempo-final-art{display:block;width:min(100%,200px);height:auto;margin:auto;}
+    .tempo-final > .relative{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;}
+    .tempo-final a{justify-self:start;}
+    @media(min-width:1024px){.tempo-final > .relative{grid-template-columns:minmax(0,1fr) auto minmax(100px,160px);gap:1.5rem;}}
+    @media(max-width:639px){.tempo-expertise-art{margin:auto;}.tempo-method-art{width:min(100%,220px);}.tempo-final-art{width:min(100%,150px);}.tempo-final a{justify-self:stretch;}}
 </style>
 
 
@@ -86,20 +124,15 @@
                     pt-16 lg:pt-24
                     pb-16 lg:pb-20">
 
-        <div class="relative overflow-hidden
-                    bg-[#EFE7DA]
+        <div class="tempo-hero relative overflow-hidden
+                    bg-[#FBF8F3]
                     rounded-[2.5rem]
                     px-7 py-12
                     sm:px-10 sm:py-14
                     lg:px-14 lg:py-16">
 
             {# Décoration Tempo : fragment du T + cadence #}
-            <div class="tempo-fragment text-[#00687A] w-44 h-44 -top-3 -right-3"
-                 aria-hidden="true">
-                <span class="top"></span>
-                <span class="mid"></span>
-                <span class="stem"></span>
-            </div>
+            
 
             <div class="absolute right-10 bottom-8 hidden sm:block"
                  aria-hidden="true">
@@ -108,7 +141,7 @@
                 </div>
             </div>
 
-            <div class="relative max-w-4xl reveal">
+            <div class="relative min-w-0 reveal">
 
                 <div class="flex items-center gap-4 mb-7">
                     <span class="w-10 h-px bg-terracotta"></span>
@@ -143,6 +176,19 @@
 
             </div>
 
+<svg class="tempo-flowers" viewBox="0 0 480 320" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <path d="M5 285 C120 340 190 190 270 170 S390 110 460 15" stroke="#00687A" stroke-width="1.5"/>
+ <path d="M0 260 C150 160 220 330 475 65" stroke="#C9653B" stroke-width="1" opacity=".55"/>
+ {% for flower in [{x:125,y:220,r:53,color:'#00687A'},{x:245,y:95,r:82,color:'#00687A'},{x:375,y:185,r:76,color:'#43234F'}] %}
+ <g transform="translate({{ flower.x }} {{ flower.y }})">
+ {% for i in 0..11 %}<ellipse rx="{{ flower.r * 0.25 }}" ry="{{ flower.r }}" transform="rotate({{ i * 15 }})" stroke="{{ flower.color }}" stroke-width="1.15" opacity=".8"/>{% endfor %}
+ <circle r="4" fill="#B52B40"/>
+ </g>{% endfor %}
+ <ellipse cx="190" cy="195" rx="8" ry="26" transform="rotate(-55 190 195)" fill="#00687A" opacity=".4"/>
+ <ellipse cx="335" cy="90" rx="8" ry="25" transform="rotate(40 335 90)" fill="#43234F" opacity=".45"/>
+ <g font-family="monospace" font-size="14" fill="#43234F"><text x="335" y="30">function()</text><text x="405" y="105">&lt;/&gt;</text><text x="265" y="275">&#123; &#125;</text><text x="65" y="125">0101</text></g>
+ <g fill="#B52B40"><circle cx="320" cy="45" r="3"/><circle cx="435" cy="245" r="3"/><circle cx="175" cy="130" r="3"/></g>
+ </svg>
         </div>
 
     </section>
@@ -211,7 +257,8 @@
                 px-6 sm:px-8 lg:px-12 xl:px-16
                 pb-20 lg:pb-28">
 
-    <div class="flex items-center gap-4 mb-8">
+    <div class="tempo-expertise-heading">
+<div class="flex items-center gap-4 mb-8">
 
         <span class="w-10 h-px bg-terracotta"></span>
 
@@ -221,7 +268,52 @@
             Mes expertises
         </span>
 
-    </div>
+    </div><svg class="tempo-expertise-art" viewBox="0 0 300 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path d="M8 96 Q100 8 175 66 T294 28" stroke="#00687A" stroke-width="1.2" opacity=".65" stroke-linecap="round"/>
+<g transform="translate(100 56)">
+<ellipse rx="10.5" ry="42" transform="rotate(0)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.5" ry="42" transform="rotate(15)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.5" ry="42" transform="rotate(30)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.5" ry="42" transform="rotate(45)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.5" ry="42" transform="rotate(60)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.5" ry="42" transform="rotate(75)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.5" ry="42" transform="rotate(90)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.5" ry="42" transform="rotate(105)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.5" ry="42" transform="rotate(120)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.5" ry="42" transform="rotate(135)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.5" ry="42" transform="rotate(150)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.5" ry="42" transform="rotate(165)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<circle r="3.5" fill="#B52B40"/></g>
+<g transform="translate(192 45)">
+<ellipse rx="8.5" ry="34" transform="rotate(0)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="8.5" ry="34" transform="rotate(15)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="8.5" ry="34" transform="rotate(30)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="8.5" ry="34" transform="rotate(45)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="8.5" ry="34" transform="rotate(60)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="8.5" ry="34" transform="rotate(75)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="8.5" ry="34" transform="rotate(90)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="8.5" ry="34" transform="rotate(105)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="8.5" ry="34" transform="rotate(120)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="8.5" ry="34" transform="rotate(135)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="8.5" ry="34" transform="rotate(150)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="8.5" ry="34" transform="rotate(165)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<circle r="3.5" fill="#B52B40"/></g>
+<g transform="translate(260 72)">
+<ellipse rx="6.25" ry="25" transform="rotate(0)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="6.25" ry="25" transform="rotate(15)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="6.25" ry="25" transform="rotate(30)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="6.25" ry="25" transform="rotate(45)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="6.25" ry="25" transform="rotate(60)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="6.25" ry="25" transform="rotate(75)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="6.25" ry="25" transform="rotate(90)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="6.25" ry="25" transform="rotate(105)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="6.25" ry="25" transform="rotate(120)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="6.25" ry="25" transform="rotate(135)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="6.25" ry="25" transform="rotate(150)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="6.25" ry="25" transform="rotate(165)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<circle r="3.5" fill="#B52B40"/></g>
+</svg>
+</div>
 
 
     <div class="space-y-4">
@@ -562,13 +654,65 @@
 
 
 
-    <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 xl:px-16 pb-14"
-     aria-hidden="true">
-    <div class="tempo-sequence">
-        <span class="dot"></span><span class="beat beat-a"></span>
-        <span class="dot"></span><span class="beat beat-b"></span>
-        <span class="dot"></span><span class="beat beat-c"></span>
-    </div>
+    <div class="tempo-divider-wrap" aria-hidden="true"><svg class="tempo-divider-art" viewBox="0 0 600 145" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path d="M5 110 C130 12 170 130 285 74 S450 10 595 95" stroke="#00687A" stroke-width="1.2" opacity=".65" stroke-linecap="round"/>
+<g transform="translate(95 78)">
+<ellipse rx="10.75" ry="43" transform="rotate(0)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.75" ry="43" transform="rotate(15)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.75" ry="43" transform="rotate(30)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.75" ry="43" transform="rotate(45)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.75" ry="43" transform="rotate(60)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.75" ry="43" transform="rotate(75)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.75" ry="43" transform="rotate(90)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.75" ry="43" transform="rotate(105)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.75" ry="43" transform="rotate(120)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.75" ry="43" transform="rotate(135)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.75" ry="43" transform="rotate(150)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="10.75" ry="43" transform="rotate(165)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<circle r="3.5" fill="#B52B40"/></g>
+<g transform="translate(220 52)">
+<ellipse rx="11.75" ry="47" transform="rotate(0)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.75" ry="47" transform="rotate(15)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.75" ry="47" transform="rotate(30)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.75" ry="47" transform="rotate(45)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.75" ry="47" transform="rotate(60)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.75" ry="47" transform="rotate(75)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.75" ry="47" transform="rotate(90)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.75" ry="47" transform="rotate(105)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.75" ry="47" transform="rotate(120)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.75" ry="47" transform="rotate(135)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.75" ry="47" transform="rotate(150)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.75" ry="47" transform="rotate(165)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<circle r="3.5" fill="#B52B40"/></g>
+<g transform="translate(350 91)">
+<ellipse rx="9" ry="36" transform="rotate(0)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="9" ry="36" transform="rotate(15)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="9" ry="36" transform="rotate(30)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="9" ry="36" transform="rotate(45)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="9" ry="36" transform="rotate(60)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="9" ry="36" transform="rotate(75)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="9" ry="36" transform="rotate(90)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="9" ry="36" transform="rotate(105)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="9" ry="36" transform="rotate(120)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="9" ry="36" transform="rotate(135)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="9" ry="36" transform="rotate(150)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="9" ry="36" transform="rotate(165)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<circle r="3.5" fill="#B52B40"/></g>
+<g transform="translate(485 58)">
+<ellipse rx="12.5" ry="50" transform="rotate(0)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="12.5" ry="50" transform="rotate(15)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="12.5" ry="50" transform="rotate(30)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="12.5" ry="50" transform="rotate(45)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="12.5" ry="50" transform="rotate(60)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="12.5" ry="50" transform="rotate(75)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="12.5" ry="50" transform="rotate(90)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="12.5" ry="50" transform="rotate(105)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="12.5" ry="50" transform="rotate(120)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="12.5" ry="50" transform="rotate(135)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="12.5" ry="50" transform="rotate(150)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="12.5" ry="50" transform="rotate(165)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<circle r="3.5" fill="#B52B40"/></g>
+<g fill="#43234F" font-family="monospace" font-size="13"><text x="145" y="118">&lt;/&gt;</text><text x="295" y="28">&#123; &#125;</text><text x="540" y="40">=&gt;</text></g><ellipse cx="285" cy="92" rx="7" ry="20" transform="rotate(50 285 92)" fill="#00687A" opacity=".4"/><circle cx="420" cy="112" r="3" fill="#B52B40"/></svg>
 </div>
 
 {# =========================================================
@@ -580,7 +724,7 @@
                 pb-20 lg:pb-28">
 
     <div class="relative
-                bg-[#00687A]
+                tempo-offers bg-[#00687A]
                 text-white
                 rounded-[2.5rem]
                 overflow-hidden
@@ -589,12 +733,7 @@
 
 
         {# Décoration Tempo #}
-        <div class="tempo-fragment text-white w-48 h-48 -right-6 -top-3"
-             aria-hidden="true">
-            <span class="top"></span>
-            <span class="mid"></span>
-            <span class="stem"></span>
-        </div>
+        
 
         <div class="absolute right-10 bottom-10 hidden md:block"
              aria-hidden="true">
@@ -1675,7 +1814,52 @@
                         mise en ligne.
                     </span>
 
-                </h2>
+                </h2><svg class="tempo-method-art" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path d="M12 280 C160 280 60 160 185 155 S250 40 280 12" stroke="#00687A" stroke-width="1.2" opacity=".65" stroke-linecap="round"/>
+<g transform="translate(80 90)">
+<ellipse rx="13.5" ry="54" transform="rotate(0)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="13.5" ry="54" transform="rotate(15)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="13.5" ry="54" transform="rotate(30)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="13.5" ry="54" transform="rotate(45)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="13.5" ry="54" transform="rotate(60)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="13.5" ry="54" transform="rotate(75)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="13.5" ry="54" transform="rotate(90)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="13.5" ry="54" transform="rotate(105)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="13.5" ry="54" transform="rotate(120)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="13.5" ry="54" transform="rotate(135)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="13.5" ry="54" transform="rotate(150)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="13.5" ry="54" transform="rotate(165)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<circle r="3.5" fill="#B52B40"/></g>
+<g transform="translate(205 125)">
+<ellipse rx="16.25" ry="65" transform="rotate(0)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="16.25" ry="65" transform="rotate(15)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="16.25" ry="65" transform="rotate(30)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="16.25" ry="65" transform="rotate(45)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="16.25" ry="65" transform="rotate(60)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="16.25" ry="65" transform="rotate(75)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="16.25" ry="65" transform="rotate(90)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="16.25" ry="65" transform="rotate(105)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="16.25" ry="65" transform="rotate(120)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="16.25" ry="65" transform="rotate(135)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="16.25" ry="65" transform="rotate(150)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="16.25" ry="65" transform="rotate(165)" stroke="#43234F" stroke-width="1.1" opacity=".82"/>
+<circle r="3.5" fill="#B52B40"/></g>
+<g transform="translate(125 240)">
+<ellipse rx="11.5" ry="46" transform="rotate(0)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.5" ry="46" transform="rotate(15)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.5" ry="46" transform="rotate(30)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.5" ry="46" transform="rotate(45)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.5" ry="46" transform="rotate(60)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.5" ry="46" transform="rotate(75)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.5" ry="46" transform="rotate(90)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.5" ry="46" transform="rotate(105)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.5" ry="46" transform="rotate(120)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.5" ry="46" transform="rotate(135)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.5" ry="46" transform="rotate(150)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="11.5" ry="46" transform="rotate(165)" stroke="#00687A" stroke-width="1.1" opacity=".82"/>
+<circle r="3.5" fill="#B52B40"/></g>
+<ellipse cx="160" cy="190" rx="8" ry="25" transform="rotate(45 160 190)" fill="#00687A" opacity=".4"/><g fill="#43234F" font-family="monospace" font-size="13"><text x="155" y="35">function()</text><text x="220" y="240">&lt;/&gt;</text></g><circle cx="260" cy="210" r="3" fill="#B52B40"/></svg>
+
 
 
             </div>
@@ -1805,18 +1989,13 @@
                     pb-20 lg:pb-28">
 
         <div class="relative overflow-hidden
-                    bg-[#EFE7DA]
+                    tempo-final bg-[#00687A]
                     rounded-[2.5rem]
                     px-7 py-11
                     sm:px-10
                     lg:px-14 lg:py-14">
 
-            <div class="tempo-fragment text-terracotta w-44 h-44 -right-5 top-3"
-                 aria-hidden="true">
-                <span class="top"></span>
-                <span class="mid"></span>
-                <span class="stem"></span>
-            </div>
+            
 
 
             <div class="relative
@@ -1869,7 +2048,24 @@
                         ↗
                     </span>
 
-                </a>
+                </a><svg class="tempo-final-art" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path d="M12 190 Q110 205 208 30" stroke="#FFFFFF" stroke-width="1.2" opacity=".65" stroke-linecap="round"/>
+<g transform="translate(110 110)">
+<ellipse rx="24" ry="96" transform="rotate(0)" stroke="#FFFFFF" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="24" ry="96" transform="rotate(15)" stroke="#FFFFFF" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="24" ry="96" transform="rotate(30)" stroke="#FFFFFF" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="24" ry="96" transform="rotate(45)" stroke="#FFFFFF" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="24" ry="96" transform="rotate(60)" stroke="#FFFFFF" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="24" ry="96" transform="rotate(75)" stroke="#FFFFFF" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="24" ry="96" transform="rotate(90)" stroke="#FFFFFF" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="24" ry="96" transform="rotate(105)" stroke="#FFFFFF" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="24" ry="96" transform="rotate(120)" stroke="#FFFFFF" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="24" ry="96" transform="rotate(135)" stroke="#FFFFFF" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="24" ry="96" transform="rotate(150)" stroke="#FFFFFF" stroke-width="1.1" opacity=".82"/>
+<ellipse rx="24" ry="96" transform="rotate(165)" stroke="#FFFFFF" stroke-width="1.1" opacity=".82"/>
+<circle r="3.5" fill="#F1A579"/></g>
+</svg>
+
 
             </div>
 

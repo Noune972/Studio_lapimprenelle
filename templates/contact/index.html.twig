@@ -11,44 +11,13 @@
 
 {% block body %}
 
-<section class="relative overflow-hidden bg-[#F7F3EC] text-ink">
+<section class="relative overflow-hidden bg-[#FBF8F3] text-ink isolate">
 
-    {# ============================================================
-       DÉCOR DE FOND — volontairement très discret
-    ============================================================ #}
-
-    <div class="pointer-events-none absolute inset-0 overflow-hidden"
-         aria-hidden="true">
-
-        {# Forme terracotta gauche #}
-        <div class="absolute
-                    -left-24 top-16
-                    w-48 h-72
-                    rounded-[50%]
-                    bg-[#C9653B]/12
-                    rotate-[18deg]">
-        </div>
-
-        {# Forme bleu Tempo droite #}
-        <div class="absolute
-                    -right-28 top-36
-                    w-64 h-64
-                    rounded-full
-                    bg-[#00687A]/8">
-        </div>
-
-        {# Ligne fine #}
-        <div class="absolute
-                    right-[7%] top-20
-                    hidden lg:block
-                    w-48 h-24
-                    border-t border-[#C9653B]/35
-                    rounded-[50%]
-                    rotate-[-12deg]">
-        </div>
-
-    </div>
-
+    {# Décor inférieur, sans recouvrir le contenu #}
+    <svg class="absolute bottom-0 left-0 w-full h-20 lg:h-32 pointer-events-none" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 85 Q180 10 360 85 T720 85 T1080 85 T1440 55 V120 H0Z" fill="#00687A" opacity=".09"/>
+        <path d="M0 35 Q180 0 360 70 T720 70 T1080 50 T1440 80" fill="none" stroke="#C9653B" opacity=".5"/>
+    </svg>
 
     {# ============================================================
        CONTENU
@@ -56,13 +25,13 @@
 
     <div class="relative
                 max-w-7xl mx-auto
-                px-6 sm:px-8 lg:px-12
-                py-16 sm:py-20 lg:py-24">
+                px-4 sm:px-8 lg:px-10
+                pt-12 pb-28 sm:pt-16 lg:pt-20 lg:pb-36">
 
 
         <div class="grid
-                    lg:grid-cols-[0.88fr_1.12fr]
-                    gap-12 lg:gap-16 xl:gap-20
+                    grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(120px,0.38fr)_minmax(0,1.15fr)]
+                    gap-6 lg:gap-5 xl:gap-8
                     items-center">
 
 
@@ -70,8 +39,7 @@
                COLONNE GAUCHE
             ==================================================== #}
 
-            <div>
-
+            <div class="min-w-0">
 
                 {# Label #}
                 <div class="flex items-center gap-4 mb-7">
@@ -90,11 +58,11 @@
 
 
                 {# Titre #}
-                <h1 class="font-display text-3xl leading-[1.12] text-[#172824] sm:text-3xl lg:text-[3.6rem]">
+                <h1 class="font-display text-[clamp(2rem,5vw,3.6rem)] leading-[1.12] text-[#00687A]">
 
                     Discutons de
 
-                    <span class="block text-[#C9653B]">
+                    <span class="block italic text-[#C9653B]">
                         votre projet.
                     </span>
 
@@ -267,75 +235,68 @@
 
 
 
-                {# =================================================
-                   PHOTO
-                ================================================= #}
-
-                <div class="relative
-                            mt-12
-                            hidden lg:block
-                            max-w-lg">
-
-                    <div class="overflow-hidden
-                                rounded-[2rem]
-                                aspect-[16/9]
-                                bg-[#E8DDCE]">
-
-                        <img
-                            src="{{ asset('images/contact.png') }}"
-                            alt="Studio Tempo, agence web"
-                            class="w-full
-                                   h-full
-                                   object-cover"
-                            onerror="this.style.display='none'"
-                        >
-
-                    </div>
-
-                    {# Accent très discret sur la photo #}
-                    <div class="absolute
-                                -right-3 -bottom-3
-                                w-20 h-20
-                                rounded-full
-                                border border-[#C9653B]/30"
-                         aria-hidden="true">
-                    </div>
-
-                </div>
-
-
             </div>
 
 
+
+            {# FLEURS DE CODE — mêmes ellipses que sur la home #}
+            <div class="min-w-0 w-full flex justify-center" aria-hidden="true">
+                <svg class="hidden lg:block w-full h-auto" viewBox="0 0 280 580" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M30 565 C240 510 160 410 210 310 S270 130 170 15" stroke="#00687A" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+                    <path d="M155 460 C260 420 270 340 230 280" stroke="#00687A" stroke-width="1" opacity=".45"/>
+                    {% set flowers = [{x:185,y:55,r:42,color:'#00687A'},{x:210,y:175,r:56,color:'#43234F'},{x:175,y:305,r:43,color:'#00687A'},{x:225,y:420,r:35,color:'#00687A'},{x:140,y:525,r:38,color:'#00687A'}] %}
+                    {% for flower in flowers %}
+                        <g transform="translate({{ flower.x }} {{ flower.y }})">
+                            {% for i in 0..11 %}
+                                <ellipse rx="{{ flower.r * 0.25 }}" ry="{{ flower.r }}" transform="rotate({{ i * 15 }})" stroke="{{ flower.color }}" stroke-width="1" opacity=".75"/>
+                            {% endfor %}
+                            <circle r="4" fill="{{ loop.index is odd ? '#B52B40' : '#43234F' }}"/>
+                        </g>
+                    {% endfor %}
+                    <ellipse cx="176" cy="115" rx="8" ry="24" transform="rotate(-40 176 115)" fill="#00687A" opacity=".4"/>
+                    <ellipse cx="245" cy="250" rx="9" ry="26" transform="rotate(40 245 250)" fill="#00687A" opacity=".55"/>
+                    <ellipse cx="182" cy="370" rx="8" ry="22" transform="rotate(-45 182 370)" fill="#43234F" opacity=".55"/>
+                    <ellipse cx="185" cy="480" rx="9" ry="25" transform="rotate(45 185 480)" fill="#00687A" opacity=".45"/>
+                    <g font-family="monospace" fill="#43234F" font-size="15"><text x="225" y="105">&lt;/&gt;</text><text x="230" y="285">&#123; &#125;</text><text x="230" y="365">=&gt;</text><text x="205" y="495">0101</text><text x="85" y="12">function()</text></g>
+                    {% for dot in [[255,125],[265,240],[245,335],[205,455],[175,560]] %}<circle cx="{{ dot[0] }}" cy="{{ dot[1] }}" r="3" fill="#B52B40"/>{% endfor %}
+                </svg>
+                {# Mobile : frise horizontale dans le flux, jamais derrière les textes #}
+                <svg class="lg:hidden w-full max-w-[360px] h-auto" viewBox="0 0 340 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 82 C90 10 140 100 210 50 S290 12 332 48" stroke="#00687A" stroke-width="1.3" opacity=".65"/>
+                    {% for flower in [{x:45,y:52,r:32,color:'#00687A'},{x:126,y:68,r:23,color:'#43234F'},{x:210,y:43,r:35,color:'#00687A'},{x:293,y:63,r:24,color:'#00687A'}] %}
+                        <g transform="translate({{ flower.x }} {{ flower.y }})">
+                            {% for i in 0..11 %}<ellipse rx="{{ flower.r * 0.25 }}" ry="{{ flower.r }}" transform="rotate({{ i * 15 }})" stroke="{{ flower.color }}" stroke-width=".9" opacity=".8"/>{% endfor %}
+                            <circle r="3" fill="#B52B40"/>
+                        </g>
+                    {% endfor %}
+                    <g font-family="monospace" font-size="12" fill="#43234F"><text x="88" y="22">&lt;/&gt;</text><text x="155" y="104">&#123; &#125;</text><text x="270" y="18">=&gt;</text></g>
+                    <circle cx="78" cy="91" r="2.5" fill="#B52B40"/><circle cx="250" cy="90" r="3" fill="#B52B40"/>
+                </svg>
+            </div>
 
             {# ====================================================
                COLONNE FORMULAIRE
             ==================================================== #}
 
-            <div class="relative">
+            <div class="relative min-w-0">
 
-
-                <div class="relative
+                <div class="relative min-w-0
                             bg-[#FCFAF6]
                             border border-[#00687A]/[0.07]
                             rounded-[2rem]
-                            px-6 py-8
-                            sm:p-9
-                            lg:p-11
-                            xl:p-12
+                            px-4 py-6
+                            sm:p-7
+                            lg:p-6
+                            xl:p-8
                             shadow-[0_20px_60px_rgba(39,48,45,0.06)]">
 
 
                     {# Petit titre mobile / formulaire #}
                     <div class="mb-8">
 
-                        <p class="text-[10px]
-                                  uppercase
-                                  tracking-[0.22em]
-                                  font-semibold
-                                  text-[#C9653B]">
+                        <h2 class="font-display text-3xl text-[#00687A]">
                             Votre demande
-                        </p>
+                        </h2>
 
                         <p class="mt-2
                                   text-sm
@@ -450,7 +411,7 @@
                            NOM + EMAIL
                         ============================================= #}
 
-                        <div class="grid sm:grid-cols-2 gap-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-5">
 
 
                             {# NOM #}
@@ -470,7 +431,7 @@
                                     form.nom,
                                     {
                                         attr: {
-                                            class: 'w-full rounded-xl border border-[#263B3F]/15 bg-transparent px-4 py-3 text-sm text-ink placeholder:text-ink-soft/50 focus:outline-none focus:ring-2 focus:ring-[#00687A]/10 focus:border-[#00687A]/60 transition'
+                                            class: 'w-full min-w-0 max-w-full rounded-xl border border-[#263B3F]/15 bg-transparent px-3 py-3 text-base text-ink placeholder:text-ink-soft/50 focus:outline-none focus:ring-2 focus:ring-[#00687A]/10 focus:border-[#00687A]/60 transition'
                                         }
                                     }
                                 ) }}
@@ -500,7 +461,7 @@
                                     form.email,
                                     {
                                         attr: {
-                                            class: 'w-full rounded-xl border border-[#263B3F]/15 bg-transparent px-4 py-3 text-sm text-ink placeholder:text-ink-soft/50 focus:outline-none focus:ring-2 focus:ring-[#00687A]/10 focus:border-[#00687A]/60 transition'
+                                            class: 'w-full min-w-0 max-w-full rounded-xl border border-[#263B3F]/15 bg-transparent px-3 py-3 text-base text-ink placeholder:text-ink-soft/50 focus:outline-none focus:ring-2 focus:ring-[#00687A]/10 focus:border-[#00687A]/60 transition'
                                         }
                                     }
                                 ) }}
@@ -535,7 +496,7 @@
                                 form.telephone,
                                 {
                                     attr: {
-                                        class: 'w-full rounded-xl border border-[#263B3F]/15 bg-transparent px-4 py-3 text-sm text-ink placeholder:text-ink-soft/50 focus:outline-none focus:ring-2 focus:ring-[#00687A]/10 focus:border-[#00687A]/60 transition'
+                                        class: 'w-full min-w-0 max-w-full rounded-xl border border-[#263B3F]/15 bg-transparent px-3 py-3 text-base text-ink placeholder:text-ink-soft/50 focus:outline-none focus:ring-2 focus:ring-[#00687A]/10 focus:border-[#00687A]/60 transition'
                                     }
                                 }
                             ) }}
@@ -552,7 +513,7 @@
                            TYPE DE PROJET + BUDGET
                         ============================================= #}
 
-                        <div class="grid sm:grid-cols-2 gap-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-5">
 
 
                             {# TYPE DE PROJET #}
@@ -572,7 +533,7 @@
                                     form.typeProjet,
                                     {
                                         attr: {
-                                            class: 'w-full rounded-xl border border-[#263B3F]/15 bg-transparent px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-[#00687A]/10 focus:border-[#00687A]/60 transition'
+                                            class: 'w-full min-w-0 max-w-full rounded-xl border border-[#263B3F]/15 bg-transparent px-3 py-3 text-base text-ink focus:outline-none focus:ring-2 focus:ring-[#00687A]/10 focus:border-[#00687A]/60 transition'
                                         }
                                     }
                                 ) }}
@@ -605,7 +566,7 @@
                                 form.message,
                                 {
                                     attr: {
-                                        class: 'w-full rounded-xl border border-[#263B3F]/15 bg-transparent px-4 py-3 text-sm text-ink min-h-[135px] resize-y placeholder:text-ink-soft/50 focus:outline-none focus:ring-2 focus:ring-[#00687A]/10 focus:border-[#00687A]/60 transition'
+                                        class: 'w-full min-w-0 max-w-full rounded-xl border border-[#263B3F]/15 bg-transparent px-3 py-3 text-base text-ink min-h-[135px] resize-y placeholder:text-ink-soft/50 focus:outline-none focus:ring-2 focus:ring-[#00687A]/10 focus:border-[#00687A]/60 transition'
                                     }
                                 }
                             ) }}
@@ -638,11 +599,12 @@
                         {# =============================================
                            BOUTON
                         ============================================= #}
-<div class="my-6">
+<div class="my-6 min-w-0 w-full">
     <div
         class="cf-turnstile"
         data-sitekey="{{ turnstile_site_key }}"
         data-theme="auto"
+        data-size="flexible"
     ></div>
 </div>
                         <div class="pt-2">
@@ -651,7 +613,7 @@
                                 type="submit"
                                 class="group
                                        inline-flex
-                                       w-full sm:w-auto
+                                       w-full
                                        items-center justify-center
                                        gap-5
                                        rounded-full

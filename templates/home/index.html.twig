@@ -659,7 +659,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     <p class="text-white leading-relaxed">
                         Basée à Toulouse, je travaille étroitement avec les entreprises
-                        de l'agglomération en discutant autour d'un latté. Mais également
+                        de l'agglomération en discutant autour d'un bon latté. Mais également
                         partout en France et à l'international par les moyens de communication digitaux.
                         J'accompagne toutes les structures : professions libérales, artisans,
                         startups, PME, TPE, commerçants, entrepreneurs.
@@ -2470,12 +2470,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         </div>
 
-        {# SÉPARATEUR ÉDITORIAL #}
-
-        <div class="border-t border-[#172824]/20 mt-10 lg:mt-14 pt-10 lg:pt-12">
-
-            <div class="grid lg:grid-cols-[1.5fr_0.5fr] items-center gap-10 lg:gap-16">
-
+        
                 {# TEXTE DE CONTACT #}
 
                 <div class="max-w-2xl">
@@ -2487,31 +2482,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 </div>
 
-                {# BOUTON CIRCULAIRE #}
+                {# BOUTON contact #}
 
                 <div class="flex justify-center lg:justify-end lg:pr-8">
 
-                    <a href="{{ path('app_contact') }}"
-                       class="group relative inline-flex flex-col items-center justify-center gap-3 w-[140px] h-[140px] sm:w-[160px] sm:h-[160px] lg:w-[180px] lg:h-[180px] rounded-full bg-[#00687A] text-white transition-all duration-500 hover:bg-[#005966] hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00687A]">
+                     <a href="{{ path('app_contact') }}"
+                           class="group inline-flex items-center gap-6 rounded-full bg-[#00687A] text-white px-7 py-4 text-sm font-semibold transition-colors duration-300 hover:bg-[#005966]">
 
-                        <svg viewBox="0 0 24 24"
-                             class="w-9 h-9 lg:w-11 lg:h-11 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="1.3"
-                             stroke-linecap="round"
-                             stroke-linejoin="round"
-                             aria-hidden="true">
+                            Parlons de votre projet
 
-                            <path d="M5 19L19 5M5 5h14v14"/>
+                            <span aria-hidden="true"
+                                  class="text-xl transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                                ↗
+                            </span>
 
-                        </svg>
-
-                        <span class="text-sm lg:text-base font-medium">
-                            Parlons-en
-                        </span>
-
-                    </a>
+                        </a>
 
                 </div>
 

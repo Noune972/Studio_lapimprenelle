@@ -2967,115 +2967,458 @@
 
    
 {# =========================================================
-   CTA FINAL — ACCUEIL
+   CTA FINAL — STUDIO TEMPO
+   PIXELS EN LUMIÈRE
 ========================================================= #}
 
-<section class="relative overflow-hidden bg-[#FBF8F2] py-16 sm:py-20 lg:py-28">
+<section id="tempo-cta-final"
+         class="relative isolate overflow-hidden bg-[#FBF8F3] py-14 sm:py-20 lg:py-24">
 
-    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+    {# =====================================================
+       TRAME DE PIXELS
+    ===================================================== #}
 
-        {# SIGNATURE ÉDITORIALE #}
+    <div class="pointer-events-none absolute -right-4 -top-8
+                h-[90%] w-[75%] lg:w-[58%]
+                opacity-40
+                [background-image:radial-gradient(#00687A_1.3px,transparent_1.6px)]
+                [background-size:9px_9px]
+                sm:[background-size:12px_12px]
+                [mask-image:radial-gradient(ellipse_at_85%_20%,black_0%,black_15%,transparent_75%)]"
+         aria-hidden="true">
+    </div>
 
-        <div class="flex items-center gap-3 mb-8 lg:mb-12">
 
-            <span class="block w-10 h-[2px] bg-[#C9653B]"></span>
+    {# =====================================================
+       PIXELS COLORÉS ANIMÉS
+    ===================================================== #}
 
-            <span class="text-xs font-medium uppercase tracking-[0.2em] text-terracotta">
-                Donnons vie à vos idées
+    {% set pixels = [
+        {top: 8, right: 12, color: '#00687A', size: 6},
+        {top: 12, right: 21, color: '#43234F', size: 4},
+        {top: 16, right: 8, color: '#C9653B', size: 7},
+        {top: 19, right: 29, color: '#00687A', size: 4},
+        {top: 22, right: 16, color: '#B52B40', size: 5},
+        {top: 26, right: 5, color: '#00687A', size: 4},
+        {top: 29, right: 23, color: '#C9653B', size: 6},
+        {top: 33, right: 11, color: '#43234F', size: 5},
+        {top: 36, right: 30, color: '#00687A', size: 4},
+        {top: 40, right: 7, color: '#B52B40', size: 6},
+        {top: 44, right: 19, color: '#C9653B', size: 4},
+        {top: 48, right: 13, color: '#00687A', size: 5},
+        {top: 5, right: 35, color: '#43234F', size: 4},
+        {top: 9, right: 4, color: '#C9653B', size: 5},
+        {top: 15, right: 39, color: '#00687A', size: 4},
+        {top: 24, right: 34, color: '#B52B40', size: 4},
+        {top: 32, right: 3, color: '#C9653B', size: 6},
+        {top: 38, right: 25, color: '#43234F', size: 5},
+        {top: 46, right: 32, color: '#00687A', size: 4},
+        {top: 53, right: 8, color: '#C9653B', size: 5}
+    ] %}
+
+    <div class="pointer-events-none absolute inset-0 opacity-70"
+         aria-hidden="true">
+
+        {% for pixel in pixels %}
+
+            <span data-cta-pixel
+                  class="absolute rounded-[1px]"
+                  style="
+                      top: {{ pixel.top }}%;
+                      right: {{ pixel.right }}%;
+                      width: {{ pixel.size }}px;
+                      height: {{ pixel.size }}px;
+                      background-color: {{ pixel.color }};
+                  ">
             </span>
 
-        </div>
+        {% endfor %}
 
-        {# TITRE ET ROSACE #}
+    </div>
 
-        <div class="grid lg:grid-cols-[1.5fr_0.5fr] items-center gap-8 lg:gap-12">
 
-            <div>
+    {# =====================================================
+       CONTENU PRINCIPAL
+    ===================================================== #}
 
-                <h2 class="font-display text-3xl leading-[1.12] text-[#172824] sm:text-3xl lg:text-[3.6rem]">
+    <div class="relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
+
+
+        {# TITRE MONUMENTAL #}
+
+        <h2 class="max-w-6xl">
+
+            <span class="block text-[#00687A] uppercase
+                         text-3xl sm:text-5xl lg:text-[4.2rem]
+                         font-extrabold leading-[1.08]"
+                  style="font-family: 'Manrope', sans-serif;
+                         letter-spacing: -0.055em;">
+
                 Et si nous construisions
-                <span class="block italic text-terracotta ">la suite ensemble ?</span>
-            </h2>
+
+            </span>
+
+            <span class="block mt-2 font-display italic
+                         text-3xl sm:text-5xl lg:text-[4.2rem]
+                         leading-[1.12] text-[#C9653B]">
+
+                votre projet ensemble ?
+
+            </span>
+
+        </h2>
 
 
-            </div>
+        {# =================================================
+           TEXTE ET BOUTON
+        ================================================= #}
 
-            {# ROSACE GRAPHIQUE — MOBILE ET DESKTOP #}
+        <div class="mt-7 lg:mt-10 border-t border-[#00687A]/25
+                    pt-6 lg:pt-8
+                    flex flex-col lg:flex-row
+                    lg:items-center lg:justify-between
+                    gap-6 lg:gap-16">
 
-            <div class="flex items-center justify-center lg:justify-end">
 
-                <svg viewBox="0 0 300 300"
-                     class="w-full max-w-[150px] sm:max-w-[200px] lg:max-w-[300px]"
-                     aria-hidden="true">
+            <p class="max-w-3xl text-ink-soft
+                      text-base sm:text-lg leading-relaxed">
 
-                    <g transform="translate(150 150)"
-                       fill="none"
-                       stroke="#00687A"
-                       stroke-width="0.9">
+                Je m'engage à vous accompagner avec écoute,
+                transparence et exigence, de la première idée
+                à la mise en ligne.
 
-                        {% for i in 0..15 %}
+                Mon objectif : donner vie à une solution qui
+                vous ressemble et qui répond réellement à vos besoins.
 
-                            <ellipse
-                                rx="125"
-                                ry="48"
-                                transform="rotate({{ i * 11.25 }})"
-                            />
+            </p>
 
-                        {% endfor %}
 
-                        <circle
-                            r="10"
-                            fill="#C9653B"
-                            stroke="none"
-                        />
+            <a href="{{ path('app_contact') }}"
+               class="group inline-flex items-center justify-center
+                      self-center lg:shrink-0
+                      gap-4 rounded-full
+                      bg-[#00687A] text-white
+                      px-7 py-4 text-sm font-semibold
+                      transition-all duration-300
+                      hover:-translate-y-1
+                      hover:bg-[#005966]
+                      hover:shadow-lg">
 
-                    </g>
+                Démarrer une discussion
 
-                </svg>
+                <span aria-hidden="true"
+                      class="text-xl transition-transform duration-300
+                             group-hover:translate-x-1
+                             group-hover:-translate-y-1">
 
-            </div>
+                    ↗
 
-        </div>
+                </span>
 
-        
-                {# TEXTE DE CONTACT #}
-
-                <div class="max-w-2xl">
-
-                    <p class="text-base sm:text-lg leading-relaxed text-ink-soft mb-4">
-
-                        Vous avez un projet de création de site internet,
-                        de refonte ou de développement sur mesure ?
-
-                </div>
-
-                {# BOUTON contact #}
-
-                <div class="flex justify-center lg:justify-end lg:pr-8">
-
-                     <a href="{{ path('app_contact') }}"
-                           class="group inline-flex items-center gap-6 rounded-full bg-[#00687A] text-white px-7 py-4 text-sm font-semibold transition-colors duration-300 hover:bg-[#005966]">
-
-                            Parlons de votre projet
-
-                            <span aria-hidden="true"
-                                  class="text-xl transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
-                                ↗
-                            </span>
-
-                        </a>
-
-                </div>
-
-            </div>
+            </a>
 
         </div>
 
-        
+
+        {# =================================================
+           FILET NUMÉRIQUE ANIMÉ
+        ================================================= #}
+
+        <div class="mt-9 lg:mt-12 flex items-center gap-3">
+
+            <div class="relative h-px flex-1
+                        [background-image:repeating-linear-gradient(90deg,#00687A55_0px,#00687A55_4px,transparent_4px,transparent_9px)]"
+                 aria-hidden="true">
+
+                <span data-cta-signal
+                      class="absolute -top-[3px] left-0
+                             h-[7px] w-[7px]
+                             rounded-[1px] bg-[#C9653B]">
+                </span>
+
+            </div>
+
+            <button data-cta-pause
+                    type="button"
+                    class="flex h-11 w-11 shrink-0 items-center
+                           justify-center text-xs text-[#00687A]"
+                    aria-label="Mettre les animations en pause"
+                    aria-pressed="false">
+
+                Ⅱ
+
+            </button>
+
+        </div>
 
     </div>
 
 </section>
+
+
+{# =========================================================
+   JAVASCRIPT — ANIMATION DES PIXELS
+========================================================= #}
+
+<script>
+(function () {
+
+    function initTempoCTA() {
+
+        const root = document.getElementById('tempo-cta-final');
+
+        if (!root || root.__tempoCTACleanup) return;
+
+        if (typeof Element.prototype.animate !== 'function') return;
+
+        const pixels = root.querySelectorAll('[data-cta-pixel]');
+        const signal = root.querySelector('[data-cta-signal]');
+        const button = root.querySelector('[data-cta-pause]');
+
+        const motionPreference = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        );
+
+        let paused = motionPreference.matches;
+        let visible = false;
+
+        const animations = [];
+
+
+        {# ANIMATION DES PIXELS #}
+
+        pixels.forEach(function (pixel, index) {
+
+            const animation = pixel.animate([
+
+                {
+                    opacity: 0.25,
+                    transform: 'scale(0.7)'
+                },
+
+                {
+                    opacity: 1,
+                    transform: 'scale(1.2)',
+                    offset: 0.5
+                },
+
+                {
+                    opacity: 0.25,
+                    transform: 'scale(0.7)'
+                }
+
+            ], {
+
+                duration: 3800 + (index % 5) * 400,
+                delay: -(index * 230),
+                iterations: Infinity,
+                easing: 'ease-in-out'
+
+            });
+
+            animation.pause();
+
+            animations.push(animation);
+
+        });
+
+
+        {# ANIMATION DU FILET NUMÉRIQUE #}
+
+        if (signal) {
+
+            const signalAnimation = signal.animate([
+
+                {
+                    left: '0%'
+                },
+
+                {
+                    left: 'calc(100% - 7px)'
+                }
+
+            ], {
+
+                duration: 6500,
+                iterations: Infinity,
+                direction: 'alternate',
+                easing: 'ease-in-out'
+
+            });
+
+            signalAnimation.pause();
+
+            animations.push(signalAnimation);
+
+        }
+
+
+        function updateAnimations() {
+
+            const running =
+                visible && !paused && !document.hidden;
+
+            animations.forEach(function (animation) {
+
+                if (running) {
+
+                    animation.play();
+
+                } else {
+
+                    animation.pause();
+
+                }
+
+            });
+
+            button.textContent = paused ? '▶' : 'Ⅱ';
+
+            button.setAttribute(
+                'aria-pressed',
+                String(paused)
+            );
+
+            button.setAttribute(
+                'aria-label',
+                paused
+                    ? "Reprendre les animations"
+                    : "Mettre les animations en pause"
+            );
+
+        }
+
+
+        function toggleAnimations() {
+
+            paused = !paused;
+
+            updateAnimations();
+
+        }
+
+
+        function handleMotionChange(event) {
+
+            paused = event.matches;
+
+            updateAnimations();
+
+        }
+
+
+        {# ARRÊT AUTOMATIQUE HORS ÉCRAN #}
+
+        let observer = null;
+
+        if ('IntersectionObserver' in window) {
+
+            observer = new IntersectionObserver(function (entries) {
+
+                visible = entries.some(function (entry) {
+
+                    return entry.isIntersecting;
+
+                });
+
+                updateAnimations();
+
+            }, {
+
+                threshold: 0.1
+
+            });
+
+            observer.observe(root);
+
+        } else {
+
+            visible = true;
+
+        }
+
+
+        button.addEventListener('click', toggleAnimations);
+
+        document.addEventListener(
+            'visibilitychange',
+            updateAnimations
+        );
+
+        motionPreference.addEventListener(
+            'change',
+            handleMotionChange
+        );
+
+
+        {# NETTOYAGE POUR SYMFONY UX TURBO #}
+
+        root.__tempoCTACleanup = function () {
+
+            if (observer) observer.disconnect();
+
+            animations.forEach(function (animation) {
+
+                animation.cancel();
+
+            });
+
+            button.removeEventListener(
+                'click',
+                toggleAnimations
+            );
+
+            document.removeEventListener(
+                'visibilitychange',
+                updateAnimations
+            );
+
+            motionPreference.removeEventListener(
+                'change',
+                handleMotionChange
+            );
+
+            delete root.__tempoCTACleanup;
+
+        };
+
+        updateAnimations();
+
+    }
+
+
+    if (!window.__tempoCTAInitialized) {
+
+        window.__tempoCTAInitialized = true;
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            initTempoCTA
+        );
+
+        document.addEventListener(
+            'turbo:load',
+            initTempoCTA
+        );
+
+        document.addEventListener('turbo:before-cache', function () {
+
+            const root = document.getElementById('tempo-cta-final');
+
+            if (root && root.__tempoCTACleanup) {
+
+                root.__tempoCTACleanup();
+
+            }
+
+        });
+
+    }
+
+    initTempoCTA();
+
+})();
+</script>
 
 
 </div>

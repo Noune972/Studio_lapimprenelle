@@ -1085,7 +1085,7 @@
 
     <div class="relative pl-11 lg:pl-16 flex flex-col gap-5">
         <span class="absolute left-[15px] lg:left-[19px] top-4 lg:top-5 bottom-[-36px] lg:bottom-[-40px] w-[2px] bg-[#00687A]" aria-hidden="true"></span>
-        <span data-tempo-step class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">02</span>
+        <span data-tempo-step class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#43234F] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">02</span>
     <h3 class="font-display text-2xl text-[#172824] lg:pt-1">
         Transformer l'attention en action.
     </h3>
@@ -1106,7 +1106,7 @@
 
     <div class="relative pl-11 lg:pl-16 flex flex-col gap-5">
         <span class="absolute left-[15px] lg:left-[19px] top-4 lg:top-5 bottom-[-36px] lg:bottom-[-40px] w-[2px] bg-[#00687A]" aria-hidden="true"></span>
-        <span data-tempo-step class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">03</span>
+        <span data-tempo-step class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#A94F2C] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">03</span>
     <h3 class="font-display text-2xl text-[#172824] lg:pt-1">
         Être visible auprès des bonnes personnes.
     </h3>
@@ -1136,7 +1136,7 @@
 
     <div class="relative pl-11 lg:pl-16 flex flex-col gap-5">
         <span class="absolute left-[15px] lg:left-[19px] top-4 lg:top-5 bottom-0 w-[2px] bg-[#00687A]" aria-hidden="true"></span>
-        <span data-tempo-step class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">04</span>
+        <span data-tempo-step class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#B52B40] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">04</span>
     <h3 class="font-display text-2xl text-[#172824] lg:pt-1">
         Construire aujourd'hui, anticiper demain.
     </h3>
@@ -1199,7 +1199,6 @@
 
         const petals = Array.from(root.querySelectorAll('[data-tempo-petal]'));
         const fragments = Array.from(root.querySelectorAll('[data-tempo-fragment]'));
-        const steps = Array.from(root.querySelectorAll('[data-tempo-step]'));
         const heart = root.querySelector('[data-tempo-heart]');
         const word = root.querySelector('[data-tempo-word]');
         const code = root.querySelector('[data-tempo-code]');
@@ -1276,10 +1275,6 @@
                 fragment.textContent = p.fragments[i] || '';
             });
 
-            steps.forEach((step, i) => {
-                step.classList.toggle('ring-4', i === phase);
-                step.classList.toggle('ring-[#00687A]/15', i === phase);
-            });
         }
 
         function stop() {
@@ -1396,8 +1391,98 @@
         };
     }
 
+    // Frise : révélation progressive à l'arrivée de chaque étape à l'écran.
+    // Les textes et la ligne bleue restent toujours visibles.
+    function initFrise(root) {
+        if (root.__tempoFriseCleanup) return;
+
+        const steps = Array.from(root.querySelectorAll('[data-tempo-step]'));
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        if (!steps.length || motionPreference.matches ||
+            !('IntersectionObserver' in window) ||
+            typeof Element.prototype.animate !== 'function') return;
+
+        const revealed = new Set();
+        const animations = new Set();
+
+        steps.forEach(step => {
+            step.style.opacity = '0';
+        });
+
+        function reveal(step, animate, delay = 0) {
+            if (revealed.has(step)) return;
+            revealed.add(step);
+            step.style.removeProperty('opacity');
+            observer.unobserve(step);
+
+            if (!animate || motionPreference.matches) return;
+
+            const animation = step.animate([
+                { opacity: 0, transform: 'translateY(8px) scale(.72)' },
+                { opacity: 1, transform: 'translateY(0) scale(1.07)', offset: 0.72 },
+                { opacity: 1, transform: 'translateY(0) scale(1)' }
+            ], {
+                duration: 540,
+                delay,
+                easing: 'cubic-bezier(.22,.61,.36,1)',
+                fill: 'backwards'
+            });
+
+            animations.add(animation);
+            animation.onfinish = () => animations.delete(animation);
+            animation.oncancel = () => animations.delete(animation);
+        }
+
+        const observer = new IntersectionObserver(entries => {
+            let stagger = 0;
+
+            entries.sort((a, b) => steps.indexOf(a.target) - steps.indexOf(b.target))
+                .forEach(entry => {
+                    // En cas d'arrivée directe au milieu de la page, les étapes
+                    // déjà dépassées restent visibles.
+                    if (entry.rootBounds &&
+                        entry.boundingClientRect.bottom < entry.rootBounds.top) {
+                        reveal(entry.target, false);
+                    } else if (entry.isIntersecting) {
+                        reveal(entry.target, true, stagger * 90);
+                        stagger++;
+                    }
+                });
+        }, {
+            root: null,
+            threshold: 0.15,
+            rootMargin: '0px 0px -12% 0px'
+        });
+
+        steps.forEach(step => observer.observe(step));
+
+        function onMotionChange(event) {
+            if (!event.matches) return;
+            observer.disconnect();
+            animations.forEach(animation => animation.cancel());
+            steps.forEach(step => {
+                revealed.add(step);
+                step.style.removeProperty('opacity');
+            });
+        }
+
+        motionPreference.addEventListener('change', onMotionChange);
+
+        root.__tempoFriseCleanup = function () {
+            observer.disconnect();
+            animations.forEach(animation => animation.cancel());
+            steps.forEach(step => step.style.removeProperty('opacity'));
+            motionPreference.removeEventListener('change', onMotionChange);
+            delete root.__tempoFriseCleanup;
+        };
+    }
+
     function initAll() {
-        document.querySelectorAll('[data-tempo-approche-rosace]').forEach(initRosace);
+        document.querySelectorAll('[data-tempo-approche-rosace]').forEach(root => {
+            initRosace(root);
+            initFrise(root);
+        });
     }
 
     if (!window.__tempoApprocheRosaceBound) {
@@ -1407,6 +1492,7 @@
         document.addEventListener('turbo:before-cache', function () {
             document.querySelectorAll('[data-tempo-approche-rosace]').forEach(root => {
                 if (root.__tempoRosaceCleanup) root.__tempoRosaceCleanup();
+                if (root.__tempoFriseCleanup) root.__tempoFriseCleanup();
             });
         });
     }

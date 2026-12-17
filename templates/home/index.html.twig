@@ -2536,143 +2536,226 @@
 
 
 {# =========================================================
-   DERNIERS ARTICLES DU BLOG — ENCRE BLEUE
+   DERNIERS ARTICLES DU BLOG — À LA UNE
 ========================================================= #}
 
-<section id="blog-accueil" class="bg-[#FBF8F3]">
+<section id="blog-accueil" class="bg-[#FBF8F3] py-10 sm:py-12 lg:py-14">
 
-    {# =====================================================
-       EN-TÊTE ÉDITORIAL BLEU
-    ===================================================== #}
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
 
-    <div class="bg-[#00687A] py-12 sm:py-14 lg:py-16">
+        {# EN-TÊTE #}
 
-        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+        <div class="flex flex-col lg:flex-row lg:items-end
+                    lg:justify-between gap-5 mb-8">
 
-            <p class="mb-5 text-xs font-semibold uppercase
-                      tracking-[0.2em] text-white">
+            <div>
 
-                Le blog de Studio Tempo
+                <p class="text-xs font-semibold uppercase
+                          tracking-[0.18em] text-[#A94F2C] mb-4">
 
-            </p>
+                    Le blog de Studio Tempo
 
-            <h2 class="font-display text-3xl sm:text-4xl
-                       lg:text-[3.6rem] leading-[1.12] text-white">
+                </p>
 
-                Conseils, idées et
+                <h2 class="font-display text-3xl sm:text-4xl
+                           lg:text-[3.2rem] leading-[1.12]
+                           text-[#172824]">
 
-                <span class="block italic text-[#EFE4D3]">
-                    actualités utiles.
-                </span>
+                    Conseils, idées et
 
-            </h2>
+                    <span class="italic text-[#00687A]">
+                        actualités utiles.
+                    </span>
 
-            <p class="mt-5 max-w-3xl text-base sm:text-lg
-                      leading-7 text-white">
+                </h2>
 
-                Des conseils pratiques et des idées pour faire évoluer
-                votre présence en ligne, à votre rythme.
+                <p class="mt-4 text-base leading-relaxed text-ink-soft">
 
-            </p>
+                    Des conseils pratiques et des idées pour faire évoluer
+                    votre présence en ligne, à votre rythme.
+
+                </p>
+
+            </div>
+
+            {# LIEN VERS LE BLOG — DESKTOP #}
+
+            <a href="{{ path('app_article_index') }}"
+               class="hidden lg:inline-flex items-center gap-3
+                      shrink-0 text-sm font-semibold text-[#00687A]
+                      hover:text-[#A94F2C] transition-colors">
+
+                Tous les articles
+
+                <span aria-hidden="true">→</span>
+
+            </a>
 
         </div>
 
-    </div>
 
-
-    {# =====================================================
-       LISTE ÉDITORIALE DES ARTICLES
-    ===================================================== #}
-
-    <div class="max-w-7xl mx-auto px-6 sm:px-10
-                pt-3 pb-14 lg:pt-5 lg:pb-20">
+        {# =====================================================
+           ARTICLES
+        ===================================================== #}
 
         {% if latestArticles is defined and latestArticles|length > 0 %}
 
-            <div class="divide-y divide-[#00687A]/20">
+            <div class="grid grid-cols-1
+                        {% if latestArticles|length > 1 %}
+                            lg:grid-cols-[1.1fr_1fr]
+                        {% endif %}
+                        gap-6 lg:gap-x-10 lg:gap-y-6">
 
                 {% for article in latestArticles|slice(0, 3) %}
 
-                    {% set extrait = article.extrait|default('Découvrez cet article sur le blog de Studio Tempo.')|striptags %}
-
-                    <article class="group relative py-7 sm:py-9 lg:py-10">
-
-                        {# TITRE #}
-
-                        <h3 class="font-extrabold text-lg sm:text-xl
-                                   lg:text-[1.6rem] leading-snug
-                                   text-[#172824]
-                                   transition-colors duration-300
-                                   group-hover:text-[#00687A]"
-                            style="font-family: 'Manrope', sans-serif;">
-
-                            {{ article.titre }}
-
-                        </h3>
+                    {% set extrait = article.extrait
+                        |default('Découvrez cet article sur le blog de Studio Tempo.')
+                        |striptags %}
 
 
-                        {# EXTRAIT #}
+                    {% if loop.first %}
 
-                        <p class="mt-3 text-sm sm:text-base
-                                  leading-7 text-[#56615f]
-                                  line-clamp-3">
+                        {# =============================================
+                           ARTICLE PRINCIPAL — FOND BLEU
+                        ============================================= #}
 
-                            {{ extrait|slice(0, 450) }}{% if extrait|length > 450 %}…{% endif %}
+                        <article class="group relative flex flex-col
+                                        justify-center min-w-0
+                                        rounded-[1.5rem]
+                                        bg-[#00687A] text-white
+                                        p-6 sm:p-8 lg:p-9
+                                        {% if latestArticles|length > 2 %}
+                                            lg:row-span-2
+                                        {% endif %}
+                                        transition-colors duration-300
+                                        hover:bg-[#005B6B]
+                                        focus-within:ring-2
+                                        focus-within:ring-[#00687A]
+                                        focus-within:ring-offset-2">
 
-                        </p>
+                            {% if article.publishedAt %}
+
+                                <time
+                                    datetime="{{ article.publishedAt|date('Y-m-d') }}"
+                                    class="text-xs text-white/85 mb-4">
+
+                                    {{ article.publishedAt|date('d/m/Y') }}
+
+                                </time>
+
+                            {% endif %}
 
 
-                        {# DATE ET LIEN #}
+                            <h3 class="font-display text-2xl
+                                       sm:text-3xl lg:text-[1.9rem]
+                                       leading-tight mb-4">
 
-                        <div class="mt-5 flex items-center
-                                    justify-between gap-4">
+                                {{ article.titre }}
 
-                            <span class="text-xs sm:text-sm
-                                         text-[#68736F]">
+                            </h3>
 
-                                {% if article.publishedAt %}
 
-                                    <time datetime="{{ article.publishedAt|date('Y-m-d') }}">
+                            <p class="text-sm sm:text-base
+                                      leading-relaxed text-white/95
+                                      line-clamp-3">
 
-                                        {{ article.publishedAt|date('d/m/Y') }}
+                                {{ extrait }}
 
-                                    </time>
-
-                                {% else %}
-
-                                    À découvrir
-
-                                {% endif %}
-
-                            </span>
+                            </p>
 
 
                             <a href="{{ path('app_article_show', {slug: article.slug}) }}"
+                               aria-label="Lire l'article {{ article.titre }}"
                                class="inline-flex items-center gap-3
-                                      text-sm font-semibold
-                                      text-[#00687A]
-                                      transition-colors duration-300
-                                      hover:text-[#A94F2C]
+                                      mt-5 text-sm font-semibold text-white
                                       after:absolute after:inset-0
-                                      after:content-['']"
-                               aria-label="Lire l'article {{ article.titre }}">
+                                      after:rounded-[1.5rem]">
 
                                 Lire l'article
 
                                 <span aria-hidden="true"
-                                      class="text-lg transition-transform
+                                      class="transition-transform
                                              duration-300
-                                             group-hover:translate-x-1">
+                                             motion-safe:group-hover:translate-x-1">
 
-                                    →
+                                    ↗
 
                                 </span>
 
                             </a>
 
-                        </div>
+                        </article>
 
-                    </article>
+
+                    {% else %}
+
+                        {# =============================================
+                           ARTICLES SECONDAIRES — SANS CARTE
+                        ============================================= #}
+
+                        <article class="group relative min-w-0
+                                        flex flex-col justify-center
+                                        py-2 lg:py-1">
+
+                            {% if article.publishedAt %}
+
+                                <time
+                                    datetime="{{ article.publishedAt|date('Y-m-d') }}"
+                                    class="text-xs text-[#68736F] mb-2">
+
+                                    {{ article.publishedAt|date('d/m/Y') }}
+
+                                </time>
+
+                            {% endif %}
+
+
+                            <h3 class="text-lg sm:text-xl
+                                       lg:text-[1.25rem]
+                                       font-bold leading-snug
+                                       text-[#172824]
+                                       [font-family:Manrope,sans-serif]
+                                       transition-colors duration-300
+                                       group-hover:text-[#00687A]">
+
+                                {{ article.titre }}
+
+                            </h3>
+
+
+                            <p class="mt-2 text-sm sm:text-base
+                                      leading-relaxed text-ink-soft
+                                      line-clamp-3 lg:line-clamp-2">
+
+                                {{ extrait }}
+
+                            </p>
+
+
+                            <a href="{{ path('app_article_show', {slug: article.slug}) }}"
+                               aria-label="Lire l'article {{ article.titre }}"
+                               class="inline-flex items-center gap-2
+                                      mt-3 text-sm font-semibold
+                                      text-[#00687A]
+                                      hover:text-[#A94F2C]
+                                      after:absolute after:inset-0">
+
+                                Lire l'article
+
+                                <span aria-hidden="true"
+                                      class="transition-transform
+                                             duration-300
+                                             motion-safe:group-hover:translate-x-1">
+
+                                    ↗
+
+                                </span>
+
+                            </a>
+
+                        </article>
+
+                    {% endif %}
 
                 {% endfor %}
 
@@ -2681,32 +2764,24 @@
         {% endif %}
 
 
-        {# =================================================
-           BOUTON — TOUS LES ARTICLES
-        ================================================= #}
+        {# =====================================================
+           ACCÈS AU BLOG — MOBILE ET TABLETTE
+        ===================================================== #}
 
-        <div class="mt-8 lg:mt-12 flex justify-center">
+        <div class="lg:hidden mt-7 text-center">
 
             <a href="{{ path('app_article_index') }}"
-               class="group inline-flex items-center
-                      justify-center gap-4
-                      rounded-full
+               class="inline-flex items-center justify-center
+                      gap-3 rounded-full
                       border border-[#00687A]
-                      px-8 py-4
-                      text-sm font-semibold text-[#00687A]
-                      transition-all duration-300
-                      hover:bg-[#00687A] hover:text-white">
+                      px-6 py-3 text-sm font-semibold
+                      text-[#00687A]
+                      hover:bg-[#00687A] hover:text-white
+                      transition-colors duration-300">
 
                 Tous les articles
 
-                <span aria-hidden="true"
-                      class="transition-transform
-                             duration-300
-                             group-hover:translate-x-1">
-
-                    →
-
-                </span>
+                <span aria-hidden="true">→</span>
 
             </a>
 

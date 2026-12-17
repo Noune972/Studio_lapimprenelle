@@ -7,11 +7,11 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
 {% endblock %}
 
 {% block body %}
-<div id="tempo-creation-page" class="relative overflow-x-clip bg-[#FBF8F3] text-ink font-sans [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4 [&_a]:focus-visible:outline-[#00687A]">
+<div id="tempo-creation-page" class="relative bg-[#FBF8F3] text-ink font-sans [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4 [&_a]:focus-visible:outline-[#00687A]">
 
     {# HERO #}
     <section class="relative mx-auto max-w-7xl px-6 sm:px-10 pt-10 pb-8 sm:pt-14 lg:pt-20 lg:pb-12">
-        <div class="grid min-w-0 items-center gap-8 lg:grid-cols-[1.13fr_0.87fr] lg:gap-8">
+        <div class="grid min-w-0 items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
         <div class="relative z-10 min-w-0">
 
             <p class="text-[#A94F2C] text-sm font-medium tracking-widest uppercase mb-5">
@@ -41,47 +41,25 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
                 </a>
             </div>
         </div>
-        {# Constellation créative — uniquement décorative #}
-        <div class="relative min-w-0 mx-auto w-full max-w-[360px] sm:max-w-[480px] lg:max-w-none" aria-hidden="true">
-            <svg data-tempo-constellation class="block h-auto w-full" viewBox="0 0 530 370" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <path d="M20 340C105 322 178 359 260 308S410 208 470 151S501 115 513 118" stroke="#00687A" stroke-width="1.5" opacity=".8"/>
-                <path d="M52 331C146 254 213 323 300 299S433 160 510 177" stroke="#C9653B" stroke-width="1.2" opacity=".75"/>
-                <circle cx="270" cy="184" r="151" fill="#E6EEEA" opacity=".58"/>
-                <circle cx="270" cy="184" r="157" stroke="#00687A" stroke-dasharray="2 9" opacity=".2"/>
-                <g transform="translate(208 174)" stroke="#00687A" stroke-width="1.8">
-                    <g data-tempo-flower class="[transform-box:fill-box] origin-center">
-                    {% for petal in 0..11 %}
-                        <ellipse cx="0" cy="0" rx="29" ry="116" transform="rotate({{ petal * 15 }})"/>
+        {# Composition vivante : le code devient un dessin algorithmique. #}
+        <div data-kinetic-hero class="relative mx-auto w-full max-w-[390px] lg:max-w-none select-none" aria-hidden="true">
+            <svg class="block h-auto w-full" viewBox="0 0 540 440" role="presentation" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 350 Q180 419 334 340 T520 92 L520 386 Q330 440 22 408Z" fill="#D6E5DF" opacity=".65"/>
+                <circle cx="270" cy="220" r="165" stroke="#00687A" stroke-width=".8" stroke-dasharray="2 7" opacity=".35"/>
+                <path data-kinetic-left d="M127 96 L38 220 L127 344" stroke="#00687A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path data-kinetic-right d="M413 96 L502 220 L413 344" stroke="#00687A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <g transform="translate(270 220)">
+                    {% for petal in 0..15 %}
+                        <ellipse data-kinetic-petal data-index="{{ petal }}" cx="0" cy="0" rx="39" ry="134" transform="rotate({{ petal * 11.25 }})" stroke="{{ petal % 4 == 0 ? '#43234F' : '#00687A' }}" stroke-width="1.25" opacity=".8"/>
                     {% endfor %}
-                    <circle r="13" fill="#FBF8F3"/>
-                    <circle r="4.992" fill="#C9653B" stroke="none"/>
-                    </g>
+                    <circle r="12" fill="#FBF8F3" stroke="#00687A" stroke-width="1.2"/>
+                    <circle r="4" fill="#C9653B"/>
                 </g>
-                <g transform="translate(364 85)" stroke="#BD842C" stroke-width="1.2">
-                    <g data-tempo-flower class="[transform-box:fill-box] origin-center">
-                    {% for petal in 0..11 %}
-                        <ellipse cx="0" cy="0" rx="18" ry="72" transform="rotate({{ petal * 15 }})"/>
-                    {% endfor %}
-                    <circle r="8" fill="#FBF8F3"/>
-                    <circle r="3.072" fill="#B52B40" stroke="none"/>
-                    </g>
-                </g>
-                <g transform="translate(399 247)" stroke="#43234F" stroke-width="1.15">
-                    <g data-tempo-flower class="[transform-box:fill-box] origin-center">
-                    {% for petal in 0..11 %}
-                        <ellipse cx="0" cy="0" rx="14.5" ry="58" transform="rotate({{ petal * 15 }})"/>
-                    {% endfor %}
-                    <circle r="6.375" fill="#FBF8F3"/>
-                    <circle r="2.448" fill="#B52B40" stroke="none"/>
-                    </g>
-                </g>
-                <g stroke="#43234F" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".75">
-                    <path d="M84 94l-9 7 9 7 M104 94l9 7-9 7 M97 91l-6 20"/>
-                    <path d="M464 297q-8 0-8 8v3l-5 4 5 4v3q0 8 8 8 M478 297q8 0 8 8v3l5 4-5 4v3q0 8-8 8"/>
-                </g>
-                <circle cx="480" cy="145" r="3.7" fill="#B52B40"/>
-                <circle cx="91" cy="317" r="3" fill="#00687A"/>
-                <circle cx="315" cy="297" r="3" fill="#BD842C"/>
+                <path d="M161 389L363 51" stroke="#43234F" stroke-width="1.2" stroke-dasharray="4 8" opacity=".45"/>
+                <circle data-kinetic-dot cx="363" cy="51" r="5" fill="#C9653B"/>
+                <circle cx="49" cy="76" r="3" fill="#BD842C"/>
+                <circle cx="474" cy="365" r="3" fill="#43234F"/>
+                <path d="M34 64h30m-15-15v30 M466 381h30m-15-15v30" stroke="#00687A" opacity=".32"/>
             </svg>
         </div>
         </div>
@@ -89,12 +67,12 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
 
     {# INTRODUCTION #}
     
-<section class="mx-auto max-w-7xl px-6 sm:px-10 pt-4 pb-14 lg:pb-24">
+<section class="mx-auto max-w-7xl px-6 sm:px-10 pt-6 pb-14 lg:pb-24">
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+    <div class="grid grid-cols-1 gap-0 border-y border-[#D8CDC0] divide-y divide-[#D8CDC0] lg:divide-y-0 lg:divide-x lg:grid-cols-2">
 
         {# Carte 1 — Création de site internet #}
-        <div class="relative flex h-full flex-col overflow-hidden rounded-[26px] border border-[#DDB9A4] bg-[#FBF1E8] p-6 sm:p-9 lg:p-10 motion-safe:transition motion-safe:hover:-translate-y-1 hover:shadow-lg">
+        <div class="relative flex flex-col py-8 lg:px-10 lg:py-12 first:lg:pl-0 last:lg:pr-0">
 
             <div class="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#F8EDE5] mb-7">
                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -155,7 +133,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
         </div>
 
         {# Carte 2 — Accompagnement local #}
-        <div class="relative flex h-full flex-col overflow-hidden rounded-[26px] border border-[#B5D2D1] bg-[#F1F7F4] p-6 sm:p-9 lg:p-10 motion-safe:transition motion-safe:hover:-translate-y-1 hover:shadow-lg">
+        <div class="relative flex flex-col py-8 lg:px-10 lg:py-12 first:lg:pl-0 last:lg:pr-0">
 
             <div class="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#E6F2F1] mb-7">
                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -236,7 +214,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
    PRESTATIONS — STUDIO TEMPO
 ========================================================= #}
 
-<section class="relative overflow-hidden bg-[#F2EEE6] py-14 lg:py-24">
+<section class="relative bg-[#F2EEE6] py-14 lg:py-24">
 
     <div class="max-w-7xl mx-auto px-6 sm:px-10">
 
@@ -265,29 +243,59 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
 
         </div>
 
-        {# CARTES PRESTATIONS #}
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        {# PRESTATIONS — ATLAS VIVANT #}
+        <div class="grid items-start gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+            <aside class="hidden lg:block lg:sticky lg:top-32" aria-hidden="true">
+                <div class="relative aspect-square">
+                    <svg class="h-full w-full" viewBox="0 0 300 300" fill="none">
+                        <circle cx="150" cy="150" r="135" stroke="#D8CDC0" stroke-dasharray="2 8"/>
+                        <path d="M30 150H270 M150 30V270" stroke="#D8CDC0" opacity=".65"/>
+                        <g data-kinetic-symbol="0" class="opacity-100">
+                            <rect x="65" y="65" width="170" height="170" rx="8" stroke="#00687A" stroke-width="1.5"/>
+                            <rect x="86" y="86" width="170" height="170" rx="8" stroke="#C9653B" stroke-width="1.5"/>
+                            <path d="M65 98H235M86 119H256M103 156h125m-125 23h86m-86 23h108" stroke="#00687A" stroke-linecap="round" stroke-width="1.5"/>
+                        </g>
+                        <g data-kinetic-symbol="1" class="opacity-0">
+                            <circle cx="150" cy="150" r="95" stroke="#00687A" stroke-width="1.6"/>
+                            <path d="M150 55V245M55 150H245M83 83L217 217M217 83L83 217" stroke="#C9653B" opacity=".65"/>
+                            <rect x="87" y="87" width="126" height="126" rx="8" fill="#FBF8F3"/>
+                            <image href="{{ asset('images/wordpress-officiel.webp') }}" x="98" y="98" width="104" height="104" preserveAspectRatio="xMidYMid meet"/>
+                        </g>
+                        <g data-kinetic-symbol="2" class="opacity-0">
+                            <path d="M150 64L65 150L150 236L235 150Z M150 64V236 M65 150H235" stroke="#43234F" stroke-width="1.35"/>
+                            <circle cx="150" cy="64" r="12" fill="#D6E5DF" stroke="#00687A"/><circle cx="65" cy="150" r="12" fill="#D6E5DF" stroke="#00687A"/>
+                            <circle cx="235" cy="150" r="12" fill="#D6E5DF" stroke="#00687A"/><circle cx="150" cy="236" r="12" fill="#D6E5DF" stroke="#00687A"/>
+                            <rect x="88" y="88" width="124" height="124" rx="8" fill="#FBF8F3"/>
+                            <image href="{{ asset('images/symfony-officiel.webp') }}" x="100" y="100" width="100" height="100" preserveAspectRatio="xMidYMid meet"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="mx-auto flex w-24 items-center justify-between gap-2">
+                    {% for n in 0..2 %}<span data-kinetic-indicator="{{ n }}" class="h-1.5 flex-1 rounded-full {{ n == 0 ? 'bg-[#00687A]' : 'bg-[#D8CDC0]' }} transition-colors"></span>{% endfor %}
+                </div>
+            </aside>
+            <div class="border-t border-[#D8CDC0]">
 
             {# REFONTE #}
-            <article class="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#E7DDD2] border-t-4 border-t-[#00687A] bg-[#FFFCF7] p-6 lg:p-8 motion-safe:transition motion-safe:hover:-translate-y-1 hover:shadow-lg">
+            <article data-kinetic-service class="group relative min-w-0 border-b border-[#D8CDC0] py-8 sm:py-10 lg:py-12 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-[#00687A] motion-safe:before:transition-transform motion-safe:before:duration-700 data-[active=true]:before:scale-x-100">
 
-                <div class="flex items-center justify-between mb-6">
-                    <span class="font-display text-3xl text-[#00687A]
+                <div class="flex items-center gap-5 mb-4">
+                    <span class="font-display text-5xl italic text-[#00687A] opacity-70 group-data-[active=true]:opacity-100
                                  transition-colors">
                         01
                     </span>
 
-                    <div class="w-12 h-12 rounded-full bg-[#00687A]
+                    <div class="w-12 h-12 rounded-none bg-transparent
                                 flex items-center justify-center
-                                text-white text-2xl"
+                                text-[#00687A] text-2xl"
                          aria-hidden="true">
                         ↻
                     </div>
                 </div>
 
-                <div class="h-px w-full bg-[#E7DDD2] mb-6"></div>
+                <div class="hidden"></div>
 
-                <h3 class="font-display text-2xl lg:text-3xl
+                <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl
                            text-[#00687A] mb-5">
                     Refonte de site internet
                 </h3>
@@ -301,7 +309,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
                     les enjeux du référencement naturel.
                 </p>
 
-                <div class="mt-auto pt-6 border-t border-[#E7DDD2]">
+                <div class="mt-5">
                     <span class="text-sm font-medium text-[#A94F2C]">
                         Moderniser votre présence en ligne
                     </span>
@@ -310,25 +318,25 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
             </article>
 
             {# WORDPRESS #}
-            <article class="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#E7DDD2] border-t-4 border-t-[#C9653B] bg-[#FFF8F2] p-6 lg:p-8 motion-safe:transition motion-safe:hover:-translate-y-1 hover:shadow-lg">
+            <article data-kinetic-service class="group relative min-w-0 border-b border-[#D8CDC0] py-8 sm:py-10 lg:py-12 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-[#00687A] motion-safe:before:transition-transform motion-safe:before:duration-700 data-[active=true]:before:scale-x-100">
 
-                <div class="flex items-center justify-between mb-6">
-                    <span class="font-display text-3xl text-[#00687A]
+                <div class="flex items-center gap-5 mb-4">
+                    <span class="font-display text-5xl italic text-[#00687A] opacity-70 group-data-[active=true]:opacity-100
                                  transition-colors">
                         02
                     </span>
 
-                    <div class="w-12 h-12 rounded-full bg-[#A94F2C]
+                    <div class="w-12 h-12 rounded-none bg-transparent
                                 flex items-center justify-center
-                                text-white text-2xl"
+                                text-[#00687A] text-2xl"
                          aria-hidden="true">
                         ✦
                     </div>
                 </div>
 
-                <div class="h-px w-full bg-[#E7DDD2] mb-6"></div>
+                <div class="hidden"></div>
 
-                <h3 class="font-display text-2xl lg:text-3xl
+                <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl
                            text-[#00687A] mb-5">
                     Création de site WordPress
                 </h3>
@@ -342,7 +350,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
                     et gérer leurs contenus en autonomie.
                 </p>
 
-                <div class="mt-auto pt-6 border-t border-[#E7DDD2]">
+                <div class="mt-5">
     <a href="{{ path('app_agence_wordpress_toulouse') }}"
        class="inline-flex items-center gap-2
               text-sm font-semibold text-[#A94F2C]
@@ -355,25 +363,25 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
             </article>
 
             {# SYMFONY #}
-            <article class="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#E7DDD2] border-t-4 border-t-[#BD842C] bg-[#FFFBF0] p-6 lg:p-8 motion-safe:transition motion-safe:hover:-translate-y-1 hover:shadow-lg">
+            <article data-kinetic-service class="group relative min-w-0 border-b border-[#D8CDC0] py-8 sm:py-10 lg:py-12 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-[#00687A] motion-safe:before:transition-transform motion-safe:before:duration-700 data-[active=true]:before:scale-x-100">
 
-                <div class="flex items-center justify-between mb-6">
-                    <span class="font-display text-3xl text-[#00687A]
+                <div class="flex items-center gap-5 mb-4">
+                    <span class="font-display text-5xl italic text-[#00687A] opacity-70 group-data-[active=true]:opacity-100
                                  transition-colors">
                         03
                     </span>
 
-                    <div class="w-12 h-12 rounded-full bg-[#977026]
+                    <div class="w-12 h-12 rounded-none bg-transparent
                                 flex items-center justify-center
-                                text-white text-lg font-semibold"
+                                text-[#43234F] text-lg font-semibold"
                          aria-hidden="true">
                         &lt;/&gt;
                     </div>
                 </div>
 
-                <div class="h-px w-full bg-[#E7DDD2] mb-6"></div>
+                <div class="hidden"></div>
 
-                <h3 class="font-display text-2xl lg:text-3xl
+                <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl
                            text-[#00687A] mb-5">
                     Développement Symfony
                 </h3>
@@ -388,7 +396,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
                 </p>
 
                 {# Maillage interne vers la page Symfony Toulouse #}
-<div class="mt-auto pt-6 border-t border-[#E7DDD2]">
+<div class="mt-5">
     <a href="{{ path('app_developpement_symfony_toulouse') }}"
        class="inline-flex items-center gap-2
               text-sm font-semibold text-[#A94F2C]
@@ -401,9 +409,10 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
             </article>
 
         </div>
+            </div>
 
         {# APPEL À L'ACTION #}
-        <div class="mt-10 flex flex-col gap-6 rounded-[24px] bg-[#E4EFEA] p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+        <div class="mt-10 flex flex-col gap-6 border-y border-[#B5D2D1] py-6 sm:py-8 md:flex-row md:items-center md:justify-between">
 
             <div>
                 <h3 class="font-display text-2xl text-ink mb-2">
@@ -496,7 +505,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
         </div>
 
         {# Colonne visuelle #}
-        <div class="relative overflow-hidden rounded-[28px] border border-[#D9E2D8] bg-[#EFF3E9] p-6 sm:p-9 lg:p-10">
+        <div class="relative border-t-2 border-[#00687A] pt-8 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
 
             <div class="flex items-center justify-center w-14 h-14
                         rounded-2xl bg-[#F8EDE5] mb-8">
@@ -593,7 +602,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
                     gap-10 lg:gap-16 items-center">
 
             {# Colonne visuelle — affichée à droite sur mobile #}
-            <div class="relative overflow-hidden order-2 lg:order-1 rounded-[28px] border border-[#E2CFDA] bg-[#FBF6F8] p-6 sm:p-9 lg:p-10">
+            <div class="relative order-2 lg:order-1 border-t-2 border-[#00687A] pt-8 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
 
                 <div class="flex items-center justify-center w-14 h-14
                             rounded-2xl bg-[#E6F2F1] mb-8">
@@ -813,7 +822,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
         </div>
 
         {# Colonne visuelle #}
-        <div class="relative overflow-hidden rounded-[28px] border border-[#C6DBD6] bg-[#E9F2EF] p-6 sm:p-9 lg:p-10">
+        <div class="relative border-t-2 border-[#00687A] pt-8 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
 
             <div class="flex items-center justify-center w-14 h-14
                         rounded-2xl bg-[#E6F2F1] mb-8">
@@ -947,7 +956,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
             <div class="relative grid grid-cols-1 gap-7 pl-14 before:absolute before:left-[20px] before:top-0 before:bottom-0 before:w-px before:bg-[#00687A]/50 lg:grid-cols-4 lg:gap-6 lg:pl-0 lg:before:left-5 lg:before:right-5 lg:before:top-[22px] lg:before:bottom-auto lg:before:h-px lg:before:w-auto lg:before:bg-gradient-to-r lg:before:from-[#00687A] lg:before:via-[#764260] lg:before:to-[#BD842C]">
 
                 {# ETAPE 01 #}
-                <article class="group relative min-w-0 rounded-[20px] bg-white/70 p-5 ring-1 ring-[#E5DED4] transition-colors data-[active=true]:ring-[#00687A]/45 lg:bg-transparent lg:p-0 lg:ring-0" data-tempo-step>
+                <article class="group relative min-w-0 border-b border-[#D8CDC0] pb-6 lg:border-b-0 lg:pb-0" data-tempo-step>
 
                     <div class="absolute -left-14 top-0 flex items-center lg:static lg:mb-5">
 
@@ -980,7 +989,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
                 </article>
 
                 {# ETAPE 02 #}
-                <article class="group relative min-w-0 rounded-[20px] bg-white/70 p-5 ring-1 ring-[#E5DED4] transition-colors data-[active=true]:ring-[#00687A]/45 lg:bg-transparent lg:p-0 lg:ring-0" data-tempo-step>
+                <article class="group relative min-w-0 border-b border-[#D8CDC0] pb-6 lg:border-b-0 lg:pb-0" data-tempo-step>
 
                     <div class="absolute -left-14 top-0 flex items-center lg:static lg:mb-5">
 
@@ -1013,7 +1022,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
                 </article>
 
                 {# ETAPE 03 #}
-                <article class="group relative min-w-0 rounded-[20px] bg-white/70 p-5 ring-1 ring-[#E5DED4] transition-colors data-[active=true]:ring-[#00687A]/45 lg:bg-transparent lg:p-0 lg:ring-0" data-tempo-step>
+                <article class="group relative min-w-0 border-b border-[#D8CDC0] pb-6 lg:border-b-0 lg:pb-0" data-tempo-step>
 
                     <div class="absolute -left-14 top-0 flex items-center lg:static lg:mb-5">
 
@@ -1047,7 +1056,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
                 </article>
 
                 {# ETAPE 04 #}
-                <article class="group relative min-w-0 rounded-[20px] bg-white/70 p-5 ring-1 ring-[#E5DED4] transition-colors data-[active=true]:ring-[#00687A]/45 lg:bg-transparent lg:p-0 lg:ring-0" data-tempo-step>
+                <article class="group relative min-w-0 border-b border-[#D8CDC0] pb-6 lg:border-b-0 lg:pb-0" data-tempo-step>
 
                     <div class="absolute -left-14 top-0 flex items-center lg:static lg:mb-5">
 
@@ -1083,7 +1092,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
         </div>
 
         {# CONCLUSION #}
-        <div class="mt-10 flex flex-col gap-6 rounded-[24px] bg-[#E4EFEA] p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+        <div class="mt-10 flex flex-col gap-6 border-y border-[#B5D2D1] py-6 sm:py-8 md:flex-row md:items-center md:justify-between">
 
             <p class="text-ink-soft leading-relaxed max-w-2xl">
                 Vous avez un projet de création ou de refonte
@@ -1110,7 +1119,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
     {# LOCAL #}
     <section class="py-10 lg:py-14">
         <div class="max-w-7xl mx-auto px-6 sm:px-10">
-            <div class="grid gap-5 rounded-[28px] bg-[#F8EEDD] p-6 sm:p-9 lg:grid-cols-[0.85fr_1.15fr] lg:gap-x-10 lg:gap-y-4 lg:p-12">
+            <div class="grid gap-5 border-y border-[#D8CDC0] py-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-x-10 lg:gap-y-4 lg:py-12">
                 <h2 class="font-display text-3xl md:text-4xl text-[#00687A] lg:row-span-2 lg:self-center">
                     Votre projet de site internet à Toulouse
                     et en Haute-Garonne
@@ -1170,8 +1179,8 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
         <div class="space-y-5">
 
             {# QUESTION 01 #}
-            <details data-tempo-faq class="group rounded-[20px] border border-[#E4DBD0] bg-white/70 open:border-[#00687A]/40 open:bg-white" open>
-                <summary class="cursor-pointer list-none rounded-[20px] px-5 py-5 sm:px-7 [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00687A]">
+            <details data-tempo-faq class="group border-b border-[#D8CDC0] open:border-[#00687A]" open>
+                <summary class="cursor-pointer list-none px-0 py-5 sm:px-2 [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00687A]">
                     <h3 class="m-0 flex items-center gap-3 sm:gap-5 font-display text-xl sm:text-2xl leading-snug text-[#172824]">
                         <span class="shrink-0 font-sans text-sm font-semibold text-[#00687A]">01.</span>
                         <span class="min-w-0 flex-1">Quel est le prix d'un site internet à Toulouse ?</span>
@@ -1182,7 +1191,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
                         </span>
                     </h3>
                 </summary>
-                <div data-tempo-answer class="px-5 pb-6 sm:pl-16 sm:pr-8">
+                <div data-tempo-answer class="pb-6 pl-7 sm:pl-12 sm:pr-8">
                     <p class="text-ink-soft text-base md:text-lg leading-relaxed">
                             Le prix d’un site internet dépend du nombre de pages, du niveau de personnalisation, des fonctionnalités et des contenus à créer. Chez Studio Tempo, voici mes tarifs de départ :
 
@@ -1209,8 +1218,8 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
             </details>
 
             {# QUESTION 02 #}
-            <details data-tempo-faq class="group rounded-[20px] border border-[#E4DBD0] bg-white/70 open:border-[#00687A]/40 open:bg-white">
-                <summary class="cursor-pointer list-none rounded-[20px] px-5 py-5 sm:px-7 [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00687A]">
+            <details data-tempo-faq class="group border-b border-[#D8CDC0] open:border-[#00687A]">
+                <summary class="cursor-pointer list-none px-0 py-5 sm:px-2 [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00687A]">
                     <h3 class="m-0 flex items-center gap-3 sm:gap-5 font-display text-xl sm:text-2xl leading-snug text-[#172824]">
                         <span class="shrink-0 font-sans text-sm font-semibold text-[#00687A]">02.</span>
                         <span class="min-w-0 flex-1">Combien de temps faut-il pour créer un site internet ?</span>
@@ -1221,7 +1230,7 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
                         </span>
                     </h3>
                 </summary>
-                <div data-tempo-answer class="px-5 pb-6 sm:pl-16 sm:pr-8">
+                <div data-tempo-answer class="pb-6 pl-7 sm:pl-12 sm:pr-8">
                     <p class="text-ink-soft text-base md:text-lg leading-relaxed">
                             Le délai de création dépend de la complexité du projet,
                             du nombre de pages à développer et de la disponibilité
@@ -1237,8 +1246,8 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
             </details>
 
             {# QUESTION 03 #}
-            <details data-tempo-faq class="group rounded-[20px] border border-[#E4DBD0] bg-white/70 open:border-[#00687A]/40 open:bg-white">
-                <summary class="cursor-pointer list-none rounded-[20px] px-5 py-5 sm:px-7 [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00687A]">
+            <details data-tempo-faq class="group border-b border-[#D8CDC0] open:border-[#00687A]">
+                <summary class="cursor-pointer list-none px-0 py-5 sm:px-2 [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00687A]">
                     <h3 class="m-0 flex items-center gap-3 sm:gap-5 font-display text-xl sm:text-2xl leading-snug text-[#172824]">
                         <span class="shrink-0 font-sans text-sm font-semibold text-[#00687A]">03.</span>
                         <span class="min-w-0 flex-1">Mon site internet sera-t-il adapté aux mobiles ?</span>
@@ -1249,7 +1258,7 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
                         </span>
                     </h3>
                 </summary>
-                <div data-tempo-answer class="px-5 pb-6 sm:pl-16 sm:pr-8">
+                <div data-tempo-answer class="pb-6 pl-7 sm:pl-12 sm:pr-8">
                     <p class="text-ink-soft text-base md:text-lg leading-relaxed">
                             Oui. Les sites réalisés par Studio Tempo sont conçus
                             pour s'adapter aux différentes tailles d'écran :
@@ -1265,8 +1274,8 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
             </details>
 
             {# QUESTION 04 #}
-            <details data-tempo-faq class="group rounded-[20px] border border-[#E4DBD0] bg-white/70 open:border-[#00687A]/40 open:bg-white">
-                <summary class="cursor-pointer list-none rounded-[20px] px-5 py-5 sm:px-7 [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00687A]">
+            <details data-tempo-faq class="group border-b border-[#D8CDC0] open:border-[#00687A]">
+                <summary class="cursor-pointer list-none px-0 py-5 sm:px-2 [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00687A]">
                     <h3 class="m-0 flex items-center gap-3 sm:gap-5 font-display text-xl sm:text-2xl leading-snug text-[#172824]">
                         <span class="shrink-0 font-sans text-sm font-semibold text-[#00687A]">04.</span>
                         <span class="min-w-0 flex-1">Mon site internet sera-t-il visible sur Google ?</span>
@@ -1277,7 +1286,7 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
                         </span>
                     </h3>
                 </summary>
-                <div data-tempo-answer class="px-5 pb-6 sm:pl-16 sm:pr-8">
+                <div data-tempo-answer class="pb-6 pl-7 sm:pl-12 sm:pr-8">
                     <p class="text-ink-soft text-base md:text-lg leading-relaxed">
                             Le référencement naturel est pris en compte dès
                             la conception de votre site internet : structure
@@ -1298,7 +1307,7 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
         </div>
 
         {# CTA SOUS LA FAQ #}
-        <div class="relative isolate mt-12 flex flex-col items-start gap-6 overflow-hidden rounded-[28px] bg-[#00687A] px-6 pt-8 pb-24 text-white sm:px-9 md:flex-row md:items-center md:justify-between md:py-10 md:pl-36 lg:pl-44">
+        <div class="relative isolate mt-12 flex flex-col items-start gap-6 overflow-hidden bg-[#00687A] px-6 pt-8 pb-24 text-white sm:px-9 md:flex-row md:items-center md:justify-between md:py-10 md:pl-36 lg:pl-44">
             <div class="pointer-events-none absolute -left-5 -bottom-12 w-36 md:-left-12 md:-bottom-10 md:w-52" aria-hidden="true">
                 <svg class="block h-auto w-full" viewBox="0 0 210 200" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
                     <g transform="translate(65 145)" stroke="#E7B76B" stroke-width="1.1">
@@ -1341,107 +1350,143 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
 </div>
 
 {# Animations légères — sans bibliothèque externe #}
+
 <script>
 (function () {
-    // Réutilisable avec Symfony UX Turbo, même après navigation arrière.
-    if (window.__tempoCreationMotion) {
-        window.__tempoCreationMotion.init();
-        return;
-    }
+    if (window.__tempoAtlas) { window.__tempoAtlas.init(); return; }
+    var page, observer, controller, frame = 0, current = 0;
+    var media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var activeAnimations = new Set();
 
-    var observer = null;
-    var currentPage = null;
-    var animations = new Set();
-
-    function play(element, frames, options) {
-        if (!element || typeof element.animate !== 'function') return;
-        var animation = element.animate(frames, options);
-        animations.add(animation);
-        animation.finished.then(function () { animations.delete(animation); }, function () { animations.delete(animation); });
+    function animate(el, frames, options) {
+        if (media.matches || !el || !el.animate) return;
+        var animation = el.animate(frames, options);
+        activeAnimations.add(animation);
+        animation.finished.then(function () { activeAnimations.delete(animation); },
+            function () { activeAnimations.delete(animation); });
     }
 
     function cleanup() {
         if (observer) observer.disconnect();
-        observer = null;
-        animations.forEach(function (animation) { animation.cancel(); });
-        animations.clear();
-        if (currentPage) {
-            currentPage.querySelectorAll('[data-tempo-step]').forEach(function (step) {
-                step.removeAttribute('data-active');
+        if (controller) controller.abort();
+        if (frame) cancelAnimationFrame(frame);
+        activeAnimations.forEach(function (a) { a.cancel(); });
+        activeAnimations.clear();
+        if (page) {
+            page.querySelectorAll('[data-kinetic-petal]').forEach(function (petal, i) {
+                petal.setAttribute('rx', '39');
+                petal.setAttribute('ry', '134');
+                petal.setAttribute('transform', 'rotate(' + i * 11.25 + ')');
+            });
+            page.querySelectorAll('[data-kinetic-left], [data-kinetic-right], [data-kinetic-dot]').forEach(function (el) {
+                el.removeAttribute('transform');
             });
         }
-        currentPage = null;
+        frame = 0; page = null; observer = null; controller = null;
     }
 
     function init() {
-        var page = document.getElementById('tempo-creation-page');
-        if (page === currentPage) return;
+        var root = document.getElementById('tempo-creation-page');
+        if (root === page) return;
         cleanup();
-        if (!page) return;
+        if (!root) return;
+        page = root;
+        controller = new AbortController();
+        var signal = controller.signal;
+        var hero = root.querySelector('[data-kinetic-hero]');
+        var petals = Array.from(root.querySelectorAll('[data-kinetic-petal]'));
+        var left = root.querySelector('[data-kinetic-left]');
+        var right = root.querySelector('[data-kinetic-right]');
+        var dot = root.querySelector('[data-kinetic-dot]');
+        var services = Array.from(root.querySelectorAll('[data-kinetic-service]'));
+        var symbols = Array.from(root.querySelectorAll('[data-kinetic-symbol]'));
+        var indicators = Array.from(root.querySelectorAll('[data-kinetic-indicator]'));
+        var steps = Array.from(root.querySelectorAll('[data-tempo-step]'));
+        var x = 0, y = 0, tx = 0, ty = 0;
+        current = -1;
 
-        currentPage = page;
-        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion || !('IntersectionObserver' in window)) return;
-
-        observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (!entry.isIntersecting || !observer || currentPage !== page) return;
-                var element = entry.target;
-
-                // Un seul mouvement de chaque rosace, puis retour au dessin statique.
-                if (element.hasAttribute('data-tempo-constellation')) {
-                    element.querySelectorAll('[data-tempo-flower]').forEach(function (flower, index) {
-                        var angle = index % 2 === 0 ? -20 : 20;
-                        play(flower, [
-                            { transform: 'rotate(' + angle + 'deg) scale(.96)' },
-                            { transform: 'rotate(0deg) scale(1)' }
-                        ], {
-                            duration: 1000,
-                            delay: index * 100,
-                            easing: 'cubic-bezier(.22,1,.36,1)'
-                        });
-                    });
-                }
-
-                // Les étapes prennent de la couleur à mesure qu'elles deviennent visibles.
-                if (element.hasAttribute('data-tempo-step')) {
-                    element.dataset.active = 'true';
-                }
-
-                observer.unobserve(element);
+        function shape() {
+            frame = 0;
+            if (page !== root || media.matches) return;
+            x += (tx - x) * .14; y += (ty - y) * .14;
+            petals.forEach(function (petal, i) {
+                petal.setAttribute('rx', (39 + x * 21 * Math.sin(i * .6)).toFixed(2));
+                petal.setAttribute('ry', (134 + y * 18 * Math.cos(i * .5)).toFixed(2));
+                petal.setAttribute('transform', 'rotate(' + (i * 11.25 + 18 * x + 7 * y * Math.sin(i * .55)).toFixed(2) + ')');
             });
-        }, { threshold: 0.18 });
+            if (left) left.setAttribute('transform', 'translate(' + (-x * 9).toFixed(1) + ' 0)');
+            if (right) right.setAttribute('transform', 'translate(' + (x * 9).toFixed(1) + ' 0)');
+            if (dot) dot.setAttribute('transform', 'translate(' + (x * 11).toFixed(1) + ' ' + (y * 9).toFixed(1) + ')');
+            if (Math.abs(tx - x) + Math.abs(ty - y) > .005) frame = requestAnimationFrame(shape);
+        }
+        function update(a, b) {
+            tx = a; ty = b;
+            if (!frame && !media.matches) frame = requestAnimationFrame(shape);
+        }
+        if (hero && !media.matches) {
+            hero.addEventListener('pointermove', function (e) {
+                if (e.pointerType === 'touch') return; // ne jamais gêner le défilement tactile
+                var r = hero.getBoundingClientRect();
+                update(Math.max(-1, Math.min(1, (e.clientX-r.left)/r.width*2-1)),
+                       Math.max(-1, Math.min(1, (e.clientY-r.top)/r.height*2-1)));
+            }, { passive: true, signal: signal });
+            hero.addEventListener('pointerleave', function () { update(0,0); }, { passive: true, signal: signal });
+            // Un seul mouvement d'ouverture, y compris sur mobile.
+            x = -.7; y = .4; update(0,0);
+        }
 
-        page.querySelectorAll('[data-tempo-constellation], [data-tempo-step]').forEach(function (element) {
-            observer.observe(element);
-        });
-
-        // La FAQ est native et fonctionne sans JavaScript : l'animation est seulement un bonus.
-        page.querySelectorAll('[data-tempo-faq]').forEach(function (item) {
-            // Le DOM peut être restauré depuis le cache Turbo.
-            if (item.dataset.tempoMotionBound === 'true') return;
-            item.dataset.tempoMotionBound = 'true';
-            item.addEventListener('toggle', function () {
-                if (!item.open || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                play(item.querySelector('[data-tempo-answer]'), [
-                    { opacity: .8, transform: 'translateY(-4px)' },
-                    { opacity: 1, transform: 'translateY(0)' }
-                ], { duration: 230, easing: 'ease-out' });
+        function select(index) {
+            if (current === index || index < 0 || index >= services.length) return;
+            current = index;
+            services.forEach(function (row, i) { row.dataset.active = String(i === index); });
+            symbols.forEach(function (symbol, i) {
+                symbol.classList.toggle('opacity-100', i === index);
+                symbol.classList.toggle('opacity-0', i !== index);
+                if (i === index) animate(symbol, [{ opacity: .15 }, { opacity: 1 }],
+                    { duration: 420, easing: 'ease-out' });
             });
-        });
-    }
-
-    // Turbo clone le DOM sans conserver ses écouteurs : retirer le marqueur avant le cache.
-    document.addEventListener('turbo:before-cache', function () {
-        if (currentPage) {
-            currentPage.querySelectorAll('[data-tempo-faq]').forEach(function (item) {
-                delete item.dataset.tempoMotionBound;
+            indicators.forEach(function (indicator, i) {
+                indicator.classList.toggle('bg-[#00687A]', i === index);
+                indicator.classList.toggle('bg-[#D8CDC0]', i !== index);
             });
         }
-        cleanup();
-    });
+        select(0);
+        services.forEach(function (row, i) {
+            row.addEventListener('pointerenter', function (e) {
+                if (e.pointerType !== 'touch') select(i);
+            }, { passive: true, signal: signal });
+            row.addEventListener('focusin', function () { select(i); }, { signal: signal });
+        });
+        if ('IntersectionObserver' in window) {
+            observer = new IntersectionObserver(function (entries) {
+                if (page !== root) return;
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    if (entry.target.hasAttribute('data-kinetic-service')) {
+                        select(services.indexOf(entry.target));
+                    } else {
+                        entry.target.dataset.active = 'true';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '-15% 0px -30% 0px', threshold: .12 });
+            services.concat(steps).forEach(function (el) { observer.observe(el); });
+        }
+        root.querySelectorAll('[data-tempo-faq]').forEach(function (faq) {
+            faq.addEventListener('toggle', function () {
+                if (faq.open) animate(faq.querySelector('[data-tempo-answer]'),
+                    [{ opacity: .8, transform: 'translateY(-5px)' }, { opacity: 1, transform: 'translateY(0)' }],
+                    { duration: 230, easing: 'ease-out' });
+            }, { signal: signal });
+        });
+        if (media.addEventListener) media.addEventListener('change', function () {
+            if (page !== root) return;
+            cleanup(); init();
+        }, { signal: signal });
+    }
+    document.addEventListener('turbo:before-cache', cleanup);
     document.addEventListener('turbo:load', init);
-    window.__tempoCreationMotion = { init: init };
+    window.__tempoAtlas = { init: init };
     init();
 })();
 

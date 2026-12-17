@@ -251,30 +251,166 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
                         <circle cx="150" cy="150" r="135" stroke="#D8CDC0" stroke-dasharray="2 8"/>
                         <path d="M30 150H270 M150 30V270" stroke="#D8CDC0" opacity=".65"/>
                         <g data-kinetic-symbol="0" class="opacity-100">
-                            <rect x="65" y="65" width="170" height="170" rx="8" stroke="#00687A" stroke-width="1.5"/>
-                            <rect x="86" y="86" width="170" height="170" rx="8" stroke="#C9653B" stroke-width="1.5"/>
-                            <path d="M65 98H235M86 119H256M103 156h125m-125 23h86m-86 23h108" stroke="#00687A" stroke-linecap="round" stroke-width="1.5"/>
-                        </g>
-                        <g data-kinetic-symbol="1" class="opacity-0">
                             <circle cx="150" cy="150" r="95" stroke="#00687A" stroke-width="1.6"/>
                             <path d="M150 55V245M55 150H245M83 83L217 217M217 83L83 217" stroke="#C9653B" opacity=".65"/>
                             <rect x="87" y="87" width="126" height="126" rx="8" fill="#FBF8F3"/>
                             <image href="{{ asset('images/wordpress-officiel.webp') }}" x="98" y="98" width="104" height="104" preserveAspectRatio="xMidYMid meet"/>
                         </g>
+                        <g data-kinetic-symbol="1" class="opacity-0">
+                            <circle cx="150" cy="150" r="95" stroke="#C9653B" stroke-width="1.25" opacity=".65"/>
+                            <rect x="65" y="70" width="170" height="160" rx="10" stroke="#00687A" stroke-width="1.6"/>
+                            <path d="M65 98H235" stroke="#00687A" stroke-width="1.6"/>
+                            <circle cx="78" cy="84" r="2.5" fill="#00687A"/><circle cx="89" cy="84" r="2.5" fill="#C9653B"/>
+                            <path d="M91 125h15l14 51h65l13-38h-85" fill="#D6E5DF" stroke="#00687A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="129" cy="191" r="7" stroke="#00687A" stroke-width="2.6"/><circle cx="178" cy="191" r="7" stroke="#00687A" stroke-width="2.6"/>
+                            <path d="M166 121v-22m-11 11h22" stroke="#43234F" stroke-width="2.6" stroke-linecap="round"/>
+                            <circle cx="222" cy="216" r="4" fill="#C9653B"/>
+                        </g>
                         <g data-kinetic-symbol="2" class="opacity-0">
+                            <rect x="65" y="65" width="170" height="170" rx="8" stroke="#00687A" stroke-width="1.5"/>
+                            <rect x="86" y="86" width="170" height="170" rx="8" stroke="#C9653B" stroke-width="1.5"/>
+                            <path d="M65 98H235M86 119H256M103 156h125m-125 23h86m-86 23h108" stroke="#00687A" stroke-linecap="round" stroke-width="1.5"/>
+                        </g>
+                        <g data-kinetic-symbol="3" class="opacity-0">
                             <path d="M150 64L65 150L150 236L235 150Z M150 64V236 M65 150H235" stroke="#43234F" stroke-width="1.35"/>
                             <circle cx="150" cy="64" r="12" fill="#D6E5DF" stroke="#00687A"/><circle cx="65" cy="150" r="12" fill="#D6E5DF" stroke="#00687A"/>
                             <circle cx="235" cy="150" r="12" fill="#D6E5DF" stroke="#00687A"/><circle cx="150" cy="236" r="12" fill="#D6E5DF" stroke="#00687A"/>
                             <rect x="88" y="88" width="124" height="124" rx="8" fill="#FBF8F3"/>
                             <image href="{{ asset('images/symfony-officiel.webp') }}" x="100" y="100" width="100" height="100" preserveAspectRatio="xMidYMid meet"/>
                         </g>
+                        <g data-kinetic-symbol="4" class="opacity-0">
+                            <circle cx="150" cy="150" r="94" stroke="#00687A" stroke-width="1" stroke-dasharray="4 7" opacity=".6"/>
+                            <g transform="translate(126 137)" stroke="#00687A" fill="#D6E5DF" stroke-width="1.9" stroke-linejoin="round">
+                                {% for tooth in 0..7 %}
+                                    <rect x="-7" y="-58" width="14" height="22" rx="2" transform="rotate({{ tooth * 45 }})"/>
+                                {% endfor %}
+                                <circle r="44"/>
+                                <circle r="18" fill="#FBF8F3"/>
+                            </g>
+                            <g transform="translate(195 190)" stroke="#43234F" fill="#E9DEE7" stroke-width="1.8" stroke-linejoin="round">
+                                {% for tooth in 0..7 %}
+                                    <rect x="-5" y="-37" width="10" height="15" rx="2" transform="rotate({{ tooth * 45 }})"/>
+                                {% endfor %}
+                                <circle r="29"/>
+                                <circle r="11" fill="#FBF8F3"/>
+                            </g>
+                            <path d="M56 185q-19-40 6-80M64 103l-12 8 15 4M227 104q27 40 11 76M237 180l-10-12 15 1" stroke="#C9653B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <g data-kinetic-symbol="5" class="opacity-0">
+                            <circle cx="150" cy="150" r="96" stroke="#D8CDC0" stroke-dasharray="3 7"/>
+                            <path d="M56 76V232H244" stroke="#00687A" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M56 188H244M56 143H244M56 98H244" stroke="#00687A" stroke-width=".8" opacity=".23"/>
+                            <rect x="78" y="191" width="23" height="40" rx="3" fill="#D6E5DF"/>
+                            <rect x="114" y="171" width="23" height="60" rx="3" fill="#B7D1CC"/>
+                            <rect x="150" y="144" width="23" height="87" rx="3" fill="#78B1B1"/>
+                            <rect x="186" y="107" width="23" height="124" rx="3" fill="#00687A" opacity=".7"/>
+                            <path d="M78 178L125 153L161 135L202 83L239 61" stroke="#00687A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M224 61H239V76" stroke="#00687A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="125" cy="153" r="4" fill="#C9653B"/>
+                            <circle cx="161" cy="135" r="4" fill="#C9653B"/>
+                            <circle cx="202" cy="83" r="4" fill="#43234F"/>
+                        </g>
                     </svg>
                 </div>
-                <div class="mx-auto flex w-24 items-center justify-between gap-2">
-                    {% for n in 0..2 %}<span data-kinetic-indicator="{{ n }}" class="h-1.5 flex-1 rounded-full {{ n == 0 ? 'bg-[#00687A]' : 'bg-[#D8CDC0]' }} transition-colors"></span>{% endfor %}
+                <div class="mx-auto flex w-36 items-center justify-between gap-2">
+                    {% for n in 0..5 %}<span data-kinetic-indicator="{{ n }}" class="h-1.5 flex-1 rounded-full {{ n == 0 ? 'bg-[#00687A]' : 'bg-[#D8CDC0]' }} transition-colors"></span>{% endfor %}
                 </div>
             </aside>
             <div class="w-full min-w-0 border-t border-[#D8CDC0]">
+
+            {# WORDPRESS #}
+            <article data-kinetic-service class="group relative min-w-0 border-b border-[#D8CDC0] py-8 sm:py-10 lg:py-12 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-[#00687A] motion-safe:before:transition-transform motion-safe:before:duration-700 data-[active=true]:before:scale-x-100">
+
+                <div class="flex items-center gap-5 mb-4">
+                    <span class="font-display text-5xl italic text-[#00687A] opacity-70 group-data-[active=true]:opacity-100
+                                 transition-colors">
+                        01
+                    </span>
+
+                    <div class="w-12 h-12 rounded-none bg-transparent
+                                flex items-center justify-center
+                                text-[#00687A] text-2xl"
+                         aria-hidden="true">
+                        ✦
+                    </div>
+                </div>
+
+                <div class="hidden"></div>
+
+                <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl
+                           text-[#00687A] mb-5">
+                    Création de site WordPress
+                </h3>
+
+                <p class="text-ink-soft leading-relaxed mb-8">
+                    Développez votre visibilité grâce à un site
+                    WordPress personnalisé, responsive et simple
+                    à administrer. Une solution adaptée aux
+                    entrepreneurs, artisans et entreprises
+                    souhaitant présenter leurs prestations
+                    et gérer leurs contenus en autonomie.
+                </p>
+
+                <dl class="mb-8 space-y-4 border-l border-[#00687A]/35 pl-4 sm:pl-5">
+                    <div>
+                        <dt class="font-semibold text-[#00687A]">Site One Page</dt>
+                        <dd class="mt-1 text-ink-soft leading-relaxed">
+                            Idéal pour lancer une activité indépendante, présenter un service ou
+                            disposer d'une première présence en ligne : une page unique rassemble
+                            l'essentiel de votre offre et facilite la prise de contact.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt class="font-semibold text-[#00687A]">Site vitrine professionnel</dt>
+                        <dd class="mt-1 text-ink-soft leading-relaxed">
+                            Pour un artisan, une profession libérale ou une entreprise qui dispose
+                            de plusieurs prestations, je crée un site structuré en plusieurs pages,
+                            avec des contenus adaptés à vos clients et à vos objectifs de visibilité.
+                        </dd>
+                    </div>
+                </dl>
+
+                <div class="mt-5">
+    <a href="{{ path('app_agence_wordpress_toulouse') }}"
+       class="inline-flex items-center gap-2
+              text-sm font-semibold text-[#A94F2C]
+              hover:text-[#00687A] transition-colors">
+        Agence WordPress à Toulouse
+        <span aria-hidden="true">↗</span>
+    </a>
+</div>
+
+            </article>
+
+            {# E-COMMERCE #}
+            <article data-kinetic-service class="group relative min-w-0 border-b border-[#D8CDC0] py-8 sm:py-10 lg:py-12 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-[#00687A] motion-safe:before:transition-transform motion-safe:before:duration-700 data-[active=true]:before:scale-x-100">
+                <div class="flex items-center gap-5 mb-4">
+                    <span class="font-display text-5xl italic text-[#00687A] opacity-70 group-data-[active=true]:opacity-100 transition-colors">
+                        02
+                    </span>
+                    <span class="flex h-12 w-12 items-center justify-center text-[#00687A]" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7"><path d="M2 3h3l3 13h11l3-9H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="19" cy="20" r="1.4"/></svg>
+                    </span>
+                </div>
+                <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl text-[#00687A] mb-5">
+                    Création de sites e-commerce
+                </h3>
+                <p class="text-ink-soft leading-relaxed mb-8">
+                    Vous souhaitez vendre vos produits en ligne ? Je conçois des boutiques
+                    e-commerce avec WordPress et WooCommerce, en portant une attention particulière
+                    à la présentation du catalogue, aux fiches produits et à la simplicité du parcours d'achat.
+                    Ensemble, nous définissons les fonctionnalités nécessaires à votre activité,
+                    de la gestion des commandes aux modalités de paiement et de livraison.
+                    Votre boutique doit être agréable à consulter sur mobile comme sur ordinateur
+                    et simple à administrer au quotidien.
+                </p>
+                <div class="mt-5">
+                    <a href="{{ path('app_tarifs') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-[#A94F2C] hover:text-[#00687A] transition-colors">
+                        Découvrir mes tarifs de création e-commerce
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
 
             {# REFONTE #}
             <article data-kinetic-service class="group relative min-w-0 border-b border-[#D8CDC0] py-8 sm:py-10 lg:py-12 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-[#00687A] motion-safe:before:transition-transform motion-safe:before:duration-700 data-[active=true]:before:scale-x-100">
@@ -282,7 +418,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
                 <div class="flex items-center gap-5 mb-4">
                     <span class="font-display text-5xl italic text-[#00687A] opacity-70 group-data-[active=true]:opacity-100
                                  transition-colors">
-                        01
+                        03
                     </span>
 
                     <div class="w-12 h-12 rounded-none bg-transparent
@@ -317,58 +453,13 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
 
             </article>
 
-            {# WORDPRESS #}
-            <article data-kinetic-service class="group relative min-w-0 border-b border-[#D8CDC0] py-8 sm:py-10 lg:py-12 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-[#00687A] motion-safe:before:transition-transform motion-safe:before:duration-700 data-[active=true]:before:scale-x-100">
-
-                <div class="flex items-center gap-5 mb-4">
-                    <span class="font-display text-5xl italic text-[#00687A] opacity-70 group-data-[active=true]:opacity-100
-                                 transition-colors">
-                        02
-                    </span>
-
-                    <div class="w-12 h-12 rounded-none bg-transparent
-                                flex items-center justify-center
-                                text-[#00687A] text-2xl"
-                         aria-hidden="true">
-                        ✦
-                    </div>
-                </div>
-
-                <div class="hidden"></div>
-
-                <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl
-                           text-[#00687A] mb-5">
-                    Création de site WordPress
-                </h3>
-
-                <p class="text-ink-soft leading-relaxed mb-8">
-                    Développez votre visibilité grâce à un site
-                    WordPress personnalisé, responsive et simple
-                    à administrer. Une solution adaptée aux
-                    entrepreneurs, artisans et entreprises
-                    souhaitant présenter leurs prestations
-                    et gérer leurs contenus en autonomie.
-                </p>
-
-                <div class="mt-5">
-    <a href="{{ path('app_agence_wordpress_toulouse') }}"
-       class="inline-flex items-center gap-2
-              text-sm font-semibold text-[#A94F2C]
-              hover:text-[#00687A] transition-colors">
-        Agence WordPress à Toulouse
-        <span aria-hidden="true">↗</span>
-    </a>
-</div>
-
-            </article>
-
             {# SYMFONY #}
             <article data-kinetic-service class="group relative min-w-0 border-b border-[#D8CDC0] py-8 sm:py-10 lg:py-12 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-[#00687A] motion-safe:before:transition-transform motion-safe:before:duration-700 data-[active=true]:before:scale-x-100">
 
                 <div class="flex items-center gap-5 mb-4">
                     <span class="font-display text-5xl italic text-[#00687A] opacity-70 group-data-[active=true]:opacity-100
                                  transition-colors">
-                        03
+                        04
                     </span>
 
                     <div class="w-12 h-12 rounded-none bg-transparent
@@ -406,6 +497,65 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
     </a>
 </div>
 
+            </article>
+
+            {# MAINTENANCE #}
+            <article data-kinetic-service class="group relative min-w-0 border-b border-[#D8CDC0] py-8 sm:py-10 lg:py-12 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-[#00687A] motion-safe:before:transition-transform motion-safe:before:duration-700 data-[active=true]:before:scale-x-100">
+                <div class="flex items-center gap-5 mb-4">
+                    <span class="font-display text-5xl italic text-[#00687A] opacity-70 group-data-[active=true]:opacity-100 transition-colors">
+                        05
+                    </span>
+                    <span class="flex h-12 w-12 items-center justify-center text-[#00687A]" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="7"/></svg>
+                    </span>
+                </div>
+                <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl text-[#00687A] mb-5">
+                    Maintenance de sites internet
+                </h3>
+                <p class="text-ink-soft leading-relaxed mb-8">
+                    Un site internet évolue après sa mise en ligne. Je propose un accompagnement
+                    pour la maintenance de sites WordPress et de solutions Symfony, selon vos besoins.
+                    Cela peut comprendre les mises à jour techniques, la vérification des sauvegardes,
+                    la correction de dysfonctionnements et les évolutions nécessaires à votre activité.
+                    L'objectif est de préserver le bon fonctionnement de votre site et de vous permettre
+                    de vous concentrer sur votre entreprise, plutôt que sur ses contraintes techniques.
+                </p>
+                <div class="mt-5">
+                    <a href="{{ path('app_service') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-[#A94F2C] hover:text-[#00687A] transition-colors">
+                        Découvrir mes services de maintenance web
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
+
+            {# SEO #}
+            <article data-kinetic-service class="group relative min-w-0 border-b border-[#D8CDC0] py-8 sm:py-10 lg:py-12 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-[#00687A] motion-safe:before:transition-transform motion-safe:before:duration-700 data-[active=true]:before:scale-x-100">
+                <div class="flex items-center gap-5 mb-4">
+                    <span class="font-display text-5xl italic text-[#00687A] opacity-70 group-data-[active=true]:opacity-100 transition-colors">
+                        06
+                    </span>
+                    <span class="flex h-12 w-12 items-center justify-center text-[#00687A]" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-7 w-7"><path d="M3 3v18h18M6 17l5-5 4 2 6-9M16 5h5v5"/></svg>
+                    </span>
+                </div>
+                <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl text-[#00687A] mb-5">
+                    Référencement naturel (SEO)
+                </h3>
+                <p class="text-ink-soft leading-relaxed mb-8">
+                    Pour que votre site soit utile à votre entreprise, il doit pouvoir être trouvé.
+                    J'intègre le référencement naturel dès la conception : structure des pages,
+                    optimisation des contenus, performances et liens internes. J'accorde également
+                    une attention particulière au SEO local, pour aider les professionnels à toucher
+                    les internautes qui recherchent leurs services à Toulouse et dans leurs zones
+                    d'intervention. Selon votre projet, je peux vous accompagner dans l'amélioration
+                    d'un site existant ou dans la définition d'une stratégie de contenu adaptée.
+                </p>
+                <div class="mt-5">
+                    <a href="{{ path('app_service') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-[#A94F2C] hover:text-[#00687A] transition-colors">
+                        Découvrir mon accompagnement en référencement naturel
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
             </article>
 
         </div>

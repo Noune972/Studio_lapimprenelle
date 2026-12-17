@@ -895,7 +895,7 @@
    APPROCHE — LE RYTHME D'UN PROJET
 ========================================================= #}
 
-<section class="relative overflow-hidden py-20 lg:py-28 bg-[#FBF8F3]">
+<section data-tempo-approche-rosace class="relative overflow-hidden py-20 lg:py-28 bg-[#FBF8F3]">
 
     <div class="max-w-7xl mx-auto px-6 sm:px-10">
 
@@ -922,36 +922,98 @@
 
             </div>
 
-            {# ROSACE GRAPHIQUE RESPONSIVE #}
+            {# ROSACE ANIMÉE — LE CODE EN FLEUR #}
 
-            <div class="flex items-center justify-center">
+            <div class="mx-auto w-full max-w-[340px] sm:max-w-[370px] lg:max-w-[400px]">
 
-                <svg viewBox="0 0 300 300"
-                     class="w-full max-w-[160px] sm:max-w-[220px] lg:max-w-[290px]"
+                <svg viewBox="0 0 360 260"
+                     class="block h-auto w-full"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg"
                      aria-hidden="true">
 
-                    <g transform="translate(150 150)"
-                       fill="none"
-                       stroke="#00687A"
-                       stroke-width="1">
+                    {# Fragments de code #}
+                    <g font-family="monospace" font-size="12" fill="#43234F" opacity=".8">
+                        <text data-tempo-fragment="0" x="9" y="46">const projet</text>
+                        <text data-tempo-fragment="1" x="351" y="56" text-anchor="end">&#123; idée &#125;</text>
+                        <text data-tempo-fragment="2" x="9" y="216">&lt;main&gt;</text>
+                        <text data-tempo-fragment="3" x="351" y="228" text-anchor="end">create()</text>
+                    </g>
 
-                        {% for i in 0..15 %}
+                    {# Micro-accents, sans surcharge #}
+                    <g fill="#C9653B">
+                        <circle cx="125" cy="23" r="3"/>
+                        <circle cx="278" cy="207" r="3.5"/>
+                        <circle cx="87" cy="242" r="2.5"/>
+                    </g>
+
+                    <g fill="#B52B40">
+                        <circle cx="331" cy="113" r="4"/>
+                        <circle cx="36" cy="160" r="3"/>
+                    </g>
+
+                    {# Pétales algorithmiques #}
+                    <g transform="translate(180 130)"
+                       stroke-width="1.15"
+                       fill="none">
+
+                        {% for i in 0..17 %}
                             <ellipse
-                                rx="125"
-                                ry="48"
-                                transform="rotate({{ i * 11.25 }})"
+                                data-tempo-petal="{{ i }}"
+                                rx="96"
+                                ry="26"
+                                transform="rotate({{ i * 10 - 8 }})"
+                                stroke="{{ i % 6 == 0 ? '#C9653B' : (i % 4 == 0 ? '#43234F' : '#00687A') }}"
+                                opacity=".82"
                             />
                         {% endfor %}
 
-                        <circle r="10"
-                                fill="#C9653B"
-                                stroke="none"/>
+                        {# Cœur de la rosace #}
+                        <circle r="25" fill="#FBF8F3" stroke="#00687A"/>
+                        <circle r="20" stroke="#00687A" opacity=".2"/>
+
+                        <text data-tempo-heart
+                              x="0" y="1"
+                              dominant-baseline="middle"
+                              text-anchor="middle"
+                              font-family="monospace"
+                              font-size="15"
+                              font-weight="600"
+                              fill="#43234F"
+                              stroke="none">&#123; &#125;</text>
 
                     </g>
 
                 </svg>
 
+                {# Titre animé et commande accessible #}
+                <div class="relative flex items-center justify-center gap-2 min-h-[58px]">
+
+                    <div class="text-center" aria-hidden="true">
+                        <p data-tempo-word
+                           class="text-sm sm:text-base font-bold tracking-wider uppercase text-[#00687A]"
+                           style="font-family: 'Manrope', sans-serif;">
+                            Comprendre
+                        </p>
+
+                        <p data-tempo-code
+                           class="mt-1 text-[11px] sm:text-xs font-mono text-[#43234F]">
+                            projet.analyser()
+                        </p>
+                    </div>
+
+                    <button data-tempo-rosace-pause
+                            type="button"
+                            class="shrink-0 flex h-11 w-11 items-center justify-center rounded-full text-sm text-[#00687A] hover:bg-[#00687A]/5 focus-visible:outline-2 focus-visible:outline-[#00687A]"
+                            aria-label="Mettre l'animation de la rosace en pause"
+                            aria-pressed="false">
+                        Ⅱ
+                    </button>
+
+                </div>
+
             </div>
+
 
         </div>
 
@@ -1004,7 +1066,7 @@
     {# FRISE RESPONSIVE — ligne continue jusqu’à la fin du dernier paragraphe #}
     <div class="relative pl-11 lg:pl-16 flex flex-col gap-5">
         <span class="absolute left-[15px] lg:left-[19px] top-4 lg:top-5 bottom-[-36px] lg:bottom-[-40px] w-[2px] bg-[#00687A]" aria-hidden="true"></span>
-        <span class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">01</span>
+        <span data-tempo-step class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">01</span>
     <h3 class="font-display text-2xl text-[#172824] lg:pt-1">
         Comprendre avant de concevoir.
     </h3>
@@ -1023,7 +1085,7 @@
 
     <div class="relative pl-11 lg:pl-16 flex flex-col gap-5">
         <span class="absolute left-[15px] lg:left-[19px] top-4 lg:top-5 bottom-[-36px] lg:bottom-[-40px] w-[2px] bg-[#00687A]" aria-hidden="true"></span>
-        <span class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">02</span>
+        <span data-tempo-step class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">02</span>
     <h3 class="font-display text-2xl text-[#172824] lg:pt-1">
         Transformer l'attention en action.
     </h3>
@@ -1044,7 +1106,7 @@
 
     <div class="relative pl-11 lg:pl-16 flex flex-col gap-5">
         <span class="absolute left-[15px] lg:left-[19px] top-4 lg:top-5 bottom-[-36px] lg:bottom-[-40px] w-[2px] bg-[#00687A]" aria-hidden="true"></span>
-        <span class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">03</span>
+        <span data-tempo-step class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">03</span>
     <h3 class="font-display text-2xl text-[#172824] lg:pt-1">
         Être visible auprès des bonnes personnes.
     </h3>
@@ -1074,7 +1136,7 @@
 
     <div class="relative pl-11 lg:pl-16 flex flex-col gap-5">
         <span class="absolute left-[15px] lg:left-[19px] top-4 lg:top-5 bottom-0 w-[2px] bg-[#00687A]" aria-hidden="true"></span>
-        <span class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">04</span>
+        <span data-tempo-step class="absolute left-0 top-0 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center text-xs lg:text-sm font-semibold z-10" aria-hidden="true">04</span>
     <h3 class="font-display text-2xl text-[#172824] lg:pt-1">
         Construire aujourd'hui, anticiper demain.
     </h3>
@@ -1097,11 +1159,11 @@
    COLONNE GAUCHE — CONTACT
 ================================================= #}
 
-<div class="lg:col-start-1 lg:row-start-2 lg:self-end">
+<div class="lg:col-start-1 lg:row-start-2 lg:pt-12">
 
                     {# APPEL À L'ACTION #}
 
-                    <div class="mt-4">
+                    <div class="mt-4 flex justify-center lg:justify-start">
 
                         <a href="{{ path('app_contact') }}"
                            class="group inline-flex items-center gap-6 rounded-full bg-[#00687A] text-white px-7 py-4 text-sm font-semibold transition-colors duration-300 hover:bg-[#005966]">
@@ -1126,6 +1188,232 @@
     </div>
 
 </section>
+{# =========================================================
+   ANIMATION — LE CODE EN FLEUR
+   Sans bibliothèque externe, compatible Symfony UX Turbo
+========================================================= #}
+<script>
+(function () {
+    function initRosace(root) {
+        if (root.__tempoRosaceCleanup) return;
+
+        const petals = Array.from(root.querySelectorAll('[data-tempo-petal]'));
+        const fragments = Array.from(root.querySelectorAll('[data-tempo-fragment]'));
+        const steps = Array.from(root.querySelectorAll('[data-tempo-step]'));
+        const heart = root.querySelector('[data-tempo-heart]');
+        const word = root.querySelector('[data-tempo-word]');
+        const code = root.querySelector('[data-tempo-code]');
+        const button = root.querySelector('[data-tempo-rosace-pause]');
+        const graphic = heart && heart.closest('svg');
+
+        if (!petals.length || !heart || !word || !code || !button || !graphic) return;
+
+        const phases = [
+            {
+                word: 'Comprendre',
+                code: 'projet.analyser()',
+                heart: '{ }',
+                fragments: ['const projet', '{ idée }', '<main>', 'create()'],
+                rx: 96, ry: 26, angle: -8
+            },
+            {
+                word: 'Concevoir',
+                code: 'design.concevoir()',
+                heart: '< >',
+                fragments: ['design()', '{ UX }', 'layout', 'style.css'],
+                rx: 108, ry: 38, angle: 12
+            },
+            {
+                word: 'Référencer',
+                code: 'site.referencer()',
+                heart: 'SEO',
+                fragments: ['<meta>', 'index()', 'search', 'SEO'],
+                rx: 110, ry: 25, angle: 35
+            },
+            {
+                word: 'Faire évoluer',
+                code: 'site.optimiser()',
+                heart: '++',
+                fragments: ['update()', 'version 2', 'cache', 'performance'],
+                rx: 100, ry: 49, angle: 55
+            }
+        ];
+
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let paused = motionPreference.matches;
+        let visible = false;
+        let phase = 0;
+        let timer = null;
+        let raf = null;
+        let observer = null;
+
+        function geometry(index, i) {
+            const p = phases[index];
+            return {
+                rx: p.rx - (index === 2 && i % 2 ? 12 : 0),
+                ry: index === 3 && i % 2 ? 28 : p.ry,
+                angle: i * 10 + p.angle
+            };
+        }
+
+        let positions = petals.map((_, i) => geometry(0, i));
+
+        function draw() {
+            petals.forEach((petal, i) => {
+                const pos = positions[i];
+                petal.setAttribute('rx', pos.rx.toFixed(2));
+                petal.setAttribute('ry', pos.ry.toFixed(2));
+                petal.setAttribute('transform', 'rotate(' + pos.angle.toFixed(2) + ')');
+            });
+        }
+
+        function updateLabels() {
+            const p = phases[phase];
+            word.textContent = p.word;
+            code.textContent = p.code;
+            heart.textContent = p.heart;
+            fragments.forEach((fragment, i) => {
+                fragment.textContent = p.fragments[i] || '';
+            });
+
+            steps.forEach((step, i) => {
+                step.classList.toggle('ring-4', i === phase);
+                step.classList.toggle('ring-[#00687A]/15', i === phase);
+            });
+        }
+
+        function stop() {
+            clearTimeout(timer);
+            timer = null;
+            if (raf !== null) cancelAnimationFrame(raf);
+            raf = null;
+        }
+
+        function canAnimate() {
+            return root.isConnected && visible && !paused && !document.hidden;
+        }
+
+        function schedule(delay) {
+            stop();
+            if (canAnimate()) timer = setTimeout(advance, delay);
+        }
+
+        function advance() {
+            if (!canAnimate()) return;
+
+            const from = positions.map(p => ({ ...p }));
+            phase = (phase + 1) % phases.length;
+            const to = petals.map((_, i) => geometry(phase, i));
+            const start = performance.now();
+            const duration = 1600;
+
+            updateLabels();
+
+            function tick(now) {
+                if (!canAnimate()) {
+                    raf = null;
+                    return;
+                }
+
+                const progress = Math.min(1, (now - start) / duration);
+                const eased = 0.5 - Math.cos(progress * Math.PI) / 2;
+
+                positions = from.map((p, i) => ({
+                    rx: p.rx + (to[i].rx - p.rx) * eased,
+                    ry: p.ry + (to[i].ry - p.ry) * eased,
+                    angle: p.angle + (to[i].angle - p.angle) * eased
+                }));
+
+                draw();
+
+                if (progress < 1) {
+                    raf = requestAnimationFrame(tick);
+                } else {
+                    raf = null;
+                    schedule(1900);
+                }
+            }
+
+            raf = requestAnimationFrame(tick);
+        }
+
+        function updateButton() {
+            button.textContent = paused ? '▶' : 'Ⅱ';
+            button.setAttribute('aria-pressed', String(paused));
+            button.setAttribute('aria-label', paused
+                ? "Reprendre l'animation de la rosace"
+                : "Mettre l'animation de la rosace en pause");
+        }
+
+        function toggle() {
+            paused = !paused;
+            updateButton();
+            if (paused) stop();
+            else schedule(900);
+        }
+
+        function handleVisibility() {
+            if (document.hidden) stop();
+            else if (canAnimate()) schedule(900);
+        }
+
+        function handleMotionChange(event) {
+            paused = event.matches;
+            updateButton();
+            if (paused) stop();
+            else schedule(900);
+        }
+
+        button.addEventListener('click', toggle);
+        document.addEventListener('visibilitychange', handleVisibility);
+        motionPreference.addEventListener('change', handleMotionChange);
+
+        draw();
+        updateLabels();
+        updateButton();
+
+        // L'animation s'arrête hors écran pour limiter le travail du navigateur.
+        if ('IntersectionObserver' in window) {
+            observer = new IntersectionObserver(entries => {
+                visible = entries.some(entry => entry.isIntersecting);
+                if (visible && !paused) schedule(1900);
+                else stop();
+            }, { threshold: 0.1 });
+
+            observer.observe(graphic);
+        } else {
+            visible = true;
+            schedule(1900);
+        }
+
+        root.__tempoRosaceCleanup = function () {
+            stop();
+            if (observer) observer.disconnect();
+            button.removeEventListener('click', toggle);
+            document.removeEventListener('visibilitychange', handleVisibility);
+            motionPreference.removeEventListener('change', handleMotionChange);
+            delete root.__tempoRosaceCleanup;
+        };
+    }
+
+    function initAll() {
+        document.querySelectorAll('[data-tempo-approche-rosace]').forEach(initRosace);
+    }
+
+    if (!window.__tempoApprocheRosaceBound) {
+        window.__tempoApprocheRosaceBound = true;
+        document.addEventListener('DOMContentLoaded', initAll);
+        document.addEventListener('turbo:load', initAll);
+        document.addEventListener('turbo:before-cache', function () {
+            document.querySelectorAll('[data-tempo-approche-rosace]').forEach(root => {
+                if (root.__tempoRosaceCleanup) root.__tempoRosaceCleanup();
+            });
+        });
+    }
+
+    initAll();
+})();
+</script>
     {# =========================================================
        CRÉATION DE SITES + CARROUSEL DES SERVICES
     ========================================================= #}

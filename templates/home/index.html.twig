@@ -2536,17 +2536,21 @@
 
 
 {# =========================================================
-   DERNIERS ARTICLES DU BLOG — À LA UNE
+   BLOG — CARROUSEL HORIZONTAL STUDIO TEMPO
 ========================================================= #}
 
-<section id="blog-accueil" class="bg-[#FBF8F3] py-10 sm:py-12 lg:py-14">
+<section id="blog-accueil"
+         class="bg-[#FBF8F3] py-12 lg:py-16">
 
     <div class="max-w-7xl mx-auto px-6 sm:px-10">
 
-        {# EN-TÊTE #}
+        {# =====================================================
+           EN-TÊTE
+        ===================================================== #}
 
-        <div class="flex flex-col lg:flex-row lg:items-end
-                    lg:justify-between gap-5 mb-8">
+        <div class="flex flex-col lg:flex-row
+                    lg:items-end lg:justify-between
+                    gap-6 mb-8">
 
             <div>
 
@@ -2558,12 +2562,12 @@
                 </p>
 
                 <h2 class="font-display text-3xl sm:text-4xl
-                           lg:text-[3.2rem] leading-[1.12]
+                           lg:text-[3.6rem] leading-[1.12]
                            text-[#172824]">
 
                     Conseils, idées et
 
-                    <span class="italic text-[#00687A]">
+                    <span class="italic text-[#A94F2C]">
                         actualités utiles.
                     </span>
 
@@ -2572,104 +2576,252 @@
                 <p class="mt-4 text-base leading-relaxed text-ink-soft">
 
                     Des conseils pratiques et des idées pour faire évoluer
-                    votre présence en ligne, à votre rythme.
+                    votre présence en ligne.
 
                 </p>
 
             </div>
 
-            {# LIEN VERS LE BLOG — DESKTOP #}
+            {# =================================================
+               NAVIGATION DU CARROUSEL
+            ================================================= #}
 
-            <a href="{{ path('app_article_index') }}"
-               class="hidden lg:inline-flex items-center gap-3
-                      shrink-0 text-sm font-semibold text-[#00687A]
-                      hover:text-[#A94F2C] transition-colors">
+            <div class="flex flex-row lg:flex-col
+                        items-center lg:items-end
+                        justify-between gap-4 shrink-0">
 
-                Tous les articles
+                {# TOUS LES ARTICLES #}
 
-                <span aria-hidden="true">→</span>
+                <a href="{{ path('app_article_index') }}"
+                   class="inline-flex items-center gap-3
+                          text-sm font-semibold text-[#A94F2C]
+                          hover:text-[#172824] transition-colors">
 
-            </a>
+                    Tous les articles
+
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+                {% if latestArticles is defined and latestArticles|length > 1 %}
+
+                    <div class="flex items-center gap-3"
+                         aria-label="Navigation des articles">
+
+                        {# FLÈCHE PRÉCÉDENTE #}
+
+                        <button
+                            type="button"
+                            aria-label="Voir les articles précédents"
+                            aria-controls="tempo-blog-track"
+
+                            onclick="
+                                const track = this.closest('section').querySelector('[data-blog-track]');
+                                const card = track.querySelector('[data-blog-card]');
+                                const gap = parseFloat(getComputedStyle(track).gap) || 0;
+
+                                track.scrollBy({
+                                    left: -(card.getBoundingClientRect().width + gap),
+                                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+                                });
+                            "
+
+                            class="w-12 h-12 rounded-full
+                                   border border-[#C9653B]
+                                   text-[#A94F2C]
+                                   flex items-center justify-center
+                                   hover:bg-[#A94F2C] hover:text-white
+                                   transition-colors duration-300">
+
+                            <svg viewBox="0 0 24 24"
+                                 class="w-5 h-5"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="m14 6-6 6 6 6"/>
+
+                            </svg>
+
+                        </button>
+
+                        {# FLÈCHE SUIVANTE #}
+
+                        <button
+                            type="button"
+                            aria-label="Voir les articles suivants"
+                            aria-controls="tempo-blog-track"
+
+                            onclick="
+                                const track = this.closest('section').querySelector('[data-blog-track]');
+                                const card = track.querySelector('[data-blog-card]');
+                                const gap = parseFloat(getComputedStyle(track).gap) || 0;
+
+                                track.scrollBy({
+                                    left: card.getBoundingClientRect().width + gap,
+                                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+                                });
+                            "
+
+                            class="w-12 h-12 rounded-full
+                                   bg-[#C9653B] text-white
+                                   flex items-center justify-center
+                                   hover:bg-[#A94F2C]
+                                   transition-colors duration-300">
+
+                            <svg viewBox="0 0 24 24"
+                                 class="w-5 h-5"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="m10 6 6 6-6 6"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
 
         </div>
 
-
         {# =====================================================
-           ARTICLES
+           CARROUSEL DES ARTICLES
         ===================================================== #}
 
         {% if latestArticles is defined and latestArticles|length > 0 %}
 
-            <div class="grid grid-cols-1
-                        {% if latestArticles|length > 1 %}
-                            lg:grid-cols-[1.1fr_1fr]
-                        {% endif %}
-                        gap-6 lg:gap-x-10 lg:gap-y-6">
+            <div
+                id="tempo-blog-track"
+                data-blog-track
+                tabindex="0"
+                aria-label="Articles du blog, défilement horizontal"
 
-                {% for article in latestArticles|slice(0, 3) %}
+                class="flex items-stretch
+                       gap-3 sm:gap-5 lg:gap-6
+                       overflow-x-auto
+                       overscroll-x-contain
+                       snap-x snap-mandatory
+                       scroll-smooth motion-reduce:scroll-auto
+                       pb-5
+                       [scrollbar-width:none]
+                       [&::-webkit-scrollbar]:hidden">
+
+                {% for article in latestArticles|slice(0, 6) %}
+
+                    {% set isBeige = loop.index is odd %}
 
                     {% set extrait = article.extrait
                         |default('Découvrez cet article sur le blog de Studio Tempo.')
                         |striptags %}
 
+                    {# =========================================
+                       CARTE ARTICLE
+                    ========================================= #}
 
-                    {% if loop.first %}
+                    <article
+                        data-blog-card
 
-                        {# =============================================
-                           ARTICLE PRINCIPAL — FOND BLEU
-                        ============================================= #}
+                        class="group relative
+                               shrink-0 min-w-0 snap-start
+                               basis-[88%]
+                               sm:basis-[calc((100%_-_1.25rem)/2)]
+                               lg:basis-[calc((100%_-_3rem)/3)]
 
-                        <article class="group relative flex flex-col
-                                        justify-center min-w-0
-                                        rounded-[1.5rem]
-                                        bg-[#00687A] text-white
-                                        p-6 sm:p-8 lg:p-9
-                                        {% if latestArticles|length > 2 %}
-                                            lg:row-span-2
-                                        {% endif %}
-                                        transition-colors duration-300
-                                        hover:bg-[#005B6B]
-                                        focus-within:ring-2
-                                        focus-within:ring-[#00687A]
-                                        focus-within:ring-offset-2">
+                               flex flex-col
+                               min-h-[380px] lg:min-h-[420px]
 
-                            {% if article.publishedAt %}
+                               rounded-[1.65rem]
+                               overflow-hidden
+                               border border-[#DED5C9]
 
-                                <time
-                                    datetime="{{ article.publishedAt|date('Y-m-d') }}"
-                                    class="text-xs text-white/85 mb-4">
+                               px-6 py-7 lg:px-7 lg:py-8
 
-                                    {{ article.publishedAt|date('d/m/Y') }}
+                               {{ isBeige ? 'bg-[#F1E9DD]' : 'bg-[#FBF8F3]' }}
 
-                                </time>
+                               shadow-[0_8px_24px_rgba(23,40,36,.035)]
+                               transition-shadow duration-300
+                               hover:shadow-md">
 
-                            {% endif %}
+                        {# PETIT ACCENT TERRACOTTA #}
 
+                        <div class="absolute top-0 left-7 right-7
+                                    h-1 rounded-b-full
+                                    bg-[#C9653B]"
+                             aria-hidden="true">
+                        </div>
 
-                            <h3 class="font-display text-2xl
-                                       sm:text-3xl lg:text-[1.9rem]
-                                       leading-tight mb-4">
+                        {# DATE #}
 
-                                {{ article.titre }}
+                        {% if article.publishedAt %}
 
-                            </h3>
+                            <time
+                                datetime="{{ article.publishedAt|date('Y-m-d') }}"
 
+                                class="text-xs font-semibold
+                                       tracking-wide
+                                       text-[#A94F2C] mb-5">
 
-                            <p class="text-sm sm:text-base
-                                      leading-relaxed text-white/95
-                                      line-clamp-3">
+                                {{ article.publishedAt|date('d/m/Y') }}
 
-                                {{ extrait }}
+                            </time>
 
-                            </p>
+                        {% endif %}
 
+                        {# TITRE #}
+
+                        <h3 class="font-display
+                                   text-[1.65rem] lg:text-[1.8rem]
+                                   leading-tight text-[#172824]
+                                   mb-5
+                                   group-hover:text-[#A94F2C]
+                                   transition-colors duration-300">
+
+                            {{ article.titre }}
+
+                        </h3>
+
+                        {# EXTRAIT #}
+
+                        <p class="text-base leading-relaxed
+                                  text-ink-soft
+                                  line-clamp-5 mb-7">
+
+                            {{ extrait }}
+
+                        </p>
+
+                        {# BOUTON LECTURE #}
+
+                        <div class="mt-auto">
 
                             <a href="{{ path('app_article_show', {slug: article.slug}) }}"
+
                                aria-label="Lire l'article {{ article.titre }}"
-                               class="inline-flex items-center gap-3
-                                      mt-5 text-sm font-semibold text-white
-                                      after:absolute after:inset-0
-                                      after:rounded-[1.5rem]">
+
+                               class="inline-flex w-full
+                                      items-center justify-center
+                                      gap-3 rounded-full
+                                      border border-[#C9653B]
+                                      px-5 py-3.5
+                                      text-sm font-semibold
+
+                                      {{ isBeige
+                                          ? 'text-[#A94F2C] hover:bg-[#A94F2C] hover:text-white'
+                                          : 'bg-[#A94F2C] text-white hover:bg-[#8F4025]'
+                                      }}
+
+                                      transition-colors duration-300">
 
                                 Lire l'article
 
@@ -2684,78 +2836,9 @@
 
                             </a>
 
-                        </article>
+                        </div>
 
-
-                    {% else %}
-
-                        {# =============================================
-                           ARTICLES SECONDAIRES — SANS CARTE
-                        ============================================= #}
-
-                        <article class="group relative min-w-0
-                                        flex flex-col justify-center
-                                        py-2 lg:py-1">
-
-                            {% if article.publishedAt %}
-
-                                <time
-                                    datetime="{{ article.publishedAt|date('Y-m-d') }}"
-                                    class="text-xs text-[#68736F] mb-2">
-
-                                    {{ article.publishedAt|date('d/m/Y') }}
-
-                                </time>
-
-                            {% endif %}
-
-
-                            <h3 class="text-lg sm:text-xl
-                                       lg:text-[1.25rem]
-                                       font-bold leading-snug
-                                       text-[#172824]
-                                       [font-family:Manrope,sans-serif]
-                                       transition-colors duration-300
-                                       group-hover:text-[#00687A]">
-
-                                {{ article.titre }}
-
-                            </h3>
-
-
-                            <p class="mt-2 text-sm sm:text-base
-                                      leading-relaxed text-ink-soft
-                                      line-clamp-3 lg:line-clamp-2">
-
-                                {{ extrait }}
-
-                            </p>
-
-
-                            <a href="{{ path('app_article_show', {slug: article.slug}) }}"
-                               aria-label="Lire l'article {{ article.titre }}"
-                               class="inline-flex items-center gap-2
-                                      mt-3 text-sm font-semibold
-                                      text-[#00687A]
-                                      hover:text-[#A94F2C]
-                                      after:absolute after:inset-0">
-
-                                Lire l'article
-
-                                <span aria-hidden="true"
-                                      class="transition-transform
-                                             duration-300
-                                             motion-safe:group-hover:translate-x-1">
-
-                                    ↗
-
-                                </span>
-
-                            </a>
-
-                        </article>
-
-                    {% endif %}
+                    </article>
 
                 {% endfor %}
 
@@ -2763,35 +2846,9 @@
 
         {% endif %}
 
-
-        {# =====================================================
-           ACCÈS AU BLOG — MOBILE ET TABLETTE
-        ===================================================== #}
-
-        <div class="lg:hidden mt-7 text-center">
-
-            <a href="{{ path('app_article_index') }}"
-               class="inline-flex items-center justify-center
-                      gap-3 rounded-full
-                      border border-[#00687A]
-                      px-6 py-3 text-sm font-semibold
-                      text-[#00687A]
-                      hover:bg-[#00687A] hover:text-white
-                      transition-colors duration-300">
-
-                Tous les articles
-
-                <span aria-hidden="true">→</span>
-
-            </a>
-
-        </div>
-
     </div>
 
 </section>
-
-
 
 
    
@@ -2913,11 +2970,10 @@
                       text-base sm:text-lg leading-relaxed">
 
                 Je m'engage à vous accompagner avec écoute,
-                transparence et exigence, de la première idée
+                transparence et efficacité, de la première idée
                 à la mise en ligne.
 
-                Mon objectif : donner vie à une solution qui
-                vous ressemble et qui répond réellement à vos besoins.
+               
 
             </p>
 

@@ -117,140 +117,315 @@
 
 
     {# =====================================================
-       COLONNE TEXTE
+   COLONNE TEXTE
+===================================================== #}
+
+<div>
+
+    <h1 class="text-xs uppercase tracking-widest c-terra-ink font-medium mb-4">
+        Agence web indépendante · TOULOUSE
+    </h1>
+
+    <h2 class="tempo-hero-title text-3xl sm:text-4xl leading-[1.15] mb-4 text-[#00687A] uppercase"
+        style="font-weight: 800; letter-spacing: -0.02em;">
+        Des créations web développées pour performer.
+    </h2>
+
+
+    {# =====================================================
+       PRESTATIONS ANIMÉES — ROTATION 3D STUDIO TEMPO
     ===================================================== #}
-    <div>
 
-        <h1 class="text-xs uppercase tracking-widest c-terra-ink font-medium mb-4 ">
-            Agence web indépendante · TOULOUSE
-        </h1>
+    <div id="tempo-cube-animation"
+         class="relative flex w-full items-center gap-3
+                my-5 sm:my-7">
 
-        <h2 class="tempo-hero-title text-3xl sm:text-4xl leading-[1.15] mb-4 text-[#00687A] uppercase"
-    style=" font-weight: 800; letter-spacing: -0.02em;">
-    Des créations web développées pour performer.
-</h2>
-        
-
-        
-<style>
-    .tempo-typewriter {
-        min-height: 2.5rem;
-        display: flex;
-        align-items: center;
-        margin-bottom: 1.5rem;
-    }
-
-    .tempo-typewriter-text {
-        overflow-wrap: anywhere;
-    }
-
-    .tempo-typewriter-cursor {
-        display: inline-block;
-        height: 1.2em;
-        margin-left: 3px;
-        border-right: 2px solid #C9653B;
-        animation: tempoCursorBlink 0.7s step-end infinite;
-        flex-shrink: 0;
-    }
-
-    @keyframes tempoCursorBlink {
-        50% {
-            opacity: 0;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .tempo-typewriter-cursor {
-            animation: none;
-        }
-    }
-</style>
+        {# Pastille terracotta #}
+        <span class="h-2 w-2 shrink-0 rounded-full bg-[#C9653B]"
+              aria-hidden="true"></span>
 
 
-<div class="tempo-typewriter text-lg"
+        {# ANIMATION CUBE 3D #}
+        <div class="relative min-w-0 flex-1
+                    h-[50px] sm:h-[56px]
+                    [--depth:25px] sm:[--depth:28px]
+                    [perspective:650px]">
+
+            <div id="tempo-cube"
+                 aria-hidden="true"
+                 class="relative h-full w-full
+                        [transform-style:preserve-3d]
+                        [transform:translateZ(calc(var(--depth)*-1))]">
+
+                {# FACE VISIBLE #}
+                <div id="tempo-cube-front"
+                     class="absolute inset-0 flex items-center
+                            [backface-visibility:hidden]
+                            [transform:translateZ(var(--depth))]
+                            text-[#00687A] uppercase
+                            text-[15px] sm:text-lg lg:text-xl
+                            font-bold leading-tight tracking-wide"
+                     style="font-family: 'Manrope', sans-serif;">
+
+                    Création site internet
+
+                </div>
 
 
-     style="font-family: 'Manrope', sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.04em;"
+                {# FACE SUIVANTE #}
+                <div id="tempo-cube-next"
+                     class="absolute inset-0 flex items-center
+                            [backface-visibility:hidden]
+                            [transform:rotateX(-90deg)_translateZ(var(--depth))]
+                            text-[#00687A] uppercase
+                            text-[15px] sm:text-lg lg:text-xl
+                            font-bold leading-tight tracking-wide"
+                     style="font-family: 'Manrope', sans-serif;">
 
-     aria-label="Création sites internet, applications web et mobile sur mesure, refonte, maintenance et référencement">
+                    Application sur mesure
 
-    <span id="tempo-typewriter-text"
-          class="tempo-typewriter-text"
-          aria-hidden="true">Création sites internet</span>
+                </div>
 
-    <span class="tempo-typewriter-cursor"
-          aria-hidden="true"></span>
+            </div>
 
-</div>
+        </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
 
-    const element = document.getElementById('tempo-typewriter-text');
+        {# FILET GRAPHIQUE BLEU #}
+        <span class="h-px w-8 shrink-0 bg-[#00687A]/40 sm:w-16"
+              aria-hidden="true"></span>
 
-    if (!element) return;
 
-    const prestations = [
-        'Création site internet',
-        'Application sur mesure',
-        'Site internet sur mesure',
-        'Refonte site',
-        'Maintenance',
-        'Boutique e-commerce',
-        'Référencement naturel',
-    ];
+        {# CONTRÔLE DE L'ANIMATION #}
+        <button id="tempo-cube-toggle"
+                type="button"
+                class="flex h-11 w-11 shrink-0 items-center justify-center
+                       text-[#00687A] text-sm"
+                aria-label="Mettre l'animation en pause"
+                aria-pressed="false">
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        element.textContent = prestations[0];
-        return;
-    }
+            Ⅱ
 
-    let index = 0;
-    let caractere = 0;
-    let effacement = false;
+        </button>
 
-    element.textContent = '';
 
-    function ecrire() {
+        {# ACCESSIBILITÉ #}
+        <span class="sr-only">
+            Création site internet, application sur mesure,
+            refonte site, maintenance, boutique e-commerce
+            et référencement naturel.
+        </span>
 
-        const texte = prestations[index];
+    </div>
 
-        if (!effacement) {
 
-            caractere++;
+    {# =====================================================
+       JAVASCRIPT — ANIMATION CUBE
+    ===================================================== #}
 
-            element.textContent = texte.substring(0, caractere);
+    <script>
+    (function () {
 
-            if (caractere === texte.length) {
-                effacement = true;
-                setTimeout(ecrire, 1800);
-                return;
+        function initTempoCube() {
+
+            const root = document.getElementById('tempo-cube-animation');
+
+            if (!root || root.dataset.initialized === 'true') return;
+
+            root.dataset.initialized = 'true';
+
+            const cube = document.getElementById('tempo-cube');
+            const front = document.getElementById('tempo-cube-front');
+            const next = document.getElementById('tempo-cube-next');
+            const toggle = document.getElementById('tempo-cube-toggle');
+
+            const prestations = [
+                'Création site internet',
+                'Application sur mesure',
+                'Refonte site',
+                'Maintenance',
+                'Boutique e-commerce',
+                'Référencement naturel'
+            ];
+
+            let index = 0;
+            let timer = null;
+            let animation = null;
+
+            let paused = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches;
+
+            front.textContent = prestations[0];
+            next.textContent = prestations[1];
+
+
+            function programmer() {
+
+                clearTimeout(timer);
+
+                if (!paused && root.isConnected) {
+
+                    timer = setTimeout(pivoter, 2300);
+
+                }
+
             }
 
-            setTimeout(ecrire, 85);
 
-        } else {
+            function pivoter() {
 
-            caractere--;
+                if (paused || !root.isConnected) return;
 
-            element.textContent = texte.substring(0, caractere);
+                const suivant = (index + 1) % prestations.length;
 
-            if (caractere === 0) {
-                effacement = false;
-                index = (index + 1) % prestations.length;
-                setTimeout(ecrire, 350);
-                return;
+                next.textContent = prestations[suivant];
+
+                const profondeur = cube.offsetHeight / 2;
+
+                animation = cube.animate([
+
+                    {
+                        transform:
+                            `translateZ(-${profondeur}px) rotateX(0deg)`
+                    },
+
+                    {
+                        transform:
+                            `translateZ(-${profondeur}px) rotateX(90deg)`
+                    }
+
+                ], {
+
+                    duration: 850,
+                    easing: 'cubic-bezier(.45,.02,.22,1)',
+                    fill: 'forwards'
+
+                });
+
+
+                animation.onfinish = function () {
+
+                    index = suivant;
+
+                    front.textContent = prestations[index];
+
+                    next.textContent =
+                        prestations[(index + 1) % prestations.length];
+
+                    animation.cancel();
+
+                    animation = null;
+
+                    programmer();
+
+                };
+
             }
 
-            setTimeout(ecrire, 45);
+
+            function updateControl() {
+
+                toggle.textContent = paused ? '▶' : 'Ⅱ';
+
+                toggle.setAttribute(
+                    'aria-pressed',
+                    String(paused)
+                );
+
+                toggle.setAttribute(
+                    'aria-label',
+                    paused
+                        ? "Reprendre l'animation"
+                        : "Mettre l'animation en pause"
+                );
+
+            }
+
+
+            function toggleAnimation() {
+
+                paused = !paused;
+
+                if (paused) {
+
+                    clearTimeout(timer);
+
+                    if (animation) animation.pause();
+
+                } else {
+
+                    if (animation) {
+
+                        animation.play();
+
+                    } else {
+
+                        programmer();
+
+                    }
+
+                }
+
+                updateControl();
+
+            }
+
+
+            toggle.addEventListener('click', toggleAnimation);
+
+
+            {# Compatibilité avec Symfony UX Turbo #}
+            document.addEventListener(
+                'turbo:before-cache',
+
+                function () {
+
+                    clearTimeout(timer);
+
+                    if (animation) animation.cancel();
+
+                    toggle.removeEventListener(
+                        'click',
+                        toggleAnimation
+                    );
+
+                    root.removeAttribute('data-initialized');
+
+                },
+
+                { once: true }
+
+            );
+
+
+            updateControl();
+
+            programmer();
+
         }
-    }
 
-    ecrire();
 
-});
-</script>
+        if (!window.__tempoCubeInitialized) {
 
+            window.__tempoCubeInitialized = true;
+
+            document.addEventListener(
+                'turbo:load',
+                initTempoCube
+            );
+
+            document.addEventListener(
+                'DOMContentLoaded',
+                initTempoCube
+            );
+
+        }
+
+        initTempoCube();
+
+    })();
+    </script>
 
         
 <p class="text-ink-soft leading-relaxed mb-8 max-w-md">

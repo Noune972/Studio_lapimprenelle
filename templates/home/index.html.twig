@@ -2004,17 +2004,35 @@
 
                 {% if projets is defined and projets|length > 0 %}
 
-                    <div class="tempo-fan" id="tempo-fan" aria-label="Réalisations Studio Tempo">
+                    <div class="relative h-[440px] sm:h-[505px] lg:h-[590px] isolate touch-pan-y" id="tempo-fan" aria-label="Réalisations Studio Tempo">
 
                         {% for projet in projets|slice(0, 3) %}
 
                             <article
-                                class="tempo-fan-card group flex flex-col overflow-hidden rounded-[18px] border-[5px] border-white bg-white shadow-[0_18px_45px_rgba(23,40,36,.18)] sm:rounded-[24px] sm:border-[7px]"
+                                class="tempo-project-card group flex flex-col overflow-hidden rounded-[18px] border-[5px] border-white bg-white shadow-[0_18px_45px_rgba(23,40,36,.18)] sm:rounded-[24px] sm:border-[7px]
+                                       absolute left-1/2 top-1/2
+                                       w-[72%] sm:w-[56%] lg:w-[48%]
+                                       h-[390px] sm:h-[440px] lg:h-[520px]
+                                       -translate-y-1/2
+                                       data-[position=center]:-translate-x-1/2
+                                       data-[position=center]:rotate-0
+                                       data-[position=center]:z-30
+                                       data-[position=left]:-translate-x-[85%]
+                                       data-[position=left]:-rotate-[9deg]
+                                       data-[position=left]:scale-[.88]
+                                       data-[position=left]:z-10
+                                       data-[position=right]:-translate-x-[15%]
+                                       data-[position=right]:rotate-[9deg]
+                                       data-[position=right]:scale-[.88]
+                                       data-[position=right]:z-10
+                                       data-[position=hidden]:hidden
+                                       transition-[translate,rotate,scale] duration-500
+                                       motion-reduce:transition-none"
                                 data-position="{{ loop.index == 1 ? 'left' : (loop.index == 2 ? 'center' : 'right') }}"
                             >
 
                                 {# IMAGE DU PROJET #}
-                                <div class="relative h-[56%] shrink-0 overflow-hidden bg-[#E7DDD2]">
+                                <div class="relative h-[46%] sm:h-[48%] lg:h-[56%] shrink-0 overflow-hidden bg-[#E7DDD2]">
 
                                     {% if projet.image %}
                                         <img
@@ -2036,7 +2054,7 @@
                                 </div>
 
                                 {# CONTENU DE LA CARTE #}
-                                <div class="flex min-h-0 flex-1 flex-col p-2.5 sm:p-4">
+                                <div class="flex min-h-0 flex-1 flex-col p-3 sm:p-4">
 
                                     {% if projet.typeDeSite %}
                                         <span class="mb-2 w-fit max-w-full truncate rounded-full bg-[#F9E8DC] px-2 py-1 text-[9px] font-semibold text-[#8F4124] sm:px-3 sm:text-[11px]">
@@ -2048,7 +2066,7 @@
                                         {{ projet.titre }}
                                     </h3>
 
-                                    <p class="mt-2 hidden text-xs leading-5 text-[#56615f] sm:line-clamp-2">
+                                    <p class="mt-2 text-xs leading-5 text-[#56615f] line-clamp-2">
                                         {{ projet.description|default('Une réalisation Studio Tempo.')|striptags }}
                                     </p>
 
@@ -2087,7 +2105,7 @@
                             {% for projet in projets|slice(0, 3) %}
                                 <button
                                     type="button"
-                                    class="tempo-fan-dot h-2.5 w-2.5 rounded-full bg-[#00687A]/25 transition-all"
+                                    class="tempo-fan-dot h-2.5 w-2.5 rounded-full bg-[#00687A]/25 aria-[current=true]:bg-[#00687A] aria-[current=true]:scale-125 transition-all"
                                     data-index="{{ loop.index0 }}"
                                     aria-label="Afficher la réalisation {{ loop.index }}"
                                 ></button>
@@ -2116,187 +2134,119 @@
 
 </section>
 
-{# =========================================================
-   JAVASCRIPT — NAVIGATION TACTILE DE L'ÉVENTAIL
-========================================================= #}
-
 <script>
 (function () {
+    const stageId = 'tempo-fan';
+    const mobileOnly = false;
+    const key = '__tempoFan_' + stageId;
 
-    function initTempoFan() {
-
-        const fan = document.getElementById('tempo-fan');
-
-        if (!fan || fan.dataset.initialized === 'true') {
-            return;
-        }
-
+    function init() {
+        const fan = document.getElementById(stageId);
+        if (!fan || fan.dataset.initialized === 'true') return;
+        const cards = Array.from(fan.querySelectorAll('.tempo-project-card'));
+        if (!cards.length) return;
         fan.dataset.initialized = 'true';
 
-        const cards = Array.from(fan.querySelectorAll('.tempo-fan-card'));
         const dots = Array.from(document.querySelectorAll('#tempo-fan-dots .tempo-fan-dot'));
         const prev = document.getElementById('tempo-fan-prev');
         const next = document.getElementById('tempo-fan-next');
+        const desktop = window.matchMedia('(min-width: 1024px)');
+        const controller = new AbortController();
+        const signal = controller.signal;
+        let active = cards.length > 1 ? 1 : 0;
+        let start = null;
+        let blockClickUntil = 0;
+        const isFan = () => !mobileOnly || !desktop.matches;
 
-        if (cards.length === 0) return;
-
-        let activeIndex = Math.min(1, cards.length - 1);
-
-        let startX = 0;
-        let startY = 0;
-        let tracking = false;
-        let suppressClick = false;
-
-        function updateFan() {
-
-            cards.forEach((card, index) => {
-
-                const offset = (index - activeIndex + cards.length) % cards.length;
-
-                let position = 'center';
-
-                if (offset === 1) {
-                    position = 'right';
-                } else if (offset !== 0) {
-                    position = 'left';
-                }
-
+        function update() {
+            const n = cards.length;
+            cards.forEach((card, i) => {
+                const relative = (i - active + n) % n;
+                let position = 'hidden';
+                if (relative === 0) position = 'center';
+                else if (relative === 1) position = 'right';
+                else if (relative === n - 1) position = 'left';
                 card.dataset.position = position;
 
+                const hidden = isFan() && position === 'hidden';
+                card.setAttribute('aria-hidden', hidden ? 'true' : 'false');
+                card.inert = hidden;
             });
-
-            dots.forEach((dot, index) => {
-
-                const active = index === activeIndex;
-
-                dot.style.backgroundColor = active
-                    ? '#00687A'
-                    : 'rgba(0,104,122,.25)';
-
-                dot.style.transform = active
-                    ? 'scale(1.3)'
-                    : 'scale(1)';
-
-                dot.setAttribute('aria-current', active ? 'true' : 'false');
-
-            });
-
-        }
-
-        function move(direction) {
-
-            activeIndex = (activeIndex + direction + cards.length) % cards.length;
-
-            updateFan();
-
-        }
-
-        if (prev) {
-            prev.addEventListener('click', function () {
-                move(-1);
+            dots.forEach((dot, i) => {
+                dot.setAttribute('aria-current', i === active ? 'true' : 'false');
             });
         }
 
-        if (next) {
-            next.addEventListener('click', function () {
-                move(1);
-            });
+        function move(step) {
+            if (!isFan()) return;
+            active = (active + step + cards.length) % cards.length;
+            update();
         }
 
-        dots.forEach((dot, index) => {
+        prev?.addEventListener('click', () => move(-1), { signal });
+        next?.addEventListener('click', () => move(1), { signal });
+        dots.forEach((dot, i) => dot.addEventListener('click', () => {
+            if (!isFan()) return;
+            active = i;
+            update();
+        }, { signal }));
 
-            dot.addEventListener('click', function () {
+        fan.addEventListener('touchstart', event => {
+            if (!isFan() || event.touches.length !== 1) return;
+            start = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+        }, { passive: true, signal });
 
-                activeIndex = index;
+        fan.addEventListener('touchend', event => {
+            if (!start || !event.changedTouches.length) return;
+            const x = event.changedTouches[0].clientX - start.x;
+            const y = event.changedTouches[0].clientY - start.y;
+            start = null;
+            if (!isFan() || Math.abs(x) < 45 || Math.abs(x) <= Math.abs(y)) return;
+            blockClickUntil = Date.now() + 350;
+            move(x < 0 ? 1 : -1);
+        }, { passive: true, signal });
 
-                updateFan();
+        fan.addEventListener('touchcancel', () => { start = null; }, { passive: true, signal });
 
-            });
-
-        });
-
-        // Début du geste tactile
-        fan.addEventListener('touchstart', function (event) {
-
-            if (event.touches.length !== 1) return;
-
-            startX = event.touches[0].clientX;
-            startY = event.touches[0].clientY;
-
-            tracking = true;
-
-        }, { passive: true });
-
-        // Fin du geste tactile
-        fan.addEventListener('touchend', function (event) {
-
-            if (!tracking || !event.changedTouches.length) return;
-
-            tracking = false;
-
-            const deltaX = event.changedTouches[0].clientX - startX;
-            const deltaY = event.changedTouches[0].clientY - startY;
-
-            // Ignore les gestes trop courts et le défilement vertical
-            if (
-                Math.abs(deltaX) < 45 ||
-                Math.abs(deltaX) <= Math.abs(deltaY)
-            ) {
-                return;
-            }
-
-            suppressClick = true;
-
-            move(deltaX < 0 ? 1 : -1);
-
-        }, { passive: true });
-
-        fan.addEventListener('touchcancel', function () {
-            tracking = false;
-        }, { passive: true });
-
-        // Empêche l'ouverture d'un projet après un swipe
-        fan.addEventListener('click', function (event) {
-
-            if (!suppressClick) return;
-
-            event.preventDefault();
-            event.stopPropagation();
-
-            suppressClick = false;
-
-        }, true);
-
-        // Toucher une carte latérale la place au centre
-        cards.forEach((card, index) => {
-
-            card.addEventListener('click', function (event) {
-
-                if (index === activeIndex) return;
-
+        fan.addEventListener('click', event => {
+            if (isFan() && Date.now() < blockClickUntil) {
                 event.preventDefault();
+                event.stopPropagation();
+                blockClickUntil = 0;
+            }
+        }, { capture: true, signal });
 
-                activeIndex = index;
-
-                updateFan();
-
-            });
-
+        cards.forEach((card, i) => {
+            card.addEventListener('click', event => {
+                if (!isFan() || i === active) return;
+                event.preventDefault();
+                active = i;
+                update();
+            }, { signal });
+            card.addEventListener('focusin', event => {
+                if (isFan() && i !== active && event.target.matches(':focus-visible')) {
+                    active = i;
+                    update();
+                }
+            }, { signal });
         });
 
-        updateFan();
-
+        desktop.addEventListener('change', update, { signal });
+        document.addEventListener('turbo:before-cache', () => {
+            controller.abort();
+            delete fan.dataset.initialized;
+        }, { once: true, signal });
+        update();
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initTempoFan);
-    } else {
-        initTempoFan();
+    if (!window[key]) {
+        window[key] = true;
+        document.addEventListener('turbo:load', init);
+        document.addEventListener('DOMContentLoaded', init);
     }
-
+    init();
 })();
 </script>
-
 
     {# =========================================================
        TECHNOLOGIES
@@ -2536,314 +2486,257 @@
 
 
 {# =========================================================
-   BLOG — ÉVENTAIL STUDIO TEMPO
+   BLOG — ÉVENTAIL HARMONISÉ AVEC LES RÉALISATIONS
 ========================================================= #}
 
-<section id="blog-accueil"
-         class="bg-[#FBF8F3] py-12 lg:py-16">
-
+<section id="blog-accueil" class="overflow-hidden bg-[#FBF8F3] py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-6 sm:px-10">
 
-
-        {# =====================================================
-           EN-TÊTE
-        ===================================================== #}
-
-        <div class="flex flex-col lg:flex-row
-                    lg:items-end lg:justify-between
-                    gap-5 mb-8 lg:mb-12">
-
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-8 lg:mb-12">
             <div>
-
-                <p class="text-xs uppercase tracking-[0.18em]
-                          font-semibold text-[#A94F2C] mb-4">
-
+                <p class="text-xs uppercase tracking-[0.18em] font-semibold text-[#A94F2C] mb-4">
                     Le blog de Studio Tempo
-
                 </p>
-
-                <h2 class="font-display text-3xl sm:text-4xl
-                           lg:text-[3.6rem] leading-[1.12]
-                           text-[#172824]">
-
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-[3.6rem] leading-[1.12] text-[#172824]">
                     Conseils, idées et
-
-                    <span class="italic text-[#A94F2C]">
-                        actualités utiles.
-                    </span>
-
+                    <span class="italic text-[#A94F2C]">actualités utiles.</span>
                 </h2>
-
                 <p class="mt-4 text-base leading-relaxed text-ink-soft">
-
-                    Des conseils pratiques et des idées pour faire évoluer
-                    votre présence en ligne, à votre rythme.
-
+                    Des conseils pratiques et des idées pour faire évoluer votre présence en ligne.
                 </p>
-
             </div>
 
-
-            {# ACCÈS AU BLOG — DESKTOP #}
-
             <a href="{{ path('app_article_index') }}"
-               class="hidden lg:inline-flex
-                      items-center gap-3 shrink-0
-                      text-sm font-semibold text-[#A94F2C]
-                      hover:text-[#172824]
-                      transition-colors duration-300">
-
-                Tous les articles
-
-                <span aria-hidden="true">→</span>
-
+               class="hidden lg:inline-flex items-center gap-3 shrink-0 text-sm font-semibold text-[#A94F2C] hover:text-[#172824] transition-colors duration-300">
+                Tous les articles <span aria-hidden="true">→</span>
             </a>
-
         </div>
-
-
-        {# =====================================================
-           LES QUATRE DERNIERS ARTICLES
-        ===================================================== #}
 
         {% if latestArticles is defined and latestArticles|length > 0 %}
 
-
-            <div class="grid grid-cols-1 sm:grid-cols-2
-                        lg:grid-cols-4 items-stretch
-                        gap-5 sm:gap-6 lg:gap-4
+            <div id="tempo-blog-fan" aria-label="Derniers articles du blog"
+                 class="relative isolate touch-pan-y max-lg:mx-auto max-lg:max-w-[650px]
+                        h-[440px] sm:h-[505px] lg:h-auto
+                        lg:grid lg:grid-cols-4 lg:items-stretch lg:gap-4
                         lg:px-2 lg:pt-4 lg:pb-8">
 
-
                 {% for article in latestArticles|slice(0, 4) %}
-
-
-                    {# POSITION DE CHAQUE CARTE DANS L'ÉVENTAIL #}
-
                     {% set rotation = [
                         'lg:rotate-[-4deg] lg:translate-y-5',
                         'lg:rotate-[-1.5deg] lg:-translate-y-2',
                         'lg:rotate-[1.5deg] lg:-translate-y-2',
                         'lg:rotate-[4deg] lg:translate-y-5'
                     ][loop.index0] %}
-
-
-                    {% set extrait = article.extrait
-                        |default('Découvrez cet article sur le blog de Studio Tempo.')
-                        |striptags %}
-
-
-                    {# =========================================
-                       CARTE ARTICLE
-                    ========================================= #}
+                    {% set extrait = article.extrait|default('Découvrez cet article sur le blog de Studio Tempo.')|striptags %}
 
                     <article
-                        class="group relative min-w-0
-                               flex flex-col
-
-                               bg-[#FBF6ED]
-                               border border-[#E1D2C0]
-                               rounded-[1.65rem]
-
-                               p-5 lg:p-5
-
+                        data-position="{{ loop.index == 1 ? 'left' : (loop.index == 2 ? 'center' : (loop.index == 3 ? 'right' : 'hidden')) }}"
+                        class="tempo-blog-card group relative min-w-0 flex flex-col overflow-hidden
+                               bg-[#FBF6ED] border border-[#E1D2C0] rounded-[1.65rem]
                                shadow-[0_8px_24px_rgba(70,50,30,.09)]
-
+                               p-4 sm:p-5 lg:p-5
+                               h-[390px] sm:h-[440px] lg:h-[520px]
+                               max-lg:absolute max-lg:left-1/2 max-lg:top-1/2
+                               max-lg:w-[72%] sm:max-lg:w-[56%]
+                               max-lg:-translate-y-1/2
+                               max-lg:data-[position=center]:-translate-x-1/2
+                               max-lg:data-[position=center]:rotate-0
+                               max-lg:data-[position=center]:z-30
+                               max-lg:data-[position=left]:-translate-x-[85%]
+                               max-lg:data-[position=left]:-rotate-[9deg]
+                               max-lg:data-[position=left]:scale-[.88]
+                               max-lg:data-[position=left]:z-10
+                               max-lg:data-[position=right]:-translate-x-[15%]
+                               max-lg:data-[position=right]:rotate-[9deg]
+                               max-lg:data-[position=right]:scale-[.88]
+                               max-lg:data-[position=right]:z-10
+                               max-lg:data-[position=hidden]:hidden
                                {{ rotation }}
-
                                transition duration-500 ease-out
-
-                               lg:hover:rotate-0
-                               lg:hover:-translate-y-3
-                               lg:hover:z-20
-                               hover:shadow-xl
-
-                               lg:focus-within:rotate-0
-                               lg:focus-within:-translate-y-3
-                               lg:focus-within:z-20
-
-                               motion-reduce:rotate-0
-                               motion-reduce:translate-y-0
+                               lg:hover:rotate-0 lg:hover:-translate-y-3 lg:hover:z-20
+                               lg:focus-within:rotate-0 lg:focus-within:-translate-y-3 lg:focus-within:z-20
                                motion-reduce:transition-none">
 
-
-                        {# =====================================
-                           IMAGE AUTOMATIQUE
-                        ===================================== #}
-
-                        {% if article.image %}
-
-                            <div class="overflow-hidden
-                                        rounded-[1rem] mb-5
-                                        aspect-[16/10]
-                                        bg-[#F1E9DD]">
-
-                                <img
-                                    src="{{ asset('images/' ~ article.image) }}"
-                                    alt="Illustration de l'article : {{ article.titre }}"
-                                    width="600"
-                                    height="375"
-                                    loading="lazy"
-                                    decoding="async"
-
-                                    class="block w-full h-full
-                                           object-cover
-                                           transition-transform
-                                           duration-700 ease-out
-                                           motion-safe:group-hover:scale-105">
-
-                            </div>
-
-                        {% else %}
-
-                            <div class="aspect-[16/10]
-                                        rounded-[1rem] mb-5
-                                        bg-[#F1E9DD]"
-                                 aria-hidden="true">
-                            </div>
-
-                        {% endif %}
-
-
-                        {# =====================================
-                           DATE DE PUBLICATION
-                        ===================================== #}
+                        <div class="shrink-0 overflow-hidden rounded-[1rem] mb-3 lg:mb-5 h-[120px] sm:h-[145px] lg:h-auto lg:aspect-[16/10] bg-[#F1E9DD]">
+                            {% if article.image %}
+                                <img src="{{ asset('images/' ~ article.image) }}"
+                                     alt="Illustration de l'article : {{ article.titre }}"
+                                     width="600" height="375"
+                                     loading="lazy" decoding="async" draggable="false"
+                                     class="block w-full h-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105">
+                            {% endif %}
+                        </div>
 
                         {% if article.publishedAt %}
-
-                            <time
-                                datetime="{{ article.publishedAt|date('Y-m-d') }}"
-
-                                class="text-xs font-semibold
-                                       tracking-wide
-                                       text-[#A94F2C] mb-3">
-
+                            <time datetime="{{ article.publishedAt|date('Y-m-d') }}"
+                                  class="text-xs font-semibold tracking-wide text-[#A94F2C] mb-2 lg:mb-3">
                                 {{ article.publishedAt|date('d/m/Y') }}
-
                             </time>
-
                         {% endif %}
 
-
-                        {# =====================================
-                           TITRE
-                        ===================================== #}
-
-                        <h3 class="font-display
-                                   text-xl sm:text-2xl
-                                   lg:text-[1.4rem]
-                                   leading-tight
-                                   text-[#172824]
-                                   mb-4
-                                   transition-colors duration-300
-
-                                   group-hover:text-[#A94F2C]">
-
-                            <a href="{{ path('app_article_show', {slug: article.slug}) }}">
-
+                        <h3 class="font-display text-lg sm:text-xl lg:text-[1.4rem] leading-tight text-[#172824] mb-2 lg:mb-4 line-clamp-3 lg:line-clamp-4">
+                            <a href="{{ path('app_article_show', {slug: article.slug}) }}"
+                               class="hover:text-[#A94F2C] transition-colors duration-300"
+                               aria-label="{{ article.titre }}">
                                 {{ article.titre }}
-
                             </a>
-
                         </h3>
 
-
-                        {# =====================================
-                           EXTRAIT
-                        ===================================== #}
-
-                        <p class="text-sm sm:text-base
-                                  lg:text-[15px]
-                                  leading-relaxed
-                                  text-ink-soft
-                                  line-clamp-4
-                                  mb-6">
-
+                        <p class="text-[13px] sm:text-sm lg:text-[15px] leading-relaxed text-ink-soft
+                                  line-clamp-2 sm:line-clamp-3 lg:line-clamp-4 mb-3 lg:mb-5">
                             {{ extrait }}
-
                         </p>
 
-
-                        {# =====================================
-                           LIRE L'ARTICLE
-                        ===================================== #}
-
                         <div class="mt-auto">
-
                             <a href="{{ path('app_article_show', {slug: article.slug}) }}"
-
                                aria-label="Lire l'article {{ article.titre }}"
-
-                               class="flex items-center
-                                      justify-between
-                                      gap-3
-
-                                      text-sm font-semibold
-                                      text-[#A94F2C]
-
-                                      hover:text-[#172824]
-                                      transition-colors duration-300">
-
+                               class="flex items-center justify-between gap-2 text-sm font-semibold text-[#A94F2C] hover:text-[#172824] transition-colors duration-300">
                                 Lire l'article
-
-                                <span aria-hidden="true"
-
-                                      class="w-9 h-9
-                                             rounded-full
-                                             border border-[#A94F2C]/40
-                                             flex items-center
-                                             justify-center
-
-                                             transition-all duration-300
-
-                                             group-hover:bg-[#A94F2C]
-                                             group-hover:text-white">
-
-                                    ↗
-
-                                </span>
-
+                                <span class="w-8 h-8 shrink-0 rounded-full border border-[#A94F2C]/40 flex items-center justify-center group-hover:bg-[#A94F2C] group-hover:text-white transition-colors duration-300" aria-hidden="true">↗</span>
                             </a>
-
                         </div>
 
                     </article>
-
                 {% endfor %}
-
             </div>
 
+            {% if latestArticles|length > 1 %}
+                <div class="lg:hidden relative z-40 mt-4 flex items-center justify-center gap-6" aria-label="Navigation des articles">
+                    <button id="tempo-blog-prev" type="button" aria-label="Article précédent"
+                            class="flex h-10 w-10 items-center justify-center rounded-full border border-[#A94F2C]/30 text-[#A94F2C] transition hover:bg-[#A94F2C] hover:text-white">←</button>
+                    <div id="tempo-blog-dots" class="flex items-center gap-2">
+                        {% for article in latestArticles|slice(0, 4) %}
+                            <button type="button" aria-label="Afficher l'article {{ loop.index }}"
+                                    class="tempo-blog-dot h-2.5 w-2.5 rounded-full bg-[#A94F2C]/25 aria-[current=true]:bg-[#A94F2C] aria-[current=true]:scale-125 transition-all"></button>
+                        {% endfor %}
+                    </div>
+                    <button id="tempo-blog-next" type="button" aria-label="Article suivant"
+                            class="flex h-10 w-10 items-center justify-center rounded-full border border-[#A94F2C]/30 text-[#A94F2C] transition hover:bg-[#A94F2C] hover:text-white">→</button>
+                </div>
+            {% endif %}
         {% endif %}
 
-
-        {# =====================================================
-           ACCÈS AU BLOG — MOBILE ET TABLETTE
-        ===================================================== #}
-
         <div class="lg:hidden mt-7 text-center">
-
             <a href="{{ path('app_article_index') }}"
-
-               class="inline-flex items-center justify-center
-                      gap-3 rounded-full
-                      border border-[#A94F2C]
-                      px-6 py-3
-                      text-sm font-semibold text-[#A94F2C]
-
-                      hover:bg-[#A94F2C] hover:text-white
-                      transition-colors duration-300">
-
-                Tous les articles
-
-                <span aria-hidden="true">→</span>
-
+               class="inline-flex items-center justify-center gap-3 rounded-full border border-[#A94F2C] px-6 py-3 text-sm font-semibold text-[#A94F2C] hover:bg-[#A94F2C] hover:text-white transition-colors duration-300">
+                Tous les articles <span aria-hidden="true">→</span>
             </a>
-
         </div>
-
     </div>
-
 </section>
+<script>
+(function () {
+    const stageId = 'tempo-blog-fan';
+    const mobileOnly = true;
+    const key = '__tempoFan_' + stageId;
+
+    function init() {
+        const fan = document.getElementById(stageId);
+        if (!fan || fan.dataset.initialized === 'true') return;
+        const cards = Array.from(fan.querySelectorAll('.tempo-blog-card'));
+        if (!cards.length) return;
+        fan.dataset.initialized = 'true';
+
+        const dots = Array.from(document.querySelectorAll('#tempo-blog-dots .tempo-blog-dot'));
+        const prev = document.getElementById('tempo-blog-prev');
+        const next = document.getElementById('tempo-blog-next');
+        const desktop = window.matchMedia('(min-width: 1024px)');
+        const controller = new AbortController();
+        const signal = controller.signal;
+        let active = cards.length > 1 ? 1 : 0;
+        let start = null;
+        let blockClickUntil = 0;
+        const isFan = () => !mobileOnly || !desktop.matches;
+
+        function update() {
+            const n = cards.length;
+            cards.forEach((card, i) => {
+                const relative = (i - active + n) % n;
+                let position = 'hidden';
+                if (relative === 0) position = 'center';
+                else if (relative === 1) position = 'right';
+                else if (relative === n - 1) position = 'left';
+                card.dataset.position = position;
+
+                const hidden = isFan() && position === 'hidden';
+                card.setAttribute('aria-hidden', hidden ? 'true' : 'false');
+                card.inert = hidden;
+            });
+            dots.forEach((dot, i) => {
+                dot.setAttribute('aria-current', i === active ? 'true' : 'false');
+            });
+        }
+
+        function move(step) {
+            if (!isFan()) return;
+            active = (active + step + cards.length) % cards.length;
+            update();
+        }
+
+        prev?.addEventListener('click', () => move(-1), { signal });
+        next?.addEventListener('click', () => move(1), { signal });
+        dots.forEach((dot, i) => dot.addEventListener('click', () => {
+            if (!isFan()) return;
+            active = i;
+            update();
+        }, { signal }));
+
+        fan.addEventListener('touchstart', event => {
+            if (!isFan() || event.touches.length !== 1) return;
+            start = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+        }, { passive: true, signal });
+
+        fan.addEventListener('touchend', event => {
+            if (!start || !event.changedTouches.length) return;
+            const x = event.changedTouches[0].clientX - start.x;
+            const y = event.changedTouches[0].clientY - start.y;
+            start = null;
+            if (!isFan() || Math.abs(x) < 45 || Math.abs(x) <= Math.abs(y)) return;
+            blockClickUntil = Date.now() + 350;
+            move(x < 0 ? 1 : -1);
+        }, { passive: true, signal });
+
+        fan.addEventListener('touchcancel', () => { start = null; }, { passive: true, signal });
+
+        fan.addEventListener('click', event => {
+            if (isFan() && Date.now() < blockClickUntil) {
+                event.preventDefault();
+                event.stopPropagation();
+                blockClickUntil = 0;
+            }
+        }, { capture: true, signal });
+
+        cards.forEach((card, i) => {
+            card.addEventListener('click', event => {
+                if (!isFan() || i === active) return;
+                event.preventDefault();
+                active = i;
+                update();
+            }, { signal });
+            card.addEventListener('focusin', event => {
+                if (isFan() && i !== active && event.target.matches(':focus-visible')) {
+                    active = i;
+                    update();
+                }
+            }, { signal });
+        });
+
+        desktop.addEventListener('change', update, { signal });
+        document.addEventListener('turbo:before-cache', () => {
+            controller.abort();
+            delete fan.dataset.initialized;
+        }, { once: true, signal });
+        update();
+    }
+
+    if (!window[key]) {
+        window[key] = true;
+        document.addEventListener('turbo:load', init);
+        document.addEventListener('DOMContentLoaded', init);
+    }
+    init();
+})();
+</script>
    
 {# =========================================================
    CTA FINAL — STUDIO TEMPO

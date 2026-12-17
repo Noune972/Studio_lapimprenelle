@@ -244,9 +244,9 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
         </div>
 
         {# PRESTATIONS — ATLAS VIVANT #}
-        <div class="grid items-start gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-            <aside class="hidden lg:block lg:sticky lg:top-32" aria-hidden="true">
-                <div class="relative aspect-square">
+        <div class="flex flex-col items-start gap-4 lg:grid lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+            <aside data-kinetic-atlas class="sticky top-[var(--atlas-sticky-top,90px)] z-20 w-full self-start bg-[#F2EEE6] py-2 lg:top-32 lg:z-auto lg:py-0" aria-hidden="true">
+                <div class="relative mx-auto aspect-square w-[min(42vw,160px)] sm:w-[180px] lg:w-full">
                     <svg class="h-full w-full" viewBox="0 0 300 300" fill="none">
                         <circle cx="150" cy="150" r="135" stroke="#D8CDC0" stroke-dasharray="2 8"/>
                         <path d="M30 150H270 M150 30V270" stroke="#D8CDC0" opacity=".65"/>
@@ -274,7 +274,7 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
                     {% for n in 0..2 %}<span data-kinetic-indicator="{{ n }}" class="h-1.5 flex-1 rounded-full {{ n == 0 ? 'bg-[#00687A]' : 'bg-[#D8CDC0]' }} transition-colors"></span>{% endfor %}
                 </div>
             </aside>
-            <div class="border-t border-[#D8CDC0]">
+            <div class="w-full min-w-0 border-t border-[#D8CDC0]">
 
             {# REFONTE #}
             <article data-kinetic-service class="group relative min-w-0 border-b border-[#D8CDC0] py-8 sm:py-10 lg:py-12 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-[#00687A] motion-safe:before:transition-transform motion-safe:before:duration-700 data-[active=true]:before:scale-x-100">
@@ -1354,7 +1354,7 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
 <script>
 (function () {
     if (window.__tempoAtlas) { window.__tempoAtlas.init(); return; }
-    var page, observer, controller, frame = 0, current = 0;
+    var page, observer, controller, frame = 0, scrollFrame = 0, current = 0;
     var media = window.matchMedia('(prefers-reduced-motion: reduce)');
     var activeAnimations = new Set();
 
@@ -1370,6 +1370,7 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
         if (observer) observer.disconnect();
         if (controller) controller.abort();
         if (frame) cancelAnimationFrame(frame);
+        if (scrollFrame) cancelAnimationFrame(scrollFrame);
         activeAnimations.forEach(function (a) { a.cancel(); });
         activeAnimations.clear();
         if (page) {
@@ -1382,7 +1383,7 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
                 el.removeAttribute('transform');
             });
         }
-        frame = 0; page = null; observer = null; controller = null;
+        frame = 0; scrollFrame = 0; page = null; observer = null; controller = null;
     }
 
     function init() {
@@ -1394,6 +1395,9 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
         controller = new AbortController();
         var signal = controller.signal;
         var hero = root.querySelector('[data-kinetic-hero]');
+        var atlas = root.querySelector('[data-kinetic-atlas]');
+        var touch = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 1023px)');
+        var heroInView = false;
         var petals = Array.from(root.querySelectorAll('[data-kinetic-petal]'));
         var left = root.querySelector('[data-kinetic-left]');
         var right = root.querySelector('[data-kinetic-right]');
@@ -1430,9 +1434,8 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
                 update(Math.max(-1, Math.min(1, (e.clientX-r.left)/r.width*2-1)),
                        Math.max(-1, Math.min(1, (e.clientY-r.top)/r.height*2-1)));
             }, { passive: true, signal: signal });
-            hero.addEventListener('pointerleave', function () { update(0,0); }, { passive: true, signal: signal });
-            // Un seul mouvement d'ouverture, y compris sur mobile.
-            x = -.7; y = .4; update(0,0);
+            hero.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') update(0,0); }, { passive: true, signal: signal });
+            // Le mouvement de la rosace est déclenché à son entrée dans le champ visible.
         }
 
         function select(index) {
@@ -1457,21 +1460,69 @@ Chaque formule comprend un design personnalisé et responsive, une optimisation 
             }, { passive: true, signal: signal });
             row.addEventListener('focusin', function () { select(i); }, { signal: signal });
         });
-        if ('IntersectionObserver' in window) {
-            observer = new IntersectionObserver(function (entries) {
-                if (page !== root) return;
-                entries.forEach(function (entry) {
-                    if (!entry.isIntersecting) return;
-                    if (entry.target.hasAttribute('data-kinetic-service')) {
-                        select(services.indexOf(entry.target));
-                    } else {
-                        entry.target.dataset.active = 'true';
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { rootMargin: '-15% 0px -30% 0px', threshold: .12 });
-            services.concat(steps).forEach(function (el) { observer.observe(el); });
+        function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+
+        function updateStickyTop() {
+            if (!atlas) return;
+            var header = document.querySelector('.tempo-header');
+            var height = header ? header.getBoundingClientRect().height : 86;
+            atlas.style.setProperty('--atlas-sticky-top', Math.ceil(height + 4) + 'px');
         }
+
+        function syncViewport() {
+            scrollFrame = 0;
+            if (page !== root) return;
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+
+            // Mobile : la rosace suit le défilement, et non le survol de la souris.
+            if (hero && !media.matches) {
+                var h = hero.getBoundingClientRect();
+                var visible = h.bottom > 0 && h.top < vh - 30;
+                if (visible && !heroInView) {
+                    x = -.95; y = .75;
+                    update(0, 0);
+                } else if (visible && touch.matches) {
+                    var p = clamp((vh - h.top) / (vh + h.height), 0, 1);
+                    update((p - .5) * 1.65, Math.sin(p * Math.PI * 2) * .75);
+                }
+                heroInView = visible;
+            }
+
+            // Point de lecture juste sous le visuel fixe en mobile.
+            if (services.length) {
+                var first = services[0].getBoundingClientRect();
+                var last = services[services.length - 1].getBoundingClientRect();
+                if (first.top < vh && last.bottom > 0) {
+                    var line = vh * .53;
+                    if (touch.matches && atlas) {
+                        var ar = atlas.getBoundingClientRect();
+                        line = clamp(ar.bottom + 35, vh * .35, vh * .8);
+                    }
+                    var closest = 0;
+                    services.forEach(function (row, i) {
+                        if (row.getBoundingClientRect().top <= line) closest = i;
+                    });
+                    select(closest);
+                }
+            }
+
+            // Les pastilles s'allument même si IntersectionObserver n'est pas disponible.
+            steps.forEach(function (step) {
+                var r = step.getBoundingClientRect();
+                if (r.top < vh * .85 && r.bottom > 0) step.dataset.active = 'true';
+            });
+        }
+
+        function scheduleViewport() {
+            if (!scrollFrame) scrollFrame = requestAnimationFrame(syncViewport);
+        }
+        window.addEventListener('scroll', scheduleViewport, { passive: true, signal: signal });
+        window.addEventListener('resize', function () {
+            updateStickyTop();
+            scheduleViewport();
+        }, { passive: true, signal: signal });
+        updateStickyTop();
+        scheduleViewport();
         root.querySelectorAll('[data-tempo-faq]').forEach(function (faq) {
             faq.addEventListener('toggle', function () {
                 if (faq.open) animate(faq.querySelector('[data-tempo-answer]'),

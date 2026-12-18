@@ -2123,9 +2123,28 @@
 
                     </div>
 
-                {% endif %}
+                                {% endif %}
 
             </div>
+
+        </div>
+
+        {# BOUTON RÉALISATIONS — MOBILE UNIQUEMENT #}
+
+        <div class="lg:hidden mt-8 flex justify-start">
+
+            <a href="{{ path('app_projet_index') }}"
+               class="inline-flex items-center gap-3
+                      rounded-full bg-[#00687A] text-white
+                      px-5 py-3 text-sm font-semibold
+                      transition duration-300
+                      hover:bg-[#005966]">
+
+                Voir mes réalisations
+
+                <span aria-hidden="true">→</span>
+
+            </a>
 
         </div>
 

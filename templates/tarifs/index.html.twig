@@ -266,9 +266,9 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
                          data-offer-name="{{ offer.type }}"
                          class="relative min-w-0 flex flex-col
                                 bg-[#FBF6ED] text-[#172824]
-                                border border-[#E1D2C0] rounded-[1.65rem]
+                                border border-[#E1D2C0] rounded-[1.45rem]
                                 shadow-[0_8px_24px_rgba(70,50,30,.09)]
-                                p-5 sm:p-6 lg:p-6
+                                p-3.5 sm:p-4 lg:p-[18px]
                                 origin-[50%_75%]
                                 transition-[translate,rotate,scale,box-shadow] duration-500 ease-out
                                 motion-reduce:transition-none
@@ -276,27 +276,27 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
                                 data-[active=true]:shadow-[0_14px_30px_rgba(70,50,30,.18)]">
 
                     {# Icône et signature de dix micro-pixels #}
-                    <div class="flex items-center justify-between gap-3 mb-4">
+                    <div class="flex items-center justify-between gap-2 mb-2 lg:mb-3">
 
-                        <div class="inline-flex h-10 w-10 shrink-0 items-center justify-center
+                        <div class="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center
                                     rounded-full bg-[#F0E7DA] text-[#A94F2C]">
 
                             {% if offer.icon == 'shield' %}
-                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                                <svg viewBox="0 0 24 24" class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
                             {% elseif offer.icon == 'page' %}
-                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                                <svg viewBox="0 0 24 24" class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
                             {% elseif offer.icon == 'monitor' %}
-                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>
+                                <svg viewBox="0 0 24 24" class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>
                             {% elseif offer.icon == 'cart' %}
-                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10a2 2 0 0 0 2 1.6h8a2 2 0 0 0 2-1.6L20 8H7"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+                                <svg viewBox="0 0 24 24" class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10a2 2 0 0 0 2 1.6h8a2 2 0 0 0 2-1.6L20 8H7"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
                             {% elseif offer.icon == 'refresh' %}
-                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 2M18 16a7 7 0 0 1-12 2l-2-2"/></svg>
+                                <svg viewBox="0 0 24 24" class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 2M18 16a7 7 0 0 1-12 2l-2-2"/></svg>
                             {% else %}
-                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3m8-6 4 3-4 3M14 6l-4 12"/></svg>
+                                <svg viewBox="0 0 24 24" class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3m8-6 4 3-4 3M14 6l-4 12"/></svg>
                             {% endif %}
                         </div>
 
-                        <div aria-hidden="true" class="relative pointer-events-none shrink-0 w-[70px] h-[39px]">
+                        <div aria-hidden="true" class="relative pointer-events-none shrink-0 w-[70px] h-[34px] origin-right scale-[.85]">
                             <span class="absolute left-[9px] top-[13px] size-[3px] rounded-[.5px] bg-[#00687A]/40"></span>
                             <span class="absolute left-[19px] top-[4px] size-[5px] rounded-[.5px] bg-[#C9653B]/70"></span>
                             <span class="absolute left-[28px] top-[17px] size-[4px] rounded-[.5px] bg-[#633B61]/75"></span>
@@ -311,28 +311,28 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
 
                     </div>
 
-                    <h3 class="font-display font-normal text-[22px] sm:text-2xl lg:text-[1.65rem]
-                               leading-tight text-[#172824] mb-3 min-h-[2.4em]">
+                    <h3 class="font-display font-normal text-[20px] sm:text-[22px] lg:text-[23px]
+                               leading-tight text-[#172824] mb-2">
                         {{ offer.type }}
                     </h3>
 
-                    <div class="border-b border-[#E1D2C0] pb-4 mb-4">
-                        <p class="text-xs font-medium text-[#A94F2C] min-h-5">
-                            {% if offer.priceLabel %}{{ offer.priceLabel }}{% else %}&nbsp;{% endif %}
-                        </p>
-                        <p class="font-display text-[2rem] sm:text-[2.2rem] lg:text-[2.25rem]
+                    <div class="border-b border-[#E1D2C0] pb-2 mb-2 sm:pb-3 sm:mb-3">
+                        {% if offer.priceLabel %}
+                            <p class="text-xs font-medium text-[#A94F2C] leading-tight">{{ offer.priceLabel }}</p>
+                        {% endif %}
+                        <p class="font-display text-[1.65rem] sm:text-[1.85rem] lg:text-[2rem]
                                   font-normal leading-tight tracking-tight break-words text-[#172824]">
                             {{ offer.price }}
                         </p>
                     </div>
 
-                    <p class="text-[13px] sm:text-sm lg:text-[15px] leading-relaxed text-ink-soft mb-4">
+                    <p class="text-[13px] sm:text-sm leading-[1.4] text-ink-soft mb-2 sm:mb-3">
                         {{ offer.text }}
                     </p>
 
-                    <ul class="space-y-2 mb-6">
+                    <ul class="space-y-0.5 sm:space-y-1 mb-3 sm:mb-4">
                         {% for item in offer.items %}
-                            <li class="flex items-start gap-2 text-[13px] sm:text-sm leading-relaxed text-ink-soft">
+                            <li class="flex items-start gap-1.5 text-[13px] sm:text-sm leading-[1.35] text-ink-soft">
                                 <span class="text-[#A94F2C] shrink-0" aria-hidden="true">✓</span>
                                 <span class="min-w-0">{{ item }}</span>
                             </li>
@@ -343,9 +343,9 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
                         <a data-price-link href="{{ path('app_contact') }}"
                            aria-label="Choisir cette offre : {{ offer.type }}"
                            class="flex items-center justify-between gap-2 min-h-11
-                                  text-sm font-semibold text-[#A94F2C] hover:text-[#172824] transition-colors">
+                                  text-[13px] sm:text-sm font-semibold text-[#A94F2C] hover:text-[#172824] transition-colors">
                             Choisir cette offre
-                            <span class="size-9 shrink-0 rounded-full border border-[#A94F2C]/40
+                            <span class="size-8 shrink-0 rounded-full border border-[#A94F2C]/40
                                          flex items-center justify-center" aria-hidden="true">↗</span>
                         </a>
                     </div>
@@ -436,8 +436,8 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
                 desktopSlots.flat().concat(Object.values(mobileSlots).flat())
             )];
             const layoutClasses = ['col-start-1', 'row-start-1', 'justify-self-center',
-                'w-[84%]', 'sm:w-[70%]', 'lg:w-[31%]'];
-            const stageClasses = ['gap-0', 'pt-6', 'pb-8', 'max-sm:-mx-6', 'sm:max-lg:-mx-4', 'lg:pt-10', 'lg:pb-14'];
+                'w-[78%]', 'sm:w-[64%]', 'lg:w-[28%]'];
+            const stageClasses = ['gap-0', 'pt-5', 'pb-6', 'max-sm:-mx-6', 'sm:max-lg:-mx-4', 'lg:pt-8', 'lg:pb-12'];
 
             function render(announce = true) {
                 cards.forEach(function (card, index) {

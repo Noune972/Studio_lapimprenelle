@@ -2804,30 +2804,29 @@
         {top: 38, right: 25, color: '#43234F', size: 5},
         {top: 46, right: 32, color: '#00687A', size: 4},
         {top: 53, right: 8, color: '#C9653B', size: 5},
-
-{top: 7, right: 18, color: '#B52B40', size: 5},
-{top: 10, right: 27, color: '#00687A', size: 4},
-{top: 13, right: 6, color: '#43234F', size: 5},
-{top: 17, right: 33, color: '#C9653B', size: 6},
-{top: 20, right: 10, color: '#00687A', size: 4},
-{top: 23, right: 22, color: '#43234F', size: 5},
-{top: 27, right: 37, color: '#C9653B', size: 4},
-{top: 30, right: 14, color: '#B52B40', size: 5},
-{top: 34, right: 28, color: '#00687A', size: 6},
-{top: 37, right: 17, color: '#C9653B', size: 4},
-{top: 41, right: 35, color: '#43234F', size: 5},
-{top: 43, right: 4, color: '#00687A', size: 4},
-{top: 47, right: 24, color: '#B52B40', size: 5},
-{top: 51, right: 17, color: '#C9653B', size: 6},
-{top: 55, right: 29, color: '#00687A', size: 4},
-{top: 58, right: 5, color: '#43234F', size: 5},
-{top: 60, right: 14, color: '#B52B40', size: 4},
-{top: 63, right: 22, color: '#C9653B', size: 5},
-{top: 66, right: 9, color: '#00687A', size: 4},
-{top: 69, right: 18, color: '#43234F', size: 5}
+        {top: 7, right: 18, color: '#B52B40', size: 5},
+        {top: 10, right: 27, color: '#00687A', size: 4},
+        {top: 13, right: 6, color: '#43234F', size: 5},
+        {top: 17, right: 33, color: '#C9653B', size: 6},
+        {top: 20, right: 10, color: '#00687A', size: 4},
+        {top: 23, right: 22, color: '#43234F', size: 5},
+        {top: 27, right: 37, color: '#C9653B', size: 4},
+        {top: 30, right: 14, color: '#B52B40', size: 5},
+        {top: 34, right: 28, color: '#00687A', size: 6},
+        {top: 37, right: 17, color: '#C9653B', size: 4},
+        {top: 41, right: 35, color: '#43234F', size: 5},
+        {top: 43, right: 4, color: '#00687A', size: 4},
+        {top: 47, right: 24, color: '#B52B40', size: 5},
+        {top: 51, right: 17, color: '#C9653B', size: 6},
+        {top: 55, right: 29, color: '#00687A', size: 4},
+        {top: 58, right: 5, color: '#43234F', size: 5},
+        {top: 60, right: 14, color: '#B52B40', size: 4},
+        {top: 63, right: 22, color: '#C9653B', size: 5},
+        {top: 66, right: 9, color: '#00687A', size: 4},
+        {top: 69, right: 18, color: '#43234F', size: 5}
     ] %}
 
-    <div class="pointer-events-none absolute inset-0 opacity-70"
+    <div class="pointer-events-none absolute inset-0 opacity-100"
          aria-hidden="true">
 
         {% for pixel in pixels %}
@@ -2837,8 +2836,8 @@
                   style="
                       top: {{ pixel.top }}%;
                       right: {{ pixel.right }}%;
-                      width: {{ pixel.size }}px;
-                      height: {{ pixel.size }}px;
+                      width: {{ pixel.size + 2 }}px;
+                      height: {{ pixel.size + 2 }}px;
                       background-color: {{ pixel.color }};
                   ">
             </span>
@@ -3002,19 +3001,19 @@
             const animation = pixel.animate([
 
                 {
-                    opacity: 0.25,
-                    transform: 'scale(0.7)'
+                    opacity: 0.65,
+                    transform: 'scale(0.9)'
                 },
 
                 {
                     opacity: 1,
-                    transform: 'scale(1.2)',
+                    transform: 'scale(1.4)',
                     offset: 0.5
                 },
 
                 {
-                    opacity: 0.25,
-                    transform: 'scale(0.7)'
+                    opacity: 0.65,
+                    transform: 'scale(0.9)'
                 }
 
             ], {
@@ -3160,6 +3159,75 @@
             handleMotionChange
         );
 
+
+        {# NETTOYAGE POUR SYMFONY UX TURBO #}
+
+        root.__tempoCTACleanup = function () {
+
+            if (observer) observer.disconnect();
+
+            animations.forEach(function (animation) {
+
+                animation.cancel();
+
+            });
+
+            button.removeEventListener(
+                'click',
+                toggleAnimations
+            );
+
+            document.removeEventListener(
+                'visibilitychange',
+                updateAnimations
+            );
+
+            motionPreference.removeEventListener(
+                'change',
+                handleMotionChange
+            );
+
+            delete root.__tempoCTACleanup;
+
+        };
+
+        updateAnimations();
+
+    }
+
+
+    if (!window.__tempoCTAInitialized) {
+
+        window.__tempoCTAInitialized = true;
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            initTempoCTA
+        );
+
+        document.addEventListener(
+            'turbo:load',
+            initTempoCTA
+        );
+
+        document.addEventListener('turbo:before-cache', function () {
+
+            const root = document.getElementById('tempo-cta-final');
+
+            if (root && root.__tempoCTACleanup) {
+
+                root.__tempoCTACleanup();
+
+            }
+
+        });
+
+    }
+
+    initTempoCTA();
+
+})();
+</script>
 
         {# NETTOYAGE POUR SYMFONY UX TURBO #}
 

@@ -1500,7 +1500,7 @@
     initAll();
 })();
 </script>
-   {# =========================================================
+    {# =========================================================
        CRÉATION DE SITES + CARROUSEL DES SERVICES
     ========================================================= #}
 
@@ -1581,15 +1581,15 @@
    CARROUSEL DES SERVICES
 ========================================================= #}
 
-<div id="services-carousel" role="region" aria-label="Mes services" tabindex="0">
+<div id="services-carousel" class="items-stretch! h-auto! max-h-none! max-sm:auto-cols-[calc(100vw-64px)]!" role="region" aria-label="Mes services" tabindex="0">
 
     {# SITE VITRINE #}
 
-    <article class="group box-border flex! shrink-0 flex-col! items-stretch! gap-0! [font-family:inherit]! overflow-hidden rounded-[26px] border border-[#E7DDD2] bg-white/70 p-5 sm:p-6 lg:p-8 h-[390px]! sm:h-[440px]! lg:h-[520px]! min-h-0! shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+    <article class="group box-border flex! shrink-0 flex-col! items-stretch! gap-0! [font-family:inherit]! overflow-hidden rounded-[26px] border border-[#E7DDD2] bg-white/70 p-4! sm:p-5! lg:p-7! h-auto! min-h-[390px]! sm:min-h-[440px]! lg:min-h-[520px]! max-h-none! self-stretch! max-sm:w-[calc(100vw-64px)]! max-sm:min-w-[calc(100vw-64px)]! max-sm:max-w-[calc(100vw-64px)]! max-sm:basis-[calc(100vw-64px)]! shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
-        <div class="static! mb-3! lg:mb-5! flex h-10! w-10! sm:h-12! sm:w-12! lg:h-14! lg:w-14! shrink-0! items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
+        <div class="static! mb-2! lg:mb-3! flex h-8! w-8! sm:h-10! sm:w-10! lg:h-11! lg:w-11! shrink-0! items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
 
-            <svg class="h-5 w-5 lg:h-7 lg:w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="h-4 w-4 lg:h-6 lg:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 
                 <rect x="2.5" y="3.5" width="19" height="17" rx="2"/>
                 <path d="M2.5 8h19"/>
@@ -1603,22 +1603,22 @@
 
         </div>
 
-        <h3 class="static! w-full! max-w-none! h-auto! min-h-0! shrink-0! mb-3! lg:mb-4! [font-family:inherit]! font-semibold! text-[19px]! sm:text-xl! lg:text-2xl! leading-snug! text-[#172824] break-normal!">
+        <h3 class="static! w-full! max-w-none! h-auto! min-h-0! shrink-0! mb-2! lg:mb-3! [font-family:inherit]! font-normal! text-[19px]! sm:text-xl! lg:text-[23px]! leading-snug! text-[#172824] break-normal!">
             Création de site vitrine et One Page
         </h3>
 
-        <p class="static! w-full! max-w-none! h-auto! min-h-0! flex-[0_1_auto]! overflow-y-auto [font-family:inherit]! font-normal! text-[14px]! sm:text-[15px]! lg:text-base! leading-relaxed! text-ink-soft mb-0! focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00687A]" tabindex="0">
+        <p class="static! w-full! max-w-none! h-auto! min-h-0! max-h-none! shrink-0! overflow-visible! [font-family:inherit]! font-normal! text-[14px]! sm:text-[15px]! lg:text-base! leading-[1.5]! lg:leading-relaxed! text-ink-soft mb-0! whitespace-normal! line-clamp-none!">
             Un site vitrine ou une one page pour présenter votre activité,
             vos services et votre savoir-faire, et donner envie à vos futurs
             clients de vous contacter. Le design est personnalisé, lisible
             sur mobile et optimisé dès le départ pour le référencement naturel.
         </p>
 
-        <div class="static! w-full! h-auto! mt-3! lg:mt-5! flex! shrink-0! flex-wrap! gap-1.5 lg:gap-2">
+        <div class="static! w-full! h-auto! mt-2! lg:mt-4! flex! shrink-0! flex-wrap! gap-1 lg:gap-2">
 
             {% for tag in ['WordPress', 'Site vitrine', 'One Page', 'Responsive'] %}
 
-                <span class="rounded-full bg-[#fae9e1] px-2.5 py-1 text-[11px] lg:px-3 lg:py-1.5 lg:text-xs [font-family:inherit]! font-medium leading-snug text-[#263633]">
+                <span class="rounded-full bg-[#fae9e1] px-2 py-0.5 text-[11px] lg:px-3 lg:py-1 lg:text-xs [font-family:inherit]! font-medium leading-snug text-[#263633]">
                     {{ tag }}
                 </span>
 
@@ -1627,7 +1627,7 @@
         </div>
 
         <a href="{{ path('app_tarifs') }}"
-           class="static! mt-auto! pt-3 lg:pt-5 inline-flex shrink-0! items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
+           class="static! mt-auto! pt-2 lg:pt-4 inline-flex shrink-0! items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
 
             Voir mes tarifs de création de site
             <span aria-hidden="true">↗</span>
@@ -1638,28 +1638,28 @@
 
     {# E-COMMERCE #}
 
-    <article class="group box-border flex! shrink-0 flex-col! items-stretch! gap-0! [font-family:inherit]! overflow-hidden rounded-[26px] border border-[#E7DDD2] bg-white/70 p-5 sm:p-6 lg:p-8 h-[390px]! sm:h-[440px]! lg:h-[520px]! min-h-0! shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+    <article class="group box-border flex! shrink-0 flex-col! items-stretch! gap-0! [font-family:inherit]! overflow-hidden rounded-[26px] border border-[#E7DDD2] bg-white/70 p-4! sm:p-5! lg:p-7! h-auto! min-h-[390px]! sm:min-h-[440px]! lg:min-h-[520px]! max-h-none! self-stretch! max-sm:w-[calc(100vw-64px)]! max-sm:min-w-[calc(100vw-64px)]! max-sm:max-w-[calc(100vw-64px)]! max-sm:basis-[calc(100vw-64px)]! shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
-        <div class="static! mb-3! lg:mb-5! flex h-10! w-10! sm:h-12! sm:w-12! lg:h-14! lg:w-14! shrink-0! items-center justify-center rounded-full bg-[#fae4da] text-2xl text-[#d67c5d]" aria-hidden="true">
+        <div class="static! mb-2! lg:mb-3! flex h-8! w-8! sm:h-10! sm:w-10! lg:h-11! lg:w-11! shrink-0! items-center justify-center rounded-full bg-[#fae4da] text-lg text-[#d67c5d]" aria-hidden="true">
             🛒
         </div>
 
-        <h3 class="static! w-full! max-w-none! h-auto! min-h-0! shrink-0! mb-3! lg:mb-4! [font-family:inherit]! font-semibold! text-[19px]! sm:text-xl! lg:text-2xl! leading-snug! text-[#172824] break-normal!">
+        <h3 class="static! w-full! max-w-none! h-auto! min-h-0! shrink-0! mb-2! lg:mb-3! [font-family:inherit]! font-normal! text-[19px]! sm:text-xl! lg:text-[23px]! leading-snug! text-[#172824] break-normal!">
             Création de boutique en ligne
         </h3>
 
-        <p class="static! w-full! max-w-none! h-auto! min-h-0! flex-[0_1_auto]! overflow-y-auto [font-family:inherit]! font-normal! text-[14px]! sm:text-[15px]! lg:text-base! leading-relaxed! text-ink-soft mb-0! focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00687A]" tabindex="0">
+        <p class="static! w-full! max-w-none! h-auto! min-h-0! max-h-none! shrink-0! overflow-visible! [font-family:inherit]! font-normal! text-[14px]! sm:text-[15px]! lg:text-base! leading-[1.5]! lg:leading-relaxed! text-ink-soft mb-0! whitespace-normal! line-clamp-none!">
             Une boutique en ligne WooCommerce pour vendre vos produits ou
             vos services sur internet : catalogue, panier, paiement sécurisé,
             gestion des stocks et des livraisons. Chaque fiche produit est
             pensée pour rassurer vos clients et se positionner sur Google.
         </p>
 
-        <div class="static! w-full! h-auto! mt-3! lg:mt-5! flex! shrink-0! flex-wrap! gap-1.5 lg:gap-2">
+        <div class="static! w-full! h-auto! mt-2! lg:mt-4! flex! shrink-0! flex-wrap! gap-1 lg:gap-2">
 
             {% for tag in ['WooCommerce', 'E-commerce', 'Paiement sécurisé', 'SEO'] %}
 
-                <span class="rounded-full bg-[#fae9e1] px-2.5 py-1 text-[11px] lg:px-3 lg:py-1.5 lg:text-xs [font-family:inherit]! font-medium leading-snug text-[#263633]">
+                <span class="rounded-full bg-[#fae9e1] px-2 py-0.5 text-[11px] lg:px-3 lg:py-1 lg:text-xs [font-family:inherit]! font-medium leading-snug text-[#263633]">
                     {{ tag }}
                 </span>
 
@@ -1668,7 +1668,7 @@
         </div>
 
         <a href="{{ path('app_tarifs') }}"
-           class="static! mt-auto! pt-3 lg:pt-5 inline-flex shrink-0! items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
+           class="static! mt-auto! pt-2 lg:pt-4 inline-flex shrink-0! items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
 
             Voir mes tarifs de boutique en ligne
             <span aria-hidden="true">↗</span>
@@ -1679,17 +1679,17 @@
 
     {# SYMFONY #}
 
-    <article class="group box-border flex! shrink-0 flex-col! items-stretch! gap-0! [font-family:inherit]! overflow-hidden rounded-[26px] border border-[#E7DDD2] bg-white/70 p-5 sm:p-6 lg:p-8 h-[390px]! sm:h-[440px]! lg:h-[520px]! min-h-0! shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+    <article class="group box-border flex! shrink-0 flex-col! items-stretch! gap-0! [font-family:inherit]! overflow-hidden rounded-[26px] border border-[#E7DDD2] bg-white/70 p-4! sm:p-5! lg:p-7! h-auto! min-h-[390px]! sm:min-h-[440px]! lg:min-h-[520px]! max-h-none! self-stretch! max-sm:w-[calc(100vw-64px)]! max-sm:min-w-[calc(100vw-64px)]! max-sm:max-w-[calc(100vw-64px)]! max-sm:basis-[calc(100vw-64px)]! shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
-        <div class="static! mb-3! lg:mb-5! flex h-10! w-10! sm:h-12! sm:w-12! lg:h-14! lg:w-14! shrink-0! items-center justify-center rounded-full bg-[#e5ebe7] font-mono text-xl text-[#172824]" aria-hidden="true">
+        <div class="static! mb-2! lg:mb-3! flex h-8! w-8! sm:h-10! sm:w-10! lg:h-11! lg:w-11! shrink-0! items-center justify-center rounded-full bg-[#e5ebe7] font-mono text-xl text-[#172824]" aria-hidden="true">
             &lt;/&gt;
         </div>
 
-        <h3 class="static! w-full! max-w-none! h-auto! min-h-0! shrink-0! mb-3! lg:mb-4! [font-family:inherit]! font-semibold! text-[19px]! sm:text-xl! lg:text-2xl! leading-snug! text-[#172824] break-normal!">
+        <h3 class="static! w-full! max-w-none! h-auto! min-h-0! shrink-0! mb-2! lg:mb-3! [font-family:inherit]! font-normal! text-[19px]! sm:text-xl! lg:text-[23px]! leading-snug! text-[#172824] break-normal!">
             Développement web sur mesure
         </h3>
 
-        <p class="static! w-full! max-w-none! h-auto! min-h-0! flex-[0_1_auto]! overflow-y-auto [font-family:inherit]! font-normal! text-[14px]! sm:text-[15px]! lg:text-base! leading-relaxed! text-ink-soft mb-0! focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00687A]" tabindex="0">
+        <p class="static! w-full! max-w-none! h-auto! min-h-0! max-h-none! shrink-0! overflow-visible! [font-family:inherit]! font-normal! text-[14px]! sm:text-[15px]! lg:text-base! leading-[1.5]! lg:leading-relaxed! text-ink-soft mb-0! whitespace-normal! line-clamp-none!">
             Quand un CMS classique ne suffit plus, je développe avec Symfony
             des sites et des applications web sur mesure : espace client,
             outil de gestion, plateforme métier, connexion à vos outils par
@@ -1697,11 +1697,11 @@
             votre façon de travailler.
         </p>
 
-        <div class="static! w-full! h-auto! mt-3! lg:mt-5! flex! shrink-0! flex-wrap! gap-1.5 lg:gap-2">
+        <div class="static! w-full! h-auto! mt-2! lg:mt-4! flex! shrink-0! flex-wrap! gap-1 lg:gap-2">
 
             {% for tag in ['Symfony', 'Application web', 'Sur mesure', 'API'] %}
 
-                <span class="rounded-full bg-[#fae9e1] px-2.5 py-1 text-[11px] lg:px-3 lg:py-1.5 lg:text-xs [font-family:inherit]! font-medium leading-snug text-[#263633]">
+                <span class="rounded-full bg-[#fae9e1] px-2 py-0.5 text-[11px] lg:px-3 lg:py-1 lg:text-xs [font-family:inherit]! font-medium leading-snug text-[#263633]">
                     {{ tag }}
                 </span>
 
@@ -1710,7 +1710,7 @@
         </div>
 
         <a href="{{ path('app_developpement_symfony_toulouse') }}"
-           class="static! mt-auto! pt-3 lg:pt-5 inline-flex shrink-0! items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
+           class="static! mt-auto! pt-2 lg:pt-4 inline-flex shrink-0! items-center gap-2 text-sm font-semibold c-terra-ink hover:opacity-75 transition">
 
             Découvrir le développement d'applications Symfony à Toulouse
             <span aria-hidden="true">↗</span>
@@ -1721,17 +1721,17 @@
 
     {# REFONTE #}
 
-    <article class="group box-border flex! shrink-0 flex-col! items-stretch! gap-0! [font-family:inherit]! overflow-hidden rounded-[26px] border border-[#E7DDD2] bg-white/70 p-5 sm:p-6 lg:p-8 h-[390px]! sm:h-[440px]! lg:h-[520px]! min-h-0! shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+    <article class="group box-border flex! shrink-0 flex-col! items-stretch! gap-0! [font-family:inherit]! overflow-hidden rounded-[26px] border border-[#E7DDD2] bg-white/70 p-4! sm:p-5! lg:p-7! h-auto! min-h-[390px]! sm:min-h-[440px]! lg:min-h-[520px]! max-h-none! self-stretch! max-sm:w-[calc(100vw-64px)]! max-sm:min-w-[calc(100vw-64px)]! max-sm:max-w-[calc(100vw-64px)]! max-sm:basis-[calc(100vw-64px)]! shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
-        <div class="static! mb-3! lg:mb-5! flex h-10! w-10! sm:h-12! sm:w-12! lg:h-14! lg:w-14! shrink-0! items-center justify-center rounded-full bg-[#fae4da] text-3xl text-[#d67c5d]" aria-hidden="true">
+        <div class="static! mb-2! lg:mb-3! flex h-8! w-8! sm:h-10! sm:w-10! lg:h-11! lg:w-11! shrink-0! items-center justify-center rounded-full bg-[#fae4da] text-xl text-[#d67c5d]" aria-hidden="true">
             ↻
         </div>
 
-        <h3 class="static! w-full! max-w-none! h-auto! min-h-0! shrink-0! mb-3! lg:mb-4! [font-family:inherit]! font-semibold! text-[19px]! sm:text-xl! lg:text-2xl! leading-snug! text-[#172824] break-normal!">
+        <h3 class="static! w-full! max-w-none! h-auto! min-h-0! shrink-0! mb-2! lg:mb-3! [font-family:inherit]! font-normal! text-[19px]! sm:text-xl! lg:text-[23px]! leading-snug! text-[#172824] break-normal!">
             Refonte de site internet
         </h3>
 
-        <p class="static! w-full! max-w-none! h-auto! min-h-0! flex-[0_1_auto]! overflow-y-auto [font-family:inherit]! font-normal! text-[14px]! sm:text-[15px]! lg:text-base! leading-relaxed! text-ink-soft mb-0! focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00687A]" tabindex="0">
+        <p class="static! w-full! max-w-none! h-auto! min-h-0! max-h-none! shrink-0! overflow-visible! [font-family:inherit]! font-normal! text-[14px]! sm:text-[15px]! lg:text-base! leading-[1.5]! lg:leading-relaxed! text-ink-soft mb-0! whitespace-normal! line-clamp-none!">
             Votre site est vieillissant, lent ou ne vous ressemble plus ?
             Une refonte permet de moderniser le webdesign, d'améliorer
             l'ergonomie et la vitesse, et de repartir sur de bonnes bases
@@ -1740,11 +1740,11 @@
             ne pas perdre le positionnement que vous avez déjà acquis.
         </p>
 
-        <div class="static! w-full! h-auto! mt-3! lg:mt-5! flex! shrink-0! flex-wrap! gap-1.5 lg:gap-2">
+        <div class="static! w-full! h-auto! mt-2! lg:mt-4! flex! shrink-0! flex-wrap! gap-1 lg:gap-2">
 
             {% for tag in ['Refonte de site', 'Webdesign', 'Ergonomie', 'SEO'] %}
 
-                <span class="rounded-full bg-[#fae9e1] px-2.5 py-1 text-[11px] lg:px-3 lg:py-1.5 lg:text-xs [font-family:inherit]! font-medium leading-snug text-[#263633]">
+                <span class="rounded-full bg-[#fae9e1] px-2 py-0.5 text-[11px] lg:px-3 lg:py-1 lg:text-xs [font-family:inherit]! font-medium leading-snug text-[#263633]">
                     {{ tag }}
                 </span>
 
@@ -1756,11 +1756,11 @@
 
     {# RÉDACTION WEB ET SEO #}
 
-    <article class="group box-border flex! shrink-0 flex-col! items-stretch! gap-0! [font-family:inherit]! overflow-hidden rounded-[26px] border border-[#E7DDD2] bg-white/70 p-5 sm:p-6 lg:p-8 h-[390px]! sm:h-[440px]! lg:h-[520px]! min-h-0! shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+    <article class="group box-border flex! shrink-0 flex-col! items-stretch! gap-0! [font-family:inherit]! overflow-hidden rounded-[26px] border border-[#E7DDD2] bg-white/70 p-4! sm:p-5! lg:p-7! h-auto! min-h-[390px]! sm:min-h-[440px]! lg:min-h-[520px]! max-h-none! self-stretch! max-sm:w-[calc(100vw-64px)]! max-sm:min-w-[calc(100vw-64px)]! max-sm:max-w-[calc(100vw-64px)]! max-sm:basis-[calc(100vw-64px)]! shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
-        <div class="static! mb-3! lg:mb-5! flex h-10! w-10! sm:h-12! sm:w-12! lg:h-14! lg:w-14! shrink-0! items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
+        <div class="static! mb-2! lg:mb-3! flex h-8! w-8! sm:h-10! sm:w-10! lg:h-11! lg:w-11! shrink-0! items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
 
-            <svg class="h-5 w-5 lg:h-7 lg:w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="h-4 w-4 lg:h-6 lg:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 
                 <path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/>
                 <path d="M13.5 6.5l3 3"/>
@@ -1769,22 +1769,22 @@
 
         </div>
 
-        <h3 class="static! w-full! max-w-none! h-auto! min-h-0! shrink-0! mb-3! lg:mb-4! [font-family:inherit]! font-semibold! text-[19px]! sm:text-xl! lg:text-2xl! leading-snug! text-[#172824] break-normal!">
+        <h3 class="static! w-full! max-w-none! h-auto! min-h-0! shrink-0! mb-2! lg:mb-3! [font-family:inherit]! font-normal! text-[19px]! sm:text-xl! lg:text-[23px]! leading-snug! text-[#172824] break-normal!">
             Rédaction web et SEO
         </h3>
 
-        <p class="static! w-full! max-w-none! h-auto! min-h-0! flex-[0_1_auto]! overflow-y-auto [font-family:inherit]! font-normal! text-[14px]! sm:text-[15px]! lg:text-base! leading-relaxed! text-ink-soft mb-0! focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00687A]" tabindex="0">
+        <p class="static! w-full! max-w-none! h-auto! min-h-0! max-h-none! shrink-0! overflow-visible! [font-family:inherit]! font-normal! text-[14px]! sm:text-[15px]! lg:text-base! leading-[1.5]! lg:leading-relaxed! text-ink-soft mb-0! whitespace-normal! line-clamp-none!">
             J'écris des textes clairs, utiles à vos visiteurs et optimisés pour Google
             (tout cela est inclus dans la création de site et d'applis). Je fais également
             l'optimisation technique. Un référencement naturel pensé dans la durée,
             pour gagner en visibilité locale.
         </p>
 
-        <div class="static! w-full! h-auto! mt-3! lg:mt-5! flex! shrink-0! flex-wrap! gap-1.5 lg:gap-2">
+        <div class="static! w-full! h-auto! mt-2! lg:mt-4! flex! shrink-0! flex-wrap! gap-1 lg:gap-2">
 
             {% for tag in ['Rédaction web SEO', 'Référencement naturel', 'Blog', 'SEO local'] %}
 
-                <span class="rounded-full bg-[#fae9e1] px-2.5 py-1 text-[11px] lg:px-3 lg:py-1.5 lg:text-xs [font-family:inherit]! font-medium leading-snug text-[#263633]">
+                <span class="rounded-full bg-[#fae9e1] px-2 py-0.5 text-[11px] lg:px-3 lg:py-1 lg:text-xs [font-family:inherit]! font-medium leading-snug text-[#263633]">
                     {{ tag }}
                 </span>
 
@@ -1796,11 +1796,11 @@
 
     {# MAINTENANCE WORDPRESS #}
 
-    <article class="group box-border flex! shrink-0 flex-col! items-stretch! gap-0! [font-family:inherit]! overflow-hidden rounded-[26px] border border-[#E7DDD2] bg-white/70 p-5 sm:p-6 lg:p-8 h-[390px]! sm:h-[440px]! lg:h-[520px]! min-h-0! shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
+    <article class="group box-border flex! shrink-0 flex-col! items-stretch! gap-0! [font-family:inherit]! overflow-hidden rounded-[26px] border border-[#E7DDD2] bg-white/70 p-4! sm:p-5! lg:p-7! h-auto! min-h-[390px]! sm:min-h-[440px]! lg:min-h-[520px]! max-h-none! self-stretch! max-sm:w-[calc(100vw-64px)]! max-sm:min-w-[calc(100vw-64px)]! max-sm:max-w-[calc(100vw-64px)]! max-sm:basis-[calc(100vw-64px)]! shadow-[0_15px_50px_rgba(0,0,0,.025)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(0,0,0,.07)]">
 
-        <div class="static! mb-3! lg:mb-5! flex h-10! w-10! sm:h-12! sm:w-12! lg:h-14! lg:w-14! shrink-0! items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
+        <div class="static! mb-2! lg:mb-3! flex h-8! w-8! sm:h-10! sm:w-10! lg:h-11! lg:w-11! shrink-0! items-center justify-center rounded-full bg-[#e5ebe7] text-[#172824]">
 
-            <svg class="h-5 w-5 lg:h-7 lg:w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="h-4 w-4 lg:h-6 lg:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 
                 <path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.5 17.2a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.1-.5-.5-2.1 2.4-2.4z"/>
 
@@ -1808,11 +1808,11 @@
 
         </div>
 
-        <h3 class="static! w-full! max-w-none! h-auto! min-h-0! shrink-0! mb-3! lg:mb-4! [font-family:inherit]! font-semibold! text-[19px]! sm:text-xl! lg:text-2xl! leading-snug! text-[#172824] break-normal!">
+        <h3 class="static! w-full! max-w-none! h-auto! min-h-0! shrink-0! mb-2! lg:mb-3! [font-family:inherit]! font-normal! text-[19px]! sm:text-xl! lg:text-[23px]! leading-snug! text-[#172824] break-normal!">
             Maintenance WordPress
         </h3>
 
-        <p class="static! w-full! max-w-none! h-auto! min-h-0! flex-[0_1_auto]! overflow-y-auto [font-family:inherit]! font-normal! text-[14px]! sm:text-[15px]! lg:text-base! leading-relaxed! text-ink-soft mb-0! focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00687A]" tabindex="0">
+        <p class="static! w-full! max-w-none! h-auto! min-h-0! max-h-none! shrink-0! overflow-visible! [font-family:inherit]! font-normal! text-[14px]! sm:text-[15px]! lg:text-base! leading-[1.5]! lg:leading-relaxed! text-ink-soft mb-0! whitespace-normal! line-clamp-none!">
             Un site WordPress se met à jour, se sauvegarde et se surveille.
             Je m'en occupe pour vous : mises à jour du site, du thème et des
             extensions, sauvegardes, sécurité, suivi des performances et petites
@@ -1820,11 +1820,11 @@
             mauvaises surprises, et vous gardez un site rapide et fiable.
         </p>
 
-        <div class="static! w-full! h-auto! mt-3! lg:mt-5! flex! shrink-0! flex-wrap! gap-1.5 lg:gap-2">
+        <div class="static! w-full! h-auto! mt-2! lg:mt-4! flex! shrink-0! flex-wrap! gap-1 lg:gap-2">
 
             {% for tag in ['Maintenance WordPress', 'Mises à jour', 'Sécurité', 'Sauvegardes'] %}
 
-                <span class="rounded-full bg-[#fae9e1] px-2.5 py-1 text-[11px] lg:px-3 lg:py-1.5 lg:text-xs [font-family:inherit]! font-medium leading-snug text-[#263633]">
+                <span class="rounded-full bg-[#fae9e1] px-2 py-0.5 text-[11px] lg:px-3 lg:py-1 lg:text-xs [font-family:inherit]! font-medium leading-snug text-[#263633]">
                     {{ tag }}
                 </span>
 

@@ -26,7 +26,7 @@ class HomeController extends AbstractController
                 ->andWhere('a.publishedAt <= :now')
                 ->setParameter('now', new \DateTimeImmutable())
                 ->orderBy('a.publishedAt', 'DESC')
-                ->setMaxResults(3)
+                ->setMaxResults(4)
                 ->getQuery()
                 ->getResult(),
         ]);

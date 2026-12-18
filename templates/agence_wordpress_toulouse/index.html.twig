@@ -1,25 +1,72 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Agence WordPress à Toulouse : création, refonte, SEO | Studio Tempo{% endblock %}
-{% block meta_description %}Agence WordPress à Toulouse : création de site vitrine, boutique WooCommerce, refonte, maintenance et SEO local. Tarifs dès 790 €, devis personnalisé.{% endblock %}
+{% block meta_description %}Agence WordPress à Toulouse : création de site vitrine, boutique WooCommerce, refonte, maintenance et SEO local. Tarifs dès 890 €, devis personnalisé.{% endblock %}
 
 {% block body %}
+<div id="tempo-wordpress-pixels" class="bg-[#F7F3EC] text-ink">
 {# HERO #}
-<section class="relative overflow-hidden bg-cream py-20 lg:py-28">
-    <div class="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-terracotta/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
-    <div class="relative max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-5 gap-12 items-center">
-        <div class="lg:col-span-3">
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] text-ink mb-8">Agence WordPress à Toulouse : <span class="text-terracotta"> création, refonte et maintenance de votre site</span></h1>
-            <p class="text-lg lg:text-xl text-ink-soft leading-relaxed mb-5">Vous souhaitez créer un site WordPress à Toulouse pour attirer de nouveaux clients, présenter vos services ou vendre en ligne ?</p>
-            <p class="text-lg text-ink-soft leading-relaxed mb-8">Je conçois des sites internet professionnels, sur mesure, qui associent identité visuelle, simplicité de gestion et référencement naturel, avec des tarifs affichés dès 890 €.</p>
-            <div class="flex flex-wrap gap-4">
-                <a href="{{ path('app_contact') }}" class="inline-flex items-center justify-center rounded-full bg-[#00687A] px-8 py-4 text-white font-semibold hover:opacity-90 transition">Parlons de votre projet <span class="ml-3" aria-hidden="true">↗</span></a>
-                <a href="#prestations" class="inline-flex items-center justify-center rounded-full border border-ink/20 px-8 py-4 text-ink font-medium hover:border-terracotta transition">Découvrir mes prestations</a>
+<section class="relative overflow-hidden bg-[#F7F3EC] py-12 sm:py-16 lg:py-20" aria-labelledby="wp-page-title">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+
+        <div class="grid lg:grid-cols-[1.12fr_.88fr] lg:grid-rows-[auto_auto] items-center gap-x-16 gap-y-6">
+
+            <div class="min-w-0 lg:col-start-1 lg:row-start-1">
+                <h1 id="wp-page-title" class="text-3xl sm:text-4xl lg:text-[3.4rem] leading-[1.12] font-extrabold tracking-[-0.035em] text-[#00687A]">
+                    Agence WordPress à Toulouse :
+                    <span class="font-display font-normal italic text-[#A94F2C]"> création, refonte et maintenance de votre site</span>
+                </h1>
             </div>
+
+            {# PIXELS VIVANTS — LE VRAI LOGO WORDPRESS RESTE FIXE #}
+            <div class="relative flex flex-col items-center justify-center min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2"
+                 data-wp-pixel-zone>
+                {% set wpPixelColors = [
+                    'bg-[#00687A]', 'bg-[#C9653B]', 'bg-[#633B61]',
+                    'bg-[#B58A49]', 'bg-[#B52B40]'
+                ] %}
+                {% set wpPixelOpacity = ['opacity-20', 'opacity-40', 'opacity-80', 'opacity-60', 'opacity-95'] %}
+
+                <div class="relative isolate w-full max-w-[330px] sm:max-w-[390px] lg:max-w-[440px] mx-auto py-5 sm:py-7 lg:py-10">
+                    <div class="grid grid-cols-9 gap-2 sm:gap-3 lg:gap-3.5 rotate-[-7deg] mx-auto w-[86%]" aria-hidden="true">
+                        {% for i in 0..62 %}
+                            <span data-wp-pixel
+                                  class="block aspect-square rounded-[2px] {{ wpPixelColors[(i * 7 + (i // 5)) % 5] }} {{ wpPixelOpacity[(i * 3) % 5] }}"></span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="absolute z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
+                                flex items-center justify-center rounded-[1.5rem] border border-[#00687A]/15
+                                bg-[#FBF8F3] p-4 sm:p-5 lg:p-6 shadow-[0_12px_35px_rgba(23,40,36,.12)]">
+                        <img src="{{ asset('images/wordpress-officiel.webp') }}"
+                             alt="WordPress" width="160" height="160"
+                             class="block w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 object-contain"
+                             decoding="async">
+                    </div>
+                </div>
+
+                <button type="button" data-wp-motion-toggle hidden
+                        class="hidden mt-1 min-h-11 items-center gap-2 px-3 text-xs text-[#00687A] hover:underline
+                               motion-reduce:hidden focus-visible:outline-2 focus-visible:outline-offset-2"
+                        aria-pressed="false">
+                    Mettre l’animation en pause
+                </button>
+            </div>
+
+            <div class="min-w-0 lg:col-start-1 lg:row-start-2">
+                <p class="text-base sm:text-lg text-ink-soft leading-relaxed mb-4">Vous souhaitez créer un site WordPress à Toulouse pour attirer de nouveaux clients, présenter vos services ou vendre en ligne ?</p>
+                <p class="text-base sm:text-lg text-ink-soft leading-relaxed mb-6">Je conçois des sites internet professionnels, sur mesure, qui associent identité visuelle, simplicité de gestion et référencement naturel, avec des tarifs affichés dès 890 €.</p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="{{ path('app_contact') }}" class="inline-flex items-center justify-center rounded-full bg-[#00687A] px-5 sm:px-6 py-3.5 text-white text-sm font-semibold hover:bg-[#005966] transition">Parlons de votre projet <span class="ml-3" aria-hidden="true">↗</span></a>
+                    <a href="#prestations" class="inline-flex items-center justify-center rounded-full border border-[#00687A]/40 px-5 sm:px-6 py-3.5 text-sm text-[#00687A] font-medium hover:border-[#00687A] transition">Découvrir mes prestations</a>
+                </div>
+            </div>
+
         </div>
-        <div class="lg:col-span-2 rounded-3xl bg-[#00687A] text-white p-8 lg:p-12">
-            <p class="font-display text-3xl lg:text-4xl leading-tight mb-8">Votre identité.<br>Votre site.<br>Votre autonomie.</p>
-            <div class="space-y-4 border-t border-white/30 pt-6">
+
+        <div class="mt-10 lg:mt-14 border-t border-[#00687A]/20 pt-6 grid lg:grid-cols-[1fr_2fr] items-center gap-5 lg:gap-12">
+            <p class="font-display text-2xl sm:text-3xl text-[#00687A] leading-tight">Votre identité.<br class="hidden lg:block"> Votre site. Votre autonomie.</p>
+            <div class="grid sm:grid-cols-2 gap-3 sm:gap-x-6 text-sm sm:text-base text-ink-soft">
                 <p>01 — Une interlocutrice unique</p>
                 <p>02 — Un design WordPress personnalisé</p>
                 <p>03 — Un socle SEO dès la création</p>
@@ -30,43 +77,62 @@
 </section>
 
 {# PRESTATIONS #}
-<section id="prestations" class="bg-white py-20 lg:py-28 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="max-w-3xl mb-12">
+<section id="prestations" class="bg-[#FBF8F3] py-12 sm:py-16 lg:py-20 scroll-mt-24" aria-labelledby="wp-services-title">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+        <div class="max-w-5xl mb-8 lg:mb-10">
             <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-4">Créer · Transformer · Faire évoluer</p>
-            <h2 class="font-display text-3xl lg:text-5xl text-ink leading-tight mb-6">Création de site WordPress à Toulouse : <span class="text-terracotta">des solutions pour chaque ambition.</span></h2>
-            <p class="text-lg text-ink-soft leading-relaxed">Artisan, commerçant, restaurateur, profession libérale, indépendant ou dirigeant de TPE : votre présence en ligne doit répondre à vos besoins réels, sans complexité superflue. Que vous partiez de zéro ou que vous ayez déjà un site, je vous propose la solution WordPress la plus adaptée à votre activité et à votre budget.</p>
+            <h2 id="wp-services-title" class="font-display text-3xl lg:text-5xl text-ink leading-tight mb-6">Création de site WordPress à Toulouse : <span class="text-terracotta">des solutions pour chaque ambition.</span></h2>
+            <p class="text-base sm:text-lg text-ink-soft leading-relaxed">Artisan, commerçant, restaurateur, profession libérale, indépendant ou dirigeant de TPE : votre présence en ligne doit répondre à vos besoins réels, sans complexité superflue. Que vous partiez de zéro ou que vous ayez déjà un site, je vous propose la solution WordPress la plus adaptée à votre activité et à votre budget.</p>
         </div>
-        <div class="grid md:grid-cols-5 gap-6">
-            <article class="md:col-span-3 rounded-3xl bg-[#F7F3EC] border border-[#E7DDD2] p-8 lg:p-12">
-                <span class="font-display text-4xl text-terracotta">01</span>
-                <h3 class="font-display text-3xl text-[#00687A] mt-6 mb-4">Création de site vitrine WordPress sur mesure</h3>
-                <p class="text-ink-soft leading-relaxed mb-5">Présentez votre métier, vos services et vos réalisations dans un univers graphique qui vous ressemble. Je structure vos pages pour aider vos visiteurs à comprendre votre offre et à vous contacter facilement, y compris depuis leur smartphone. Le design est personnalisé, le site est responsive et optimisé pour le référencement naturel dès sa conception.</p>
-                <p class="text-ink-soft leading-relaxed">Un site vitrine peut évoluer avec votre entreprise : nouvelles prestations, portfolio, actualités, blog ou pages dédiées à vos spécialités. Si vous avez seulement besoin d’une présence claire pour démarrer, une one page WordPress est aussi possible.</p>
-            </article>
-            <article class="md:col-span-2 rounded-3xl bg-cream border border-[#E7DDD2] p-8 lg:p-10">
-                <span class="font-display text-4xl text-terracotta">02</span>
-                <h3 class="font-display text-2xl text-[#00687A] mt-6 mb-4">Boutique en ligne WooCommerce</h3>
-                <p class="text-ink-soft leading-relaxed">Vendez vos produits ou vos services avec une boutique WooCommerce adaptée à votre catalogue, à vos modalités de livraison et à vos moyens de paiement. Les fiches produits, le panier et le parcours de commande sont pensés pour faciliter les achats, rassurer vos clients et simplifier la gestion quotidienne des commandes et des stocks.</p>
-            </article>
-            <article class="md:col-span-2 rounded-3xl bg-cream border border-[#E7DDD2] p-8 lg:p-10">
-                <span class="font-display text-4xl text-terracotta">03</span>
-                <h3 class="font-display text-2xl text-[#00687A] mt-6 mb-4">Refonte de site WordPress existant</h3>
-                <p class="text-ink-soft leading-relaxed">Un design vieillissant, une navigation confuse, un site lent ou qui s’affiche mal sur mobile ? Je commence par un audit de votre site actuel, puis je repense l’ergonomie et le design en tenant compte des contenus existants, des adresses à conserver et des redirections nécessaires pour limiter les pertes de visibilité sur Google.</p>
-            </article>
-            <article class="md:col-span-3 rounded-3xl bg-[#F7F3EC] border border-[#E7DDD2] p-8 lg:p-12">
-                <span class="font-display text-4xl text-terracotta">04</span>
-                <h3 class="font-display text-3xl text-[#00687A] mt-6 mb-4">Maintenance WordPress et accompagnement technique</h3>
-                <p class="text-ink-soft leading-relaxed mb-5">Les mises à jour de WordPress, du thème et des extensions, les sauvegardes et le suivi de la sécurité contribuent à la pérennité de votre site. La maintenance se fait à la demande, selon vos besoins : mises à jour, petites modifications de contenu, dépannage ou suivi technique, sans forfait imposé.</p>
+        <div data-wp-services class="grid lg:grid-cols-[.9fr_1.1fr] gap-5 lg:gap-12 items-start">
+            <div data-wp-service-nav hidden class="hidden flex-col gap-1">
+                {% set wpServiceNames = ['Création de site vitrine WordPress sur mesure', 'Boutique en ligne WooCommerce', 'Refonte de site WordPress existant', 'Maintenance WordPress et accompagnement technique'] %}
+                {% set wpServiceDots = ['bg-[#00687A]', 'bg-[#C9653B]', 'bg-[#633B61]', 'bg-[#B58A49]'] %}
+                {% for name in wpServiceNames %}
+                    <button type="button" data-wp-service="{{ loop.index0 }}"
+                            aria-controls="wp-service-panel-{{ loop.index0 }}" aria-pressed="false"
+                            class="group w-full min-h-14 py-3 px-2 sm:px-3 text-left flex items-center gap-3
+                                   border-b border-dashed border-[#00687A]/25
+                                   aria-pressed:bg-[#E9F0ED] aria-pressed:text-[#00687A]
+                                   text-base sm:text-lg text-ink transition-colors">
+                        <span class="w-2.5 h-2.5 shrink-0 rounded-[1px] {{ wpServiceDots[loop.index0] }}" aria-hidden="true"></span>
+                        <span class="min-w-0 flex-1">{{ name }}</span>
+                        <span class="shrink-0 text-[#A94F2C] transition-transform group-aria-pressed:rotate-45" aria-hidden="true">↗</span>
+                    </button>
+                {% endfor %}
+            </div>
+
+            <div data-wp-service-panels class="min-w-0 lg:col-span-2 grid gap-4">
+                <article id="wp-service-panel-0" data-wp-service-panel="0"
+                         class="min-w-0 bg-white border border-dashed border-[#00687A]/35 rounded-xl p-5 sm:p-7 lg:p-9">
+                    <h3 class="font-display text-2xl sm:text-3xl text-[#172824] leading-tight mb-5">Création de site vitrine WordPress sur mesure</h3>
+                    <p class="text-base text-ink-soft leading-relaxed mb-5">Présentez votre métier, vos services et vos réalisations dans un univers graphique qui vous ressemble. Je structure vos pages pour aider vos visiteurs à comprendre votre offre et à vous contacter facilement, y compris depuis leur smartphone. Le design est personnalisé, le site est responsive et optimisé pour le référencement naturel dès sa conception.</p>
+                <p class="text-base text-ink-soft leading-relaxed">Un site vitrine peut évoluer avec votre entreprise : nouvelles prestations, portfolio, actualités, blog ou pages dédiées à vos spécialités. Si vous avez seulement besoin d’une présence claire pour démarrer, une one page WordPress est aussi possible.</p>
+                </article>
+                <article id="wp-service-panel-1" data-wp-service-panel="1"
+                         class="min-w-0 bg-white border border-dashed border-[#00687A]/35 rounded-xl p-5 sm:p-7 lg:p-9">
+                    <h3 class="font-display text-2xl sm:text-3xl text-[#172824] leading-tight mb-5">Boutique en ligne WooCommerce</h3>
+                    <p class="text-base text-ink-soft leading-relaxed">Vendez vos produits ou vos services avec une boutique WooCommerce adaptée à votre catalogue, à vos modalités de livraison et à vos moyens de paiement. Les fiches produits, le panier et le parcours de commande sont pensés pour faciliter les achats, rassurer vos clients et simplifier la gestion quotidienne des commandes et des stocks.</p>
+                </article>
+                <article id="wp-service-panel-2" data-wp-service-panel="2"
+                         class="min-w-0 bg-white border border-dashed border-[#00687A]/35 rounded-xl p-5 sm:p-7 lg:p-9">
+                    <h3 class="font-display text-2xl sm:text-3xl text-[#172824] leading-tight mb-5">Refonte de site WordPress existant</h3>
+                    <p class="text-base text-ink-soft leading-relaxed">Un design vieillissant, une navigation confuse, un site lent ou qui s’affiche mal sur mobile ? Je commence par un audit de votre site actuel, puis je repense l’ergonomie et le design en tenant compte des contenus existants, des adresses à conserver et des redirections nécessaires pour limiter les pertes de visibilité sur Google.</p>
+                </article>
+                <article id="wp-service-panel-3" data-wp-service-panel="3"
+                         class="min-w-0 bg-white border border-dashed border-[#00687A]/35 rounded-xl p-5 sm:p-7 lg:p-9">
+                    <h3 class="font-display text-2xl sm:text-3xl text-[#172824] leading-tight mb-5">Maintenance WordPress et accompagnement technique</h3>
+                    <p class="text-base text-ink-soft leading-relaxed mb-5">Les mises à jour de WordPress, du thème et des extensions, les sauvegardes et le suivi de la sécurité contribuent à la pérennité de votre site. La maintenance se fait à la demande, selon vos besoins : mises à jour, petites modifications de contenu, dépannage ou suivi technique, sans forfait imposé.</p>
                 <a href="{{ path('app_service') }}" class="text-[#00687A] font-semibold underline underline-offset-4">Découvrir mes services web ↗</a>
-            </article>
+                </article>
+            </div>
         </div>
     </div>
 </section>
 
 {# POUR QUI #}
-<section class="bg-cream py-16 lg:py-20">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
+<section class="bg-cream py-12 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
         <div>
             <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-5">Pour quels projets ?</p>
             <h2 class="font-display text-3xl lg:text-4xl text-ink leading-tight">Un site WordPress pour <span class="text-terracotta">les professionnels toulousains.</span></h2>
@@ -79,15 +145,15 @@
 </section>
 
 {# SEO #}
-<section class="bg-[#00687A] text-white py-20 lg:py-28">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-20">
+<section class="bg-[#E8EEEA] text-[#172824] py-12 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid lg:grid-cols-2 gap-12 lg:gap-20">
         <div>
-            <p class="text-xs uppercase tracking-[0.2em] font-semibold mb-5">Visibilité & performance</p>
+            <p class="text-xs uppercase tracking-[0.2em] text-[#A94F2C] font-semibold mb-5">Visibilité & performance</p>
             <h2 class="font-display text-3xl lg:text-5xl leading-tight mb-7">Un site WordPress optimisé SEO :<br>un site que vos clients trouvent.</h2>
-            <p class="text-lg leading-relaxed text-white/90 mb-5">La création d’un site WordPress optimisé pour Google commence avant le développement. J’organise les contenus autour des recherches de vos prospects et des services que vous souhaitez mettre en avant, avec un socle de référencement naturel intégré dès la conception.</p>
-            <p class="text-lg leading-relaxed text-white/90">Un site rapide, bien structuré et lisible sur mobile est plus agréable pour vos visiteurs, et plus facile à comprendre pour les moteurs de recherche.</p>
+            <p class="text-lg leading-relaxed text-ink-soft mb-5">La création d’un site WordPress optimisé pour Google commence avant le développement. J’organise les contenus autour des recherches de vos prospects et des services que vous souhaitez mettre en avant, avec un socle de référencement naturel intégré dès la conception.</p>
+            <p class="text-lg leading-relaxed text-ink-soft">Un site rapide, bien structuré et lisible sur mobile est plus agréable pour vos visiteurs, et plus facile à comprendre pour les moteurs de recherche.</p>
         </div>
-        <div class="divide-y divide-white/30">
+        <div class="divide-y divide-[#00687A]/20">
             {% set seo = [
                 {title: 'Référencement local à Toulouse', description: 'Des pages adaptées à votre activité et à votre zone de clientèle, pour répondre aux recherches géographiques pertinentes et apparaître auprès des clients proches de vous.'},
                 {title: 'Architecture et contenus', description: 'Des titres hiérarchisés, des métadonnées personnalisées, des contenus rédigés pour vos visiteurs et des liens internes qui facilitent la navigation et la compréhension des pages.'},
@@ -96,8 +162,8 @@
             ] %}
             {% for item in seo %}
                 <div class="py-6 first:pt-0">
-                    <h3 class="font-display text-xl lg:text-2xl mb-3">{{ item.title }}</h3>
-                    <p class="text-white/90 leading-relaxed">{{ item.description }}</p>
+                    <h3 class="font-display text-xl lg:text-2xl text-[#00687A] mb-3">{{ item.title }}</h3>
+                    <p class="text-ink-soft leading-relaxed">{{ item.description }}</p>
                 </div>
             {% endfor %}
         </div>
@@ -105,8 +171,8 @@
 </section>
 
 {# POURQUOI WORDPRESS #}
-<section class="bg-cream py-20 lg:py-28">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+<section class="bg-cream py-12 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
         <div class="rounded-3xl border border-[#E7DDD2] bg-white p-8 lg:p-12">
             <p class="text-xs uppercase tracking-[0.2em] text-[#00687A] font-semibold mb-6">Une relation directe</p>
             <p class="font-display text-3xl lg:text-4xl text-ink leading-tight mb-6">Derrière votre site, <span class="text-terracotta">une personne qui vous écoute.</span></p>
@@ -124,8 +190,8 @@
 </section>
 
 {# CE QUI EST INCLUS #}
-<section class="bg-white py-20 lg:py-24">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-5 gap-12 lg:gap-16">
+<section class="bg-white py-12 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid lg:grid-cols-5 gap-12 lg:gap-16">
         <div class="lg:col-span-2">
             <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-5">Ce qui est inclus</p>
             <h2 class="font-display text-3xl lg:text-4xl text-ink leading-tight mb-6">Un site WordPress <span class="text-terracotta">clé en main.</span></h2>
@@ -153,14 +219,14 @@
 </section>
 
 {# METHODE #}
-<section class="bg-[#F7F3EC] py-20 lg:py-28">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-5 gap-12 lg:gap-20">
+<section class="bg-[#F7F3EC] py-12 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid lg:grid-cols-5 gap-12 lg:gap-20">
         <div class="lg:col-span-2">
             <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-5">Une collaboration en quatre temps</p>
             <h2 class="font-display text-3xl lg:text-5xl text-ink leading-tight mb-6">De la première idée <span class="text-terracotta">à votre autonomie.</span></h2>
             <p class="text-ink-soft leading-relaxed">Vous savez où en est votre projet, ce qui reste à valider et comment votre futur site WordPress prend forme.</p>
         </div>
-        <ol class="lg:col-span-3 border-l border-[#E7DDD2] ml-5">
+        <ol class="lg:col-span-3 border-l-2 border-[#00687A]/45 ml-5">
             {% set steps = [
                 {title: 'Comprendre votre métier', description: 'Nous définissons vos objectifs, votre clientèle, les pages nécessaires et le budget disponible, pour poser une base claire avant de commencer.'},
                 {title: 'Imaginer votre univers', description: 'Je travaille la structure, les parcours de navigation et la direction graphique avant la réalisation technique, pour que le site vous ressemble.'},
@@ -169,7 +235,7 @@
             ] %}
             {% for step in steps %}
                 <li class="relative pl-10 pb-10 last:pb-0">
-                    <span class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center font-semibold">{{ '%02d'|format(loop.index) }}</span>
+                    <span data-wp-step class="absolute -left-[21px] top-0 w-10 h-10 rounded-full bg-[#00687A] text-white flex items-center justify-center font-semibold">{{ '%02d'|format(loop.index) }}</span>
                     <h3 class="font-display text-2xl text-[#00687A] mb-3">{{ step.title }}</h3>
                     <p class="text-ink-soft leading-relaxed">{{ step.description }}</p>
                 </li>
@@ -179,36 +245,107 @@
 </section>
 
 {# TARIFS ET DELAIS #}
-<section class="bg-white py-20 lg:py-28">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="max-w-3xl mb-12">
+<section id="tarifs-wordpress" class="overflow-hidden bg-[#F2EADC] py-12 sm:py-16 lg:py-20 scroll-mt-24" aria-labelledby="wp-price-title">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+        <div class="max-w-5xl mb-8 lg:mb-12">
             <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-5">Un investissement réfléchi</p>
-            <h2 class="font-display text-3xl lg:text-5xl text-ink leading-tight mb-6">Quel prix pour un site WordPress <span class="text-terracotta">professionnel à Toulouse ?</span></h2>
-            <p class="text-lg text-ink-soft leading-relaxed">Le tarif dépend du nombre de pages, de la personnalisation graphique, des contenus et des fonctionnalités. Voici mes tarifs de départ, avec un devis précis pour chaque projet.</p>
+            <h2 id="wp-price-title" class="font-display text-3xl lg:text-5xl text-ink leading-tight mb-6">Quel prix pour un site WordPress <span class="text-terracotta">professionnel à Toulouse ?</span></h2>
+            <p class="text-base sm:text-lg text-ink-soft leading-relaxed">Le tarif dépend du nombre de pages, de la personnalisation graphique, des contenus et des fonctionnalités. Voici mes tarifs de départ, avec un devis précis pour chaque projet.</p>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-            {% set offres = [
+        {% set offres = [
                 {nom: 'One Page', prix: '890 €', texte: 'Une présence claire et efficace sur une seule page, pour présenter votre activité, votre offre ou un lancement. Délai indicatif : environ 1 semaine.'},
                 {nom: 'Site vitrine', prix: '1 490 €', texte: 'Un site multipage pour présenter votre entreprise, valoriser vos services et transformer vos visiteurs en prises de contact. Délai indicatif : environ 3 semaines.'},
-                {nom: 'Boutique en ligne', prix: '2 000 €', texte: 'Une boutique WooCommerce avec catalogue, panier, paiement sécurisé et gestion des commandes. Délai indicatif : environ 1 mois et demi.'}
+                {nom: 'Boutique en ligne', prix: '2 000 €', texte: 'Une boutique WooCommerce avec catalogue, panier, paiement sécurisé et gestion des commandes. Délai indicatif : environ 1 mois et demi.'},
+                {nom: 'Maintenance WordPress', prix: '45 €', texte: 'Un accompagnement technique pour entretenir votre site WordPress : mises à jour, sauvegardes et suivi de la sécurité, selon vos besoins.'}
             ] %}
-            {% for offre in offres %}
-                <article class="rounded-3xl bg-[#F7F3EC] border border-[#E7DDD2] p-8">
-                    <h3 class="font-display text-2xl text-[#00687A] mb-2">{{ offre.nom }}</h3>
-                    <p class="text-sm text-ink-soft">à partir de</p>
-                    <p class="font-display text-4xl text-terracotta mb-4">{{ offre.prix }}</p>
-                    <p class="text-ink-soft leading-relaxed">{{ offre.texte }}</p>
-                </article>
-            {% endfor %}
+        {% set wpFanRotations = [
+            'lg:rotate-[-4deg] lg:translate-y-5',
+            'lg:rotate-[-1.5deg] lg:-translate-y-2',
+            'lg:rotate-[1.5deg] lg:-translate-y-2',
+            'lg:rotate-[4deg] lg:translate-y-5'
+        ] %}
+        {% set wpOfferSymbols = ['▤', '▦', '↗', '↻'] %}
+
+        {# ÉVENTAIL — même silhouette que le blog de l’accueil.
+           Sans JavaScript : les quatre offres restent lisibles. #}
+        <div data-wp-fan-root>
+            <div data-wp-fan-track class="relative isolate grid grid-cols-1 lg:grid-cols-4
+                        gap-4 lg:gap-4 lg:pt-4 lg:pb-8 lg:px-2
+                        max-lg:touch-pan-y">
+
+                {% for offre in offres %}
+                    <article data-wp-offer="{{ loop.index0 }}"
+                             class="relative min-w-0 flex flex-col
+                                    bg-[#FBF6ED] border border-[#E1D2C0] rounded-[1.65rem]
+                                    shadow-[0_8px_24px_rgba(70,50,30,.09)]
+                                    p-4 sm:p-5 lg:p-5 lg:min-h-[340px]
+                                    max-lg:data-[position]:[grid-area:1/1]
+                                    max-lg:data-[position]:w-[76%]
+                                    max-lg:data-[position]:max-w-[360px]
+                                    max-lg:data-[position]:justify-self-center
+                                    max-lg:data-[position=center]:z-30
+                                    max-lg:data-[position=left]:-translate-x-[37%]
+                                    max-lg:data-[position=left]:-rotate-[9deg]
+                                    max-lg:data-[position=left]:scale-[.87]
+                                    max-lg:data-[position=left]:z-10
+                                    max-lg:data-[position=right]:translate-x-[37%]
+                                    max-lg:data-[position=right]:rotate-[9deg]
+                                    max-lg:data-[position=right]:scale-[.87]
+                                    max-lg:data-[position=right]:z-10
+                                    max-lg:data-[position=hidden]:invisible
+                                    max-lg:data-[position=hidden]:opacity-0
+                                    max-lg:data-[position=hidden]:scale-[.75]
+                                    max-lg:data-[position=left]:pointer-events-none
+                                    max-lg:data-[position=right]:pointer-events-none
+                                    {{ wpFanRotations[loop.index0] }}
+                                    lg:hover:rotate-0 lg:hover:-translate-y-3 lg:hover:z-20
+                                    transition duration-500 ease-out motion-reduce:transition-none">
+
+                        <div class="relative flex items-center justify-center rounded-2xl bg-[#F0E7DA] h-16 sm:h-20 shrink-0 mb-4 lg:mb-5" aria-hidden="true">
+                            <span class="font-mono font-normal text-3xl text-[#A94F2C]">{{ wpOfferSymbols[loop.index0] }}</span>
+                            <div class="absolute top-3 right-3 grid grid-cols-2 gap-1 rotate-[-12deg] opacity-70">
+                                <i class="w-1.5 h-1.5 bg-[#C9653B]"></i>
+                                <i class="w-1.5 h-1.5 bg-[#633B61]"></i>
+                                <i class="w-1.5 h-1.5 bg-[#B58A49]"></i>
+                                <i class="w-1.5 h-1.5 bg-[#00687A]"></i>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display text-xl sm:text-2xl text-[#172824] leading-tight mb-3">{{ offre.nom }}</h3>
+                        <p class="text-sm text-ink-soft mb-1">à partir de</p>
+                        <p class="font-display text-3xl sm:text-4xl text-[#A94F2C] leading-tight mb-4">
+                            {{ offre.prix }}{% if loop.last %}<span class="font-sans text-sm font-normal text-ink-soft whitespace-nowrap"> / mois</span>{% endif %}
+                        </p>
+                        <p class="text-sm sm:text-base text-ink-soft leading-relaxed">{{ offre.texte }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+
+            <div data-wp-fan-controls hidden class="hidden items-center justify-center gap-2 mt-4 mb-5 lg:hidden">
+                <button type="button" data-wp-fan-step="-1" aria-label="Offre précédente"
+                        class="h-11 w-11 rounded-full border border-[#A94F2C]/40 text-[#A94F2C] flex items-center justify-center hover:bg-[#A94F2C] hover:text-white transition">←</button>
+                <div class="flex items-center" aria-label="Choisir une offre">
+                    {% for offre in offres %}
+                        <button type="button" data-wp-fan-index="{{ loop.index0 }}" aria-label="{{ offre.nom }}" aria-pressed="false"
+                                class="group w-8 h-11 flex items-center justify-center">
+                            <span class="w-2 h-2 rounded-full bg-[#A94F2C]/35 group-aria-pressed:w-3 group-aria-pressed:h-3 group-aria-pressed:bg-[#A94F2C] transition"></span>
+                        </button>
+                    {% endfor %}
+                </div>
+                <button type="button" data-wp-fan-step="1" aria-label="Offre suivante"
+                        class="h-11 w-11 rounded-full border border-[#A94F2C]/40 text-[#A94F2C] flex items-center justify-center hover:bg-[#A94F2C] hover:text-white transition">→</button>
+            </div>
+            <span data-wp-fan-status class="sr-only" aria-live="polite"></span>
         </div>
-        <p class="mt-8 max-w-3xl text-ink-soft leading-relaxed">La refonte d’un site WordPress existant est proposée sur devis, après audit. Le paiement peut être échelonné sans frais, et une fois le projet intégralement réglé, le site vous appartient entièrement. Les délais sont indicatifs et commencent après validation du projet et réception des contenus.</p>
-        <a href="{{ path('app_tarifs') }}" class="mt-6 inline-flex rounded-full bg-[#00687A] px-7 py-3 text-white font-semibold hover:opacity-90 transition">Consulter tous mes tarifs ↗</a>
+
+        <p class="mt-5 max-w-5xl text-ink-soft leading-relaxed">La refonte d’un site WordPress existant est proposée sur devis, après audit. Le paiement peut être échelonné sans frais, et une fois le projet intégralement réglé, le site vous appartient entièrement. Les délais sont indicatifs et commencent après validation du projet et réception des contenus.</p>
+        <a href="{{ path('app_tarifs') }}" class="mt-5 inline-flex rounded-full bg-[#00687A] px-6 py-3 text-sm text-white font-semibold hover:opacity-90 transition">Consulter tous mes tarifs ↗</a>
     </div>
 </section>
 
 {# MAINTENANCE #}
-<section class="bg-cream py-20 lg:py-24">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
+<section class="bg-cream py-12 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
         <div>
             <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-5">Après la mise en ligne</p>
             <h2 class="font-display text-3xl lg:text-4xl text-ink leading-tight mb-6">Maintenance WordPress : <span class="text-terracotta">sécurité, mises à jour et sauvegardes.</span></h2>
@@ -224,8 +361,8 @@
 </section>
 
 {# REALISATIONS #}
-<section class="bg-[#F7F3EC] py-20 lg:py-24">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+<section class="bg-[#F7F3EC] py-12 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
         <article class="rounded-3xl bg-white border border-[#E7DDD2] p-8 lg:p-12 grid lg:grid-cols-3 gap-8 items-center">
             <div class="lg:col-span-2">
                 <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-5">Des univers différents</p>
@@ -240,8 +377,8 @@
 </section>
 
 {# ANCRAGE LOCAL #}
-<section class="bg-white py-20 lg:py-24">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-20 items-center">
+<section class="bg-white py-12 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid lg:grid-cols-2 gap-8 lg:gap-20 items-center">
         <h2 class="font-display text-3xl lg:text-4xl text-ink leading-tight">Votre développeuse WordPress <span class="text-terracotta">à Toulouse et en Haute-Garonne.</span></h2>
         <div class="text-ink-soft leading-relaxed space-y-5">
             <p>Studio Tempo accompagne les professionnels de Toulouse et de son agglomération, de Blagnac à Balma en passant par Colomiers et Tournefeuille. Que vous lanciez votre activité ou souhaitiez moderniser votre communication, je construis votre projet autour de votre clientèle et de vos objectifs.</p>
@@ -251,8 +388,8 @@
 </section>
 
 {# FAQ #}
-<section class="bg-cream py-20 lg:py-28">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-3 gap-10 lg:gap-16">
+<section class="bg-cream py-12 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid lg:grid-cols-3 gap-10 lg:gap-16">
         <div>
             <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-5">Questions fréquentes</p>
             <h2 class="font-display text-3xl lg:text-4xl text-ink leading-tight mb-5">Avant de lancer <span class="text-terracotta">votre site WordPress.</span></h2>
@@ -283,25 +420,301 @@
 </section>
 
 {# CTA FINAL #}
-<section class="bg-white py-16 lg:py-24">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="rounded-3xl bg-[#F7F3EC] border border-[#E7DDD2] p-8 lg:p-16 grid lg:grid-cols-3 gap-8 items-center">
-            <div class="lg:col-span-2">
+<section class="bg-[#FBF8F3] py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+        <div class="relative overflow-hidden bg-[#F7F3EC] border-y border-[#00687A]/20 py-8 lg:py-12 grid lg:grid-cols-3 gap-8 items-center">
+            <div class="relative z-10 lg:col-span-2">
                 <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-5">À votre tour</p>
                 <h2 class="font-display text-3xl lg:text-5xl text-ink leading-tight mb-5">Et si votre prochain site WordPress commençait <span class="text-terracotta">par une conversation ?</span></h2>
                 <p class="text-ink-soft leading-relaxed">Parlez-moi de votre activité, de vos envies et de vos contraintes. Je vous réponds avec une solution adaptée à votre projet et un devis personnalisé.</p>
             </div>
-            <div class="lg:text-right">
+            <div class="relative z-10 lg:text-right">
                 <a href="{{ path('app_contact') }}" class="inline-flex items-center justify-center rounded-full bg-[#00687A] px-8 py-4 text-white font-semibold hover:opacity-90 transition">Discuter de mon projet <span class="ml-3" aria-hidden="true">↗</span></a>
             </div>
         </div>
     </div>
 </section>
 
+</div>
+
 {# Données structurées FAQ #}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {% for faq in faqs %}{"@type":"Question","name":{{ faq.question|json_encode|raw }},"acceptedAnswer":{"@type":"Answer","text":{{ faq.answer|json_encode|raw }}}}{% if not loop.last %},{% endif %}{% endfor %}
 ]}
+</script>
+
+{# Animations et interactions : JavaScript natif, sans bibliothèque supplémentaire #}
+<script>
+(function () {
+    'use strict';
+
+    function initTempoWordPress() {
+        const root = document.getElementById('tempo-wordpress-pixels');
+        if (!root || root.__tempoWpCleanup) return;
+
+        const controller = new AbortController();
+        const signal = controller.signal;
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const desktop = window.matchMedia('(min-width: 1024px)');
+        const observers = [];
+        const transientAnimations = new Set();
+
+        function animateOnce(element, frames, options) {
+            if (motionPreference.matches || typeof element.animate !== 'function') return;
+            const animation = element.animate(frames, options);
+            transientAnimations.add(animation);
+            animation.onfinish = animation.oncancel = () => transientAnimations.delete(animation);
+        }
+
+        // PIXELS — le logo WordPress n'est jamais animé.
+        const zone = root.querySelector('[data-wp-pixel-zone]');
+        const pixels = Array.from(root.querySelectorAll('[data-wp-pixel]'));
+        const motionButton = root.querySelector('[data-wp-motion-toggle]');
+        let pixelAnimations = [];
+        let manuallyPaused = false;
+        let inView = !('IntersectionObserver' in window);
+
+        function clearPixelAnimations() {
+            pixelAnimations.forEach(animation => animation.cancel());
+            pixelAnimations = [];
+        }
+
+        function updatePixelAnimations() {
+            if (motionPreference.matches || !zone || !root.isConnected) {
+                clearPixelAnimations();
+                return;
+            }
+
+            const running = inView && !manuallyPaused && !document.hidden;
+            if (running && !pixelAnimations.length) {
+                pixels.forEach((pixel, index) => {
+                    if (typeof pixel.animate !== 'function') return;
+                    const opacity = Number(window.getComputedStyle(pixel).opacity);
+                    pixelAnimations.push(pixel.animate([
+                        { transform: 'scale(1)', opacity: opacity },
+                        { transform: 'scale(.48)', opacity: Math.max(.12, opacity * .45) },
+                        { transform: 'scale(1)', opacity: opacity }
+                    ], {
+                        duration: 2300 + (index % 7) * 280,
+                        delay: (index % 11) * 160,
+                        easing: 'ease-in-out',
+                        iterations: Infinity
+                    }));
+                });
+            }
+            pixelAnimations.forEach(animation => running ? animation.play() : animation.pause());
+        }
+
+        function updateMotionControl() {
+            if (!motionButton) return;
+            const available = !motionPreference.matches && typeof Element.prototype.animate === 'function';
+            motionButton.hidden = !available;
+            motionButton.classList.toggle('hidden', !available);
+            motionButton.classList.toggle('inline-flex', available);
+            motionButton.setAttribute('aria-pressed', String(manuallyPaused));
+            motionButton.textContent = manuallyPaused ? 'Reprendre l’animation' : 'Mettre l’animation en pause';
+        }
+        if (motionButton) {
+            motionButton.addEventListener('click', () => {
+                manuallyPaused = !manuallyPaused;
+                updateMotionControl();
+                updatePixelAnimations();
+            }, { signal });
+        }
+
+        if (zone && 'IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                inView = entries.some(entry => entry.isIntersecting);
+                updatePixelAnimations();
+            }, { threshold: 0.1 });
+            observer.observe(zone);
+            observers.push(observer);
+        }
+        document.addEventListener('visibilitychange', updatePixelAnimations, { signal });
+        const onMotionChange = () => {
+            if (motionPreference.matches) {
+                transientAnimations.forEach(animation => animation.cancel());
+                transientAnimations.clear();
+            }
+            updateMotionControl();
+            updatePixelAnimations();
+        };
+        motionPreference.addEventListener('change', onMotionChange, { signal });
+        updateMotionControl();
+        updatePixelAnimations();
+
+        // PRESTATIONS — sélection accessible, aucun texte supprimé du Twig.
+        const serviceNav = root.querySelector('[data-wp-service-nav]');
+        const servicePanels = root.querySelector('[data-wp-service-panels]');
+        const services = Array.from(root.querySelectorAll('[data-wp-service]'));
+        const panels = Array.from(root.querySelectorAll('[data-wp-service-panel]'));
+
+        function selectService(index, animate) {
+            services.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.wpService) === index)));
+            panels.forEach(panel => {
+                const shown = Number(panel.dataset.wpServicePanel) === index;
+                panel.hidden = !shown;
+                if (shown && animate) {
+                    animateOnce(panel, [
+                        { opacity: .65, transform: 'translateY(7px)' },
+                        { opacity: 1, transform: 'translateY(0)' }
+                    ], { duration: 280, easing: 'ease-out' });
+                }
+            });
+        }
+        if (serviceNav && servicePanels && services.length === panels.length && panels.length) {
+            serviceNav.hidden = false;
+            serviceNav.classList.remove('hidden');
+            serviceNav.classList.add('flex');
+            servicePanels.classList.remove('lg:col-span-2');
+            services.forEach(button => button.addEventListener('click', () => {
+                selectService(Number(button.dataset.wpService), true);
+            }, { signal }));
+            selectService(0, false);
+        }
+
+        // ÉVENTAIL — quatre offres à plat sur desktop, cartes en quinconce sur mobile.
+        const fan = root.querySelector('[data-wp-fan-root]');
+        const track = root.querySelector('[data-wp-fan-track]');
+        const controls = root.querySelector('[data-wp-fan-controls]');
+        const cards = Array.from(root.querySelectorAll('[data-wp-offer]'));
+        const dots = Array.from(root.querySelectorAll('[data-wp-fan-index]'));
+        const status = root.querySelector('[data-wp-fan-status]');
+        let active = Math.min(1, cards.length - 1);
+        let start = null;
+
+        function updateFan(announce) {
+            if (!cards.length) return;
+            const count = cards.length;
+            cards.forEach((card, index) => {
+                if (desktop.matches) {
+                    card.removeAttribute('data-position');
+                    card.removeAttribute('aria-hidden');
+                    card.inert = false;
+                    return;
+                }
+                const position = index === active ? 'center'
+                    : index === (active + count - 1) % count ? 'left'
+                    : index === (active + 1) % count ? 'right' : 'hidden';
+                card.dataset.position = position;
+                if (index !== active) card.setAttribute('aria-hidden', 'true');
+                else card.removeAttribute('aria-hidden');
+                card.inert = index !== active;
+            });
+            dots.forEach((dot, index) => dot.setAttribute('aria-pressed', String(index === active)));
+            if (controls) {
+                controls.hidden = desktop.matches;
+                controls.classList.toggle('hidden', desktop.matches);
+                controls.classList.toggle('flex', !desktop.matches);
+            }
+            if (announce && status) {
+                status.textContent = cards[active].querySelector('h3').textContent.trim()
+                    + ' — offre ' + (active + 1) + ' sur ' + count;
+            }
+        }
+
+        function moveTo(index) {
+            if (!cards.length) return;
+            active = (index + cards.length) % cards.length;
+            updateFan(true);
+        }
+
+        if (fan && track && cards.length) {
+            fan.addEventListener('click', event => {
+                const step = event.target.closest('[data-wp-fan-step]');
+                const dot = event.target.closest('[data-wp-fan-index]');
+                if (step) moveTo(active + Number(step.dataset.wpFanStep));
+                if (dot) moveTo(Number(dot.dataset.wpFanIndex));
+            }, { signal });
+            fan.addEventListener('keydown', event => {
+                if (desktop.matches || !event.target.closest('[data-wp-fan-controls]')) return;
+                if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    moveTo(active + (event.key === 'ArrowRight' ? 1 : -1));
+                }
+            }, { signal });
+            track.addEventListener('touchstart', event => {
+                if (desktop.matches || event.touches.length !== 1) return;
+                start = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+            }, { passive: true, signal });
+            track.addEventListener('touchend', event => {
+                if (!start) return;
+                const end = event.changedTouches[0];
+                const dx = end.clientX - start.x, dy = end.clientY - start.y;
+                start = null;
+                if (!desktop.matches && Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) moveTo(active + (dx < 0 ? 1 : -1));
+            }, { passive: true, signal });
+            track.addEventListener('touchcancel', () => { start = null; }, { passive: true, signal });
+            desktop.addEventListener('change', () => updateFan(false), { signal });
+            updateFan(false);
+        }
+
+        // MÉTHODE — apparition légère des pastilles lors du défilement.
+        const steps = Array.from(root.querySelectorAll('[data-wp-step]'));
+        if (steps.length && 'IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    animateOnce(entry.target, [
+                        { transform: 'scale(.7)', opacity: .65 },
+                        { transform: 'scale(1.08)', opacity: 1, offset: .7 },
+                        { transform: 'scale(1)', opacity: 1 }
+                    ], { duration: 440, easing: 'ease-out' });
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: .6 });
+            steps.forEach(step => observer.observe(step));
+            observers.push(observer);
+        }
+
+        // Nettoyage avant navigation et mise en cache Symfony UX Turbo.
+        root.__tempoWpCleanup = function () {
+            controller.abort();
+            observers.forEach(observer => observer.disconnect());
+            clearPixelAnimations();
+            transientAnimations.forEach(animation => animation.cancel());
+            transientAnimations.clear();
+
+            panels.forEach(panel => { panel.hidden = false; });
+            if (serviceNav) {
+                serviceNav.hidden = true;
+                serviceNav.classList.remove('flex');
+                serviceNav.classList.add('hidden');
+            }
+            if (servicePanels) servicePanels.classList.add('lg:col-span-2');
+            cards.forEach(card => {
+                card.removeAttribute('data-position');
+                card.removeAttribute('aria-hidden');
+                card.inert = false;
+            });
+            if (controls) {
+                controls.hidden = true;
+                controls.classList.remove('flex');
+                controls.classList.add('hidden');
+            }
+            if (motionButton) {
+                motionButton.hidden = true;
+                motionButton.classList.remove('inline-flex');
+                motionButton.classList.add('hidden');
+            }
+            delete root.__tempoWpCleanup;
+        };
+    }
+
+    function cleanupTempoWordPress() {
+        const root = document.getElementById('tempo-wordpress-pixels');
+        if (root && root.__tempoWpCleanup) root.__tempoWpCleanup();
+    }
+
+    if (!window.__tempoWordPressPixelsReady) {
+        window.__tempoWordPressPixelsReady = true;
+        document.addEventListener('DOMContentLoaded', initTempoWordPress);
+        document.addEventListener('turbo:load', initTempoWordPress);
+        document.addEventListener('turbo:before-cache', cleanupTempoWordPress);
+        document.addEventListener('turbo:before-render', cleanupTempoWordPress);
+    }
+    initTempoWordPress();
+})();
 </script>
 {% endblock %}

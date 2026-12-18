@@ -25,22 +25,181 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
 
                 <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.8rem] leading-[1.02] tracking-[-0.035em] max-w-3xl">
                     Tarifs sites internet
-                     <span class="text-[#C9653B]">Toulouse.</span>
+                     <span class="text-[#00687A]">Toulouse.</span>
                 </h1>
 
             </div>
 
-            {# Rosace Studio Tempo #}
-            <div class="flex justify-center lg:justify-end lg:pr-16" aria-hidden="true">
-                <svg viewBox="0 0 240 240" class="w-32 h-32 sm:w-40 sm:h-40 lg:w-56 lg:h-56" fill="none">
-                    {% for i in 0..15 %}
-                        <ellipse cx="120" cy="77" rx="25" ry="65"
-                                 transform="rotate({{ i * 22.5 }} 120 120)"
-                                 stroke="#00687A" stroke-width="1.2"/>
-                    {% endfor %}
-                    <circle cx="120" cy="120" r="5" fill="#C9653B"/>
-                </svg>
-            </div>
+           {# =====================================================
+   ROSACE TARIFAIRE ANIMÉE — STUDIO TEMPO
+===================================================== #}
+
+<div class="flex justify-center lg:justify-end lg:pr-16">
+
+    <div data-price-rose class="flex flex-col items-center">
+
+        {% set couleurs_rosace = [
+            '#00687A',
+            '#C9653B',
+            '#633B61',
+            '#B58A49'
+        ] %}
+
+        <svg viewBox="0 0 280 280"
+             xmlns="http://www.w3.org/2000/svg"
+             class="block w-44 h-44
+                    sm:w-52 sm:h-52
+                    lg:w-64 lg:h-64
+                    shrink-0"
+             fill="none"
+             aria-hidden="true">
+
+            {# PREMIÈRE COURONNE — BLEU ET PRUNE #}
+
+            <g data-price-rose-ring
+               class="origin-center
+                      [transform-box:view-box]
+                      motion-safe:animate-spin
+                      [animation-duration:34s]!">
+
+                {% for j in 0..7 %}
+
+                    {% set i = j * 2 %}
+
+                    <ellipse
+                        cx="140"
+                        cy="140"
+                        rx="36"
+                        ry="112"
+                        transform="rotate({{ i * 11.25 }} 140 140)"
+                        stroke="{{ couleurs_rosace[i % 4] }}"
+                        stroke-width="1.2"
+                        opacity=".75"
+                    />
+
+                {% endfor %}
+
+            </g>
+
+
+            {# SECONDE COURONNE — TERRACOTTA ET OCRE #}
+            {# Rotation dans le sens inverse #}
+
+            <g data-price-rose-ring
+               class="origin-center
+                      [transform-box:view-box]
+                      motion-safe:animate-spin
+                      [animation-duration:42s]!
+                      [animation-direction:reverse]!">
+
+                {% for j in 0..7 %}
+
+                    {% set i = j * 2 + 1 %}
+
+                    <ellipse
+                        cx="140"
+                        cy="140"
+                        rx="36"
+                        ry="112"
+                        transform="rotate({{ i * 11.25 }} 140 140)"
+                        stroke="{{ couleurs_rosace[i % 4] }}"
+                        stroke-width="1.2"
+                        opacity=".75"
+                    />
+
+                {% endfor %}
+
+            </g>
+
+
+            {# CENTRE FIXE #}
+
+            <circle
+                cx="140"
+                cy="140"
+                r="44"
+                fill="#F7F3EC"
+                stroke="#633B61"
+                stroke-width="1.5"
+            />
+
+            <circle
+                cx="140"
+                cy="140"
+                r="36"
+                stroke="#C9653B"
+                stroke-width="1"
+            />
+
+
+            {# SYMBOLE EURO #}
+
+            <text
+                x="140"
+                y="156"
+                text-anchor="middle"
+                font-family="Georgia, serif"
+                font-size="48"
+                fill="#00687A">
+
+                €
+
+            </text>
+
+
+            {# PETITES TOUCHES COLORÉES #}
+
+            <circle cx="248" cy="85" r="4" fill="#633B61"/>
+
+            <circle cx="42" cy="211" r="5" fill="#C9653B"/>
+
+            <circle cx="215" cy="245" r="3" fill="#B58A49"/>
+
+            <circle cx="28" cy="78" r="3" fill="#00687A"/>
+
+        </svg>
+
+
+        {# CONTRÔLE DISCRET DE L'ANIMATION #}
+
+        <button type="button"
+                class="motion-reduce:hidden
+                       mt-2 min-h-11 px-3
+                       text-xs text-[#00687A]
+                       hover:underline
+                       focus-visible:outline
+                       focus-visible:outline-2
+                       focus-visible:outline-offset-2
+                       rounded"
+                aria-pressed="false"
+
+                onclick="
+                    const paused =
+                        this.getAttribute('aria-pressed') !== 'true';
+
+                    this.closest('[data-price-rose]')
+                        .querySelectorAll('[data-price-rose-ring]')
+                        .forEach(function(ring) {
+
+                            ring.style.animationPlayState =
+                                paused ? 'paused' : 'running';
+
+                        });
+
+                    this.setAttribute('aria-pressed', String(paused));
+
+                    this.textContent = paused
+                        ? 'Reprendre l’animation'
+                        : 'Mettre en pause';
+                ">
+
+            Mettre en pause
+
+        </button>
+
+    </div>
+
+</div>
         </div>
     </section>
 

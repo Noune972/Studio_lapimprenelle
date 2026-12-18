@@ -3229,74 +3229,7 @@
 })();
 </script>
 
-        {# NETTOYAGE POUR SYMFONY UX TURBO #}
-
-        root.__tempoCTACleanup = function () {
-
-            if (observer) observer.disconnect();
-
-            animations.forEach(function (animation) {
-
-                animation.cancel();
-
-            });
-
-            button.removeEventListener(
-                'click',
-                toggleAnimations
-            );
-
-            document.removeEventListener(
-                'visibilitychange',
-                updateAnimations
-            );
-
-            motionPreference.removeEventListener(
-                'change',
-                handleMotionChange
-            );
-
-            delete root.__tempoCTACleanup;
-
-        };
-
-        updateAnimations();
-
-    }
-
-
-    if (!window.__tempoCTAInitialized) {
-
-        window.__tempoCTAInitialized = true;
-
-        document.addEventListener(
-            'DOMContentLoaded',
-            initTempoCTA
-        );
-
-        document.addEventListener(
-            'turbo:load',
-            initTempoCTA
-        );
-
-        document.addEventListener('turbo:before-cache', function () {
-
-            const root = document.getElementById('tempo-cta-final');
-
-            if (root && root.__tempoCTACleanup) {
-
-                root.__tempoCTACleanup();
-
-            }
-
-        });
-
-    }
-
-    initTempoCTA();
-
-})();
-</script>
+      
 
 
 </div>

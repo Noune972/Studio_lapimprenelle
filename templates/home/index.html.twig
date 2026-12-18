@@ -1838,12 +1838,21 @@
 
             {# BOUTON TARIFS — SOUS L'ENSEMBLE DES CARTES #}
             <div class="mt-8 flex justify-start lg:mt-12">
-                <a href="{{ path('app_tarifs') }}"
-                   class="group inline-flex items-center justify-center gap-5 rounded-full bg-[#00687A] px-8 py-4 text-base font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#005966] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00687A]">
-                    Voir les tarifs
-                    <span class="text-xl transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
-                </a>
-            </div>
+
+    <a href="{{ path('app_tarifs') }}"
+       class="group inline-flex items-center gap-3
+              rounded-full bg-[#00687A] text-white
+              px-5 py-3 text-sm font-semibold
+              transition duration-300
+              hover:bg-[#005966]">
+
+        Voir les tarifs
+
+        <span aria-hidden="true">→</span>
+
+    </a>
+
+</div>
 
         </div>
 

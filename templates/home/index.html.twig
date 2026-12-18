@@ -2751,53 +2751,86 @@
     </div>
 
 
-    {# =====================================================
-       PIXELS COLORÉS ANIMÉS
-    ===================================================== #}
+   {# MOSAÏQUE DE PIXELS — STUDIO TEMPO #}
 
-    {% set pixels = [
-        {top: 8, right: 12, color: '#00687A', size: 6},
-        {top: 12, right: 21, color: '#43234F', size: 4},
-        {top: 16, right: 8, color: '#C9653B', size: 7},
-        {top: 19, right: 29, color: '#00687A', size: 4},
-        {top: 22, right: 16, color: '#B52B40', size: 5},
-        {top: 26, right: 5, color: '#00687A', size: 4},
-        {top: 29, right: 23, color: '#C9653B', size: 6},
-        {top: 33, right: 11, color: '#43234F', size: 5},
-        {top: 36, right: 30, color: '#00687A', size: 4},
-        {top: 40, right: 7, color: '#B52B40', size: 6},
-        {top: 44, right: 19, color: '#C9653B', size: 4},
-        {top: 48, right: 13, color: '#00687A', size: 5},
-        {top: 5, right: 35, color: '#43234F', size: 4},
-        {top: 9, right: 4, color: '#C9653B', size: 5},
-        {top: 15, right: 39, color: '#00687A', size: 4},
-        {top: 24, right: 34, color: '#B52B40', size: 4},
-        {top: 32, right: 3, color: '#C9653B', size: 6},
-        {top: 38, right: 25, color: '#43234F', size: 5},
-        {top: 46, right: 32, color: '#00687A', size: 4},
-        {top: 53, right: 8, color: '#C9653B', size: 5}
-    ] %}
+<div class="pointer-events-none absolute right-0 top-0
+            z-0 h-[280px] w-full
+            opacity-60
+            sm:h-full sm:w-[65%] sm:opacity-80
+            overflow-hidden"
+     aria-hidden="true">
 
-    <div class="pointer-events-none absolute inset-0 opacity-70"
-         aria-hidden="true">
+    <svg
+        class="h-full w-full"
+        viewBox="0 0 600 400"
+        preserveAspectRatio="xMaxYMin slice"
+        xmlns="http://www.w3.org/2000/svg">
 
-        {% for pixel in pixels %}
+        <defs>
 
-            <span data-cta-pixel
-                  class="absolute rounded-[1px]"
-                  style="
-                      top: {{ pixel.top }}%;
-                      right: {{ pixel.right }}%;
-                      width: {{ pixel.size }}px;
-                      height: {{ pixel.size }}px;
-                      background-color: {{ pixel.color }};
-                  ">
-            </span>
+            <pattern id="tempo-cta-pixels"
+                     width="48"
+                     height="48"
+                     patternUnits="userSpaceOnUse">
 
-        {% endfor %}
+                {# Bleu pétrole #}
+                <rect x="2" y="2" width="4" height="4" fill="#00687A"/>
+                <rect x="26" y="14" width="5" height="5" fill="#00687A"/>
+                <rect x="14" y="26" width="3" height="3" fill="#00687A"/>
+                <rect x="38" y="38" width="4" height="4" fill="#00687A"/>
 
-    </div>
+                {# Terracotta #}
+                <rect x="14" y="2" width="3" height="3" fill="#C9653B"/>
+                <rect x="38" y="14" width="4" height="4" fill="#C9653B"/>
+                <rect x="2" y="38" width="5" height="5" fill="#C9653B"/>
 
+                {# Violet profond #}
+                <rect x="26" y="2" width="3" height="3" fill="#43234F"/>
+                <rect x="2" y="26" width="4" height="4" fill="#43234F"/>
+                <rect x="26" y="38" width="3" height="3" fill="#43234F"/>
+
+                {# Rouge carmin #}
+                <rect x="14" y="14" width="3" height="3" fill="#B52B40"/>
+                <rect x="38" y="26" width="3" height="3" fill="#B52B40"/>
+
+                {# Ocre doré #}
+                <rect x="38" y="2" width="4" height="4" fill="#B58A49"/>
+                <rect x="14" y="38" width="3" height="3" fill="#B58A49"/>
+
+                {# Bleu doux #}
+                <rect x="2" y="14" width="3" height="3" fill="#78AEB0"/>
+                <rect x="26" y="26" width="4" height="4" fill="#78AEB0"/>
+
+            </pattern>
+
+            {# Dispersion progressive vers le texte #}
+            <linearGradient id="tempo-cta-fade"
+                            x1="0%" y1="100%"
+                            x2="100%" y2="0%">
+
+                <stop offset="0%" stop-color="white" stop-opacity="0"/>
+                <stop offset="30%" stop-color="white" stop-opacity="0"/>
+                <stop offset="60%" stop-color="white" stop-opacity=".45"/>
+                <stop offset="100%" stop-color="white" stop-opacity="1"/>
+
+            </linearGradient>
+
+            <mask id="tempo-cta-mask">
+                <rect width="600"
+                      height="400"
+                      fill="url(#tempo-cta-fade)"/>
+            </mask>
+
+        </defs>
+
+        <rect width="600"
+              height="400"
+              fill="url(#tempo-cta-pixels)"
+              mask="url(#tempo-cta-mask)"/>
+
+    </svg>
+
+</div>
 
     {# =====================================================
        CONTENU PRINCIPAL

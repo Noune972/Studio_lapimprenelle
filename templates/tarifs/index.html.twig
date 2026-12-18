@@ -18,7 +18,9 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
             <div>
                 <div class="flex items-center gap-4 mb-6">
                     <span class="w-9 h-[2px] bg-[#C9653B]"></span>
-                   
+                    <span class="text-[11px] uppercase tracking-[0.24em] text-[#C9653B] font-semibold">
+                        Des solutions adaptées à chaque projets
+                    </span>
                 </div>
 
                 <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.8rem] leading-[1.02] tracking-[-0.035em] max-w-3xl">
@@ -256,14 +258,7 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
         {# Toutes les offres restent disponibles sans JavaScript en grille. #}
         <div id="tempo-price-fan"
              role="region" aria-label="Les six offres Studio Tempo"
-             class="group relative isolate grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5
-                    data-[enhanced=true]:grid-cols-1
-                    sm:data-[enhanced=true]:grid-cols-1
-                    lg:data-[enhanced=true]:grid-cols-1
-                    data-[enhanced=true]:gap-0
-                    data-[enhanced=true]:pt-6 data-[enhanced=true]:pb-8
-                    lg:data-[enhanced=true]:pt-10 lg:data-[enhanced=true]:pb-14
-                    touch-pan-y">
+             class="relative isolate grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 touch-pan-y">
 
             {% for offer in offers %}
 
@@ -274,62 +269,9 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
                                 border border-[#E1D2C0] rounded-[1.65rem]
                                 shadow-[0_8px_24px_rgba(70,50,30,.09)]
                                 p-5 sm:p-6 lg:p-6
-                                group-data-[enhanced=true]:col-start-1
-                                group-data-[enhanced=true]:row-start-1
-                                group-data-[enhanced=true]:justify-self-center
-                                group-data-[enhanced=true]:w-[78%]
-                                sm:group-data-[enhanced=true]:w-[57%]
-                                lg:group-data-[enhanced=true]:w-[27%]
                                 origin-[50%_75%]
                                 transition-[translate,rotate,scale,box-shadow] duration-500 ease-out
                                 motion-reduce:transition-none
-
-                                max-lg:data-[position=hidden]:invisible
-                                max-lg:data-[position=hidden]:pointer-events-none
-                                max-lg:data-[position=left]:-translate-x-[34%]
-                                max-lg:data-[position=left]:-rotate-[9deg]
-                                max-lg:data-[position=left]:scale-[.88]
-                                max-lg:data-[position=left]:z-10
-                                max-lg:data-[position=right]:translate-x-[34%]
-                                max-lg:data-[position=right]:rotate-[9deg]
-                                max-lg:data-[position=right]:scale-[.88]
-                                max-lg:data-[position=right]:z-10
-                                max-lg:data-[position=center]:z-30
-
-                                lg:data-[slot=0]:-translate-x-[126%]
-                                lg:data-[slot=0]:translate-y-9
-                                lg:data-[slot=0]:-rotate-[11deg]
-                                lg:data-[slot=0]:scale-[.86]
-                                lg:data-[slot=0]:z-10
-
-                                lg:data-[slot=1]:-translate-x-[68%]
-                                lg:data-[slot=1]:translate-y-4
-                                lg:data-[slot=1]:-rotate-[6deg]
-                                lg:data-[slot=1]:scale-[.94]
-                                lg:data-[slot=1]:z-20
-
-                                lg:data-[slot=2]:-translate-x-[10%]
-                                lg:data-[slot=2]:-translate-y-3
-                                lg:data-[slot=2]:z-50
-
-                                lg:data-[slot=3]:translate-x-[48%]
-                                lg:data-[slot=3]:translate-y-3
-                                lg:data-[slot=3]:rotate-[5deg]
-                                lg:data-[slot=3]:scale-[.95]
-                                lg:data-[slot=3]:z-40
-
-                                lg:data-[slot=4]:translate-x-[94%]
-                                lg:data-[slot=4]:translate-y-7
-                                lg:data-[slot=4]:rotate-[9deg]
-                                lg:data-[slot=4]:scale-[.91]
-                                lg:data-[slot=4]:z-20
-
-                                lg:data-[slot=5]:translate-x-[137%]
-                                lg:data-[slot=5]:translate-y-11
-                                lg:data-[slot=5]:rotate-[13deg]
-                                lg:data-[slot=5]:scale-[.84]
-                                lg:data-[slot=5]:z-10
-
                                 data-[active=false]:cursor-pointer
                                 data-[active=true]:shadow-[0_14px_30px_rgba(70,50,30,.18)]">
 
@@ -473,6 +415,30 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
             let start = null;
             let blockClickUntil = 0;
 
+            // Une seule règle de breakpoint pour l'affichage et les positions.
+            // Les classes Tailwind sont écrites en toutes lettres afin d'être compilées.
+            const desktop = window.matchMedia('(min-width: 1024px)');
+            const desktopSlots = [
+                ['-translate-x-[112%]', 'translate-y-8', '-rotate-[8deg]', 'scale-[.88]', 'z-10'],
+                ['-translate-x-[65%]', 'translate-y-4', '-rotate-[4deg]', 'scale-[.94]', 'z-20'],
+                ['-translate-x-[16%]', '-translate-y-3', 'rotate-0', 'scale-100', 'z-50'],
+                [ 'translate-x-[33%]', 'translate-y-3', 'rotate-[4deg]', 'scale-[.95]', 'z-40'],
+                [ 'translate-x-[76%]', 'translate-y-6', 'rotate-[7deg]', 'scale-[.91]', 'z-30'],
+                [ 'translate-x-[115%]', 'translate-y-9', 'rotate-[9deg]', 'scale-[.87]', 'z-10']
+            ];
+            const mobileSlots = {
+                left: ['-translate-x-[40%]', '-rotate-[8deg]', 'scale-[.88]', 'z-10'],
+                center: ['translate-x-0', 'rotate-0', 'scale-100', 'z-30'],
+                right: ['translate-x-[40%]', 'rotate-[8deg]', 'scale-[.88]', 'z-10'],
+                hidden: ['invisible', 'pointer-events-none', 'scale-[.80]', 'z-0']
+            };
+            const positionClasses = [...new Set(
+                desktopSlots.flat().concat(Object.values(mobileSlots).flat())
+            )];
+            const layoutClasses = ['col-start-1', 'row-start-1', 'justify-self-center',
+                'w-[81%]', 'sm:w-[64%]', 'lg:w-[31%]'];
+            const stageClasses = ['gap-0', 'pt-6', 'pb-8', 'lg:pt-10', 'lg:pb-14'];
+
             function render(announce = true) {
                 cards.forEach(function (card, index) {
                     const relative = (index - active + count) % count;
@@ -485,6 +451,14 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
                         : relative === 1 ? 'right'
                         : relative === count - 1 ? 'left'
                         : 'hidden';
+
+                    // Sur desktop toutes les cartes sont visibles : six positions.
+                    // En dessous de 1024px : seulement précédente, active et suivante.
+                    // On retire explicitement toute classe d'invisibilité au changement de taille.
+                    card.classList.remove(...positionClasses);
+                    card.classList.add(...(desktop.matches
+                        ? desktopSlots[slot]
+                        : mobileSlots[card.dataset.position]));
 
                     // Seule la carte au premier plan est lue et tabulable.
                     // Les cartes derrière restent cliquables pour les sélectionner.
@@ -513,9 +487,15 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
             }
 
             fan.dataset.enhanced = 'true';
+            fan.classList.remove('sm:grid-cols-2', 'lg:grid-cols-3', 'gap-5');
+            fan.classList.add(...stageClasses);
+            cards.forEach(card => card.classList.add(...layoutClasses));
             nav.classList.remove('hidden');
             nav.classList.add('flex');
             render(false);
+
+            function onBreakpointChange() { render(false); }
+            desktop.addEventListener('change', onBreakpointChange);
 
             prev.addEventListener('click', function () { move(-1); }, { signal });
             next.addEventListener('click', function () { move(1); }, { signal });
@@ -577,8 +557,12 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
             // Nettoyage avant la mise en cache ou le remplacement Turbo.
             fan.__tempoPriceCleanup = function () {
                 controller.abort();
+                desktop.removeEventListener('change', onBreakpointChange);
+                fan.classList.remove(...stageClasses);
+                fan.classList.add('sm:grid-cols-2', 'lg:grid-cols-3', 'gap-5');
 
                 cards.forEach(function (card) {
+                    card.classList.remove(...positionClasses, ...layoutClasses);
                     delete card.dataset.slot;
                     delete card.dataset.position;
                     delete card.dataset.active;

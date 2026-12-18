@@ -2729,133 +2729,205 @@
 </script>
    
 {# =========================================================
-   CTA FINAL — STUDIO TEMPO
-   PIXELS EN LUMIÈRE
+   CTA FINAL — STUDIO TEMPO / PIXELS TECHNOLOGIQUES
 ========================================================= #}
 
-<section id="tempo-cta-final"
-         class="relative isolate overflow-hidden bg-[#FBF8F3] py-14 sm:py-20 lg:py-24">
+<section class="relative isolate overflow-hidden bg-[#FBF8F3]">
 
     {# =====================================================
-       TRAME DE PIXELS
+       DÉCOR — MOSAÏQUE DE PIXELS MULTICOLORES
     ===================================================== #}
 
-    <div class="pointer-events-none absolute -right-4 -top-8
-                h-[90%] w-[75%] lg:w-[58%]
-                opacity-40
-                [background-image:radial-gradient(#00687A_1.3px,transparent_1.6px)]
-                [background-size:9px_9px]
-                sm:[background-size:12px_12px]
-                [mask-image:radial-gradient(ellipse_at_85%_20%,black_0%,black_15%,transparent_75%)]"
+    <div class="pointer-events-none absolute right-0 top-0
+                z-0 h-[280px] w-full
+                opacity-55
+                sm:h-full sm:w-[70%] sm:opacity-80
+                overflow-hidden"
          aria-hidden="true">
+
+        <svg
+            class="h-full w-full"
+            viewBox="0 0 600 400"
+            preserveAspectRatio="xMaxYMin slice"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+
+                {# MOTIF DE PIXELS #}
+
+                <pattern id="tempo-cta-pixels"
+                         width="48"
+                         height="48"
+                         patternUnits="userSpaceOnUse">
+
+                    {# BLEU PÉTROLE #}
+
+                    <rect x="2" y="2" width="4" height="4" fill="#00687A"/>
+                    <rect x="26" y="14" width="5" height="5" fill="#00687A"/>
+                    <rect x="14" y="26" width="3" height="3" fill="#00687A"/>
+                    <rect x="38" y="38" width="4" height="4" fill="#00687A"/>
+
+                    {# TERRACOTTA #}
+
+                    <rect x="14" y="2" width="3" height="3" fill="#C9653B"/>
+                    <rect x="38" y="14" width="4" height="4" fill="#C9653B"/>
+                    <rect x="2" y="38" width="5" height="5" fill="#C9653B"/>
+
+                    {# VIOLET PROFOND #}
+
+                    <rect x="26" y="2" width="3" height="3" fill="#43234F"/>
+                    <rect x="2" y="26" width="4" height="4" fill="#43234F"/>
+                    <rect x="26" y="38" width="3" height="3" fill="#43234F"/>
+
+                    {# ROUGE CARMIN #}
+
+                    <rect x="14" y="14" width="3" height="3" fill="#B52B40"/>
+                    <rect x="38" y="26" width="3" height="3" fill="#B52B40"/>
+
+                    {# OCRE DORÉ #}
+
+                    <rect x="38" y="2" width="4" height="4" fill="#B58A49"/>
+                    <rect x="14" y="38" width="3" height="3" fill="#B58A49"/>
+
+                    {# BLEU DOUX #}
+
+                    <rect x="2" y="14" width="3" height="3" fill="#78AEB0"/>
+                    <rect x="26" y="26" width="4" height="4" fill="#78AEB0"/>
+
+                </pattern>
+
+
+                {# DISPERSION PROGRESSIVE DES PIXELS #}
+
+                <linearGradient id="tempo-cta-fade"
+                                x1="0%" y1="100%"
+                                x2="100%" y2="0%">
+
+                    <stop offset="0%" stop-color="white" stop-opacity="0"/>
+                    <stop offset="30%" stop-color="white" stop-opacity="0"/>
+                    <stop offset="60%" stop-color="white" stop-opacity=".45"/>
+                    <stop offset="100%" stop-color="white" stop-opacity="1"/>
+
+                </linearGradient>
+
+                <mask id="tempo-cta-mask">
+
+                    <rect width="600"
+                          height="400"
+                          fill="url(#tempo-cta-fade)"/>
+
+                </mask>
+
+            </defs>
+
+
+            {# MOSAÏQUE DE FOND #}
+
+            <rect width="600"
+                  height="400"
+                  fill="url(#tempo-cta-pixels)"
+                  mask="url(#tempo-cta-mask)"/>
+
+
+
+            {# =================================================
+               PIXELS ANIMÉS
+            ================================================= #}
+
+            <g class="motion-reduce:hidden"
+               mask="url(#tempo-cta-mask)">
+
+                {% set couleurs = [
+                    '#00687A',
+                    '#C9653B',
+                    '#43234F',
+                    '#B52B40',
+                    '#B58A49',
+                    '#78AEB0'
+                ] %}
+
+                {% for i in 0..39 %}
+
+                    {% set x = 225 + ((i * 73) % 365) %}
+                    {% set y = 15 + ((i * 47) % 350) %}
+                    {% set taille = 3 + (i % 5) %}
+                    {% set duree = 3 + (i % 6) %}
+
+                    <rect
+                        x="{{ x }}"
+                        y="{{ y }}"
+                        width="{{ taille }}"
+                        height="{{ taille }}"
+                        rx="0.5"
+                        fill="{{ couleurs[i % 6] }}"
+                        opacity=".8">
+
+                        {# MOUVEMENT VERTICAL #}
+
+                        <animate
+                            attributeName="y"
+                            values="{{ y }};{{ y - 18 }};{{ y + 10 }};{{ y }}"
+                            dur="{{ duree }}s"
+                            begin="-{{ i * 0.3 }}s"
+                            repeatCount="indefinite"
+                        />
+
+                        {# MOUVEMENT HORIZONTAL #}
+
+                        <animate
+                            attributeName="x"
+                            values="{{ x }};{{ x + 12 }};{{ x - 8 }};{{ x }}"
+                            dur="{{ duree + 2 }}s"
+                            begin="-{{ i * 0.2 }}s"
+                            repeatCount="indefinite"
+                        />
+
+                        {# SCINTILLEMENT #}
+
+                        <animate
+                            attributeName="opacity"
+                            values=".15;.9;.4;.15"
+                            dur="{{ duree }}s"
+                            begin="-{{ i * 0.2 }}s"
+                            repeatCount="indefinite"
+                        />
+
+                    </rect>
+
+                {% endfor %}
+
+            </g>
+
+        </svg>
+
     </div>
 
 
-   {# MOSAÏQUE DE PIXELS — STUDIO TEMPO #}
-
-<div class="pointer-events-none absolute right-0 top-0
-            z-0 h-[280px] w-full
-            opacity-60
-            sm:h-full sm:w-[65%] sm:opacity-80
-            overflow-hidden"
-     aria-hidden="true">
-
-    <svg
-        class="h-full w-full"
-        viewBox="0 0 600 400"
-        preserveAspectRatio="xMaxYMin slice"
-        xmlns="http://www.w3.org/2000/svg">
-
-        <defs>
-
-            <pattern id="tempo-cta-pixels"
-                     width="48"
-                     height="48"
-                     patternUnits="userSpaceOnUse">
-
-                {# Bleu pétrole #}
-                <rect x="2" y="2" width="4" height="4" fill="#00687A"/>
-                <rect x="26" y="14" width="5" height="5" fill="#00687A"/>
-                <rect x="14" y="26" width="3" height="3" fill="#00687A"/>
-                <rect x="38" y="38" width="4" height="4" fill="#00687A"/>
-
-                {# Terracotta #}
-                <rect x="14" y="2" width="3" height="3" fill="#C9653B"/>
-                <rect x="38" y="14" width="4" height="4" fill="#C9653B"/>
-                <rect x="2" y="38" width="5" height="5" fill="#C9653B"/>
-
-                {# Violet profond #}
-                <rect x="26" y="2" width="3" height="3" fill="#43234F"/>
-                <rect x="2" y="26" width="4" height="4" fill="#43234F"/>
-                <rect x="26" y="38" width="3" height="3" fill="#43234F"/>
-
-                {# Rouge carmin #}
-                <rect x="14" y="14" width="3" height="3" fill="#B52B40"/>
-                <rect x="38" y="26" width="3" height="3" fill="#B52B40"/>
-
-                {# Ocre doré #}
-                <rect x="38" y="2" width="4" height="4" fill="#B58A49"/>
-                <rect x="14" y="38" width="3" height="3" fill="#B58A49"/>
-
-                {# Bleu doux #}
-                <rect x="2" y="14" width="3" height="3" fill="#78AEB0"/>
-                <rect x="26" y="26" width="4" height="4" fill="#78AEB0"/>
-
-            </pattern>
-
-            {# Dispersion progressive vers le texte #}
-            <linearGradient id="tempo-cta-fade"
-                            x1="0%" y1="100%"
-                            x2="100%" y2="0%">
-
-                <stop offset="0%" stop-color="white" stop-opacity="0"/>
-                <stop offset="30%" stop-color="white" stop-opacity="0"/>
-                <stop offset="60%" stop-color="white" stop-opacity=".45"/>
-                <stop offset="100%" stop-color="white" stop-opacity="1"/>
-
-            </linearGradient>
-
-            <mask id="tempo-cta-mask">
-                <rect width="600"
-                      height="400"
-                      fill="url(#tempo-cta-fade)"/>
-            </mask>
-
-        </defs>
-
-        <rect width="600"
-              height="400"
-              fill="url(#tempo-cta-pixels)"
-              mask="url(#tempo-cta-mask)"/>
-
-    </svg>
-
-</div>
 
     {# =====================================================
-       CONTENU PRINCIPAL
+       CONTENU DU CTA
     ===================================================== #}
 
-    <div class="relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
+    <div class="relative z-10
+                mx-auto max-w-7xl
+                px-6 sm:px-10
+                py-16 sm:py-20 lg:py-28">
 
+        {# TITRE #}
 
-        {# TITRE MONUMENTAL #}
+        <h2 class="text-3xl sm:text-4xl lg:text-[3.6rem]
+                   font-extrabold uppercase
+                   leading-[1.12]
+                   tracking-tight
+                   text-[#00687A]">
 
-        <h2 class="max-w-6xl">
+            Et si nous construisions
 
-            <span class="block text-[#00687A] uppercase
-                         text-3xl sm:text-5xl lg:text-[4.2rem]
-                         font-extrabold leading-[1.08]"
-                  style="font-family: 'Manrope', sans-serif;
-                         letter-spacing: -0.055em;">
-
-                Et si nous construisions
-
-            </span>
-
-            <span class="block mt-2 font-display italic
-                         text-3xl sm:text-5xl lg:text-[4.2rem]
-                         leading-[1.12] text-[#C9653B]">
+            <span class="block mt-2
+                         font-display font-normal
+                         normal-case italic
+                         text-terracotta
+                         text-4xl sm:text-5xl lg:text-[4.2rem]">
 
                 votre projet ensemble ?
 
@@ -2864,285 +2936,109 @@
         </h2>
 
 
+
         {# =================================================
            TEXTE ET BOUTON
         ================================================= #}
 
-        <div class="mt-7 lg:mt-10 border-t border-[#00687A]/25
-                    pt-6 lg:pt-8
+        <div class="mt-8 lg:mt-12
+                    border-t border-[#00687A]/25
+                    pt-7 lg:pt-9
                     flex flex-col lg:flex-row
                     lg:items-center lg:justify-between
-                    gap-6 lg:gap-16">
+                    gap-7 lg:gap-12">
 
-
-            <p class="max-w-3xl text-ink-soft
-                      text-base sm:text-lg leading-relaxed">
+            <p class="max-w-3xl
+                      text-base sm:text-lg
+                      leading-relaxed
+                      text-ink-soft">
 
                 Je m'engage à vous accompagner avec écoute,
                 transparence et efficacité, de la première idée
                 à la mise en ligne.
 
-               
-
             </p>
 
+            <div class="flex justify-center lg:justify-end shrink-0">
 
-            <a href="{{ path('app_contact') }}"
-               class="group inline-flex items-center justify-center
-                      self-center lg:shrink-0
-                      gap-4 rounded-full
-                      bg-[#00687A] text-white
-                      px-7 py-4 text-sm font-semibold
-                      transition-all duration-300
-                      hover:-translate-y-1
-                      hover:bg-[#005966]
-                      hover:shadow-lg">
+                <a href="{{ path('app_contact') }}"
+                   class="group inline-flex items-center
+                          justify-center gap-5
+                          rounded-full
+                          bg-[#00687A] text-white
+                          px-7 py-4 sm:px-8 sm:py-5
+                          text-sm font-semibold
+                          transition-all duration-300
+                          hover:bg-[#005966]
+                          hover:-translate-y-0.5">
 
-                Démarrer une discussion
+                    Démarrer une discussion
 
-                <span aria-hidden="true"
-                      class="text-xl transition-transform duration-300
-                             group-hover:translate-x-1
-                             group-hover:-translate-y-1">
+                    <span class="text-lg transition-transform duration-300
+                                 group-hover:translate-x-1"
+                          aria-hidden="true">
 
-                    ↗
+                        →
 
-                </span>
+                    </span>
 
-            </a>
+                </a>
+
+            </div>
 
         </div>
 
 
+
         {# =================================================
-           FILET NUMÉRIQUE ANIMÉ
+           LIGNE TECH — TRANSITION VERS LE FOOTER
         ================================================= #}
 
-        <div class="mt-9 lg:mt-12 flex items-center gap-3">
+        <div class="relative mt-12 lg:mt-16
+                    border-t border-dashed
+                    border-[#00687A]/30"
+             aria-hidden="true">
 
-            <div class="relative h-px flex-1
-                        [background-image:repeating-linear-gradient(90deg,#00687A55_0px,#00687A55_4px,transparent_4px,transparent_9px)]"
-                 aria-hidden="true">
-
-                <span data-cta-signal
-                      class="absolute -top-[3px] left-0
-                             h-[7px] w-[7px]
-                             rounded-[1px] bg-[#C9653B]">
-                </span>
+            <div class="absolute -top-1 left-0
+                        h-2 w-2
+                        rounded-[1px]
+                        bg-[#C9653B]
+                        motion-safe:animate-pulse">
 
             </div>
 
-            <button data-cta-pause
-                    type="button"
-                    class="flex h-11 w-11 shrink-0 items-center
-                           justify-center text-xs text-[#00687A]"
-                    aria-label="Mettre les animations en pause"
-                    aria-pressed="false">
+            <div class="absolute -top-1 left-[35%]
+                        h-2 w-2
+                        rounded-[1px]
+                        bg-[#43234F]
+                        motion-safe:animate-pulse
+                        [animation-delay:600ms]">
 
-                Ⅱ
+            </div>
 
-            </button>
+            <div class="absolute -top-1 left-[70%]
+                        h-2 w-2
+                        rounded-[1px]
+                        bg-[#00687A]
+                        motion-safe:animate-pulse
+                        [animation-delay:1200ms]">
+
+            </div>
+
+            <div class="absolute -top-1 right-0
+                        h-2 w-2
+                        rounded-[1px]
+                        bg-[#B52B40]
+                        motion-safe:animate-pulse
+                        [animation-delay:1800ms]">
+
+            </div>
 
         </div>
 
     </div>
 
 </section>
-
-
-{# =========================================================
-   JAVASCRIPT — ANIMATION DES PIXELS
-========================================================= #}
-
-<script>
-(function () {
-
-    function initTempoCTA() {
-
-        const root = document.getElementById('tempo-cta-final');
-
-        if (!root || root.__tempoCTACleanup) return;
-
-        if (typeof Element.prototype.animate !== 'function') return;
-
-        const pixels = root.querySelectorAll('[data-cta-pixel]');
-        const signal = root.querySelector('[data-cta-signal]');
-        const button = root.querySelector('[data-cta-pause]');
-
-        const motionPreference = window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        );
-
-        let paused = motionPreference.matches;
-        let visible = false;
-
-        const animations = [];
-
-
-        {# ANIMATION DES PIXELS #}
-
-        pixels.forEach(function (pixel, index) {
-
-            const animation = pixel.animate([
-
-                {
-                    opacity: 0.25,
-                    transform: 'scale(0.7)'
-                },
-
-                {
-                    opacity: 1,
-                    transform: 'scale(1.2)',
-                    offset: 0.5
-                },
-
-                {
-                    opacity: 0.25,
-                    transform: 'scale(0.7)'
-                }
-
-            ], {
-
-                duration: 3800 + (index % 5) * 400,
-                delay: -(index * 230),
-                iterations: Infinity,
-                easing: 'ease-in-out'
-
-            });
-
-            animation.pause();
-
-            animations.push(animation);
-
-        });
-
-
-        {# ANIMATION DU FILET NUMÉRIQUE #}
-
-        if (signal) {
-
-            const signalAnimation = signal.animate([
-
-                {
-                    left: '0%'
-                },
-
-                {
-                    left: 'calc(100% - 7px)'
-                }
-
-            ], {
-
-                duration: 6500,
-                iterations: Infinity,
-                direction: 'alternate',
-                easing: 'ease-in-out'
-
-            });
-
-            signalAnimation.pause();
-
-            animations.push(signalAnimation);
-
-        }
-
-
-        function updateAnimations() {
-
-            const running =
-                visible && !paused && !document.hidden;
-
-            animations.forEach(function (animation) {
-
-                if (running) {
-
-                    animation.play();
-
-                } else {
-
-                    animation.pause();
-
-                }
-
-            });
-
-            button.textContent = paused ? '▶' : 'Ⅱ';
-
-            button.setAttribute(
-                'aria-pressed',
-                String(paused)
-            );
-
-            button.setAttribute(
-                'aria-label',
-                paused
-                    ? "Reprendre les animations"
-                    : "Mettre les animations en pause"
-            );
-
-        }
-
-
-        function toggleAnimations() {
-
-            paused = !paused;
-
-            updateAnimations();
-
-        }
-
-
-        function handleMotionChange(event) {
-
-            paused = event.matches;
-
-            updateAnimations();
-
-        }
-
-
-        {# ARRÊT AUTOMATIQUE HORS ÉCRAN #}
-
-        let observer = null;
-
-        if ('IntersectionObserver' in window) {
-
-            observer = new IntersectionObserver(function (entries) {
-
-                visible = entries.some(function (entry) {
-
-                    return entry.isIntersecting;
-
-                });
-
-                updateAnimations();
-
-            }, {
-
-                threshold: 0.1
-
-            });
-
-            observer.observe(root);
-
-        } else {
-
-            visible = true;
-
-        }
-
-
-        button.addEventListener('click', toggleAnimations);
-
-        document.addEventListener(
-            'visibilitychange',
-            updateAnimations
-        );
-
-        motionPreference.addEventListener(
-            'change',
-            handleMotionChange
-        );
 
 
         {# NETTOYAGE POUR SYMFONY UX TURBO #}

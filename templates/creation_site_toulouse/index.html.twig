@@ -10,64 +10,88 @@ Création de site internet à Toulouse : site vitrine, WordPress, refonte et ré
 <div id="tempo-creation-page" class="relative bg-[#FBF8F3] text-ink font-sans [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4 [&_a]:focus-visible:outline-[#00687A]">
 
     {# HERO #}
-    <section class="relative mx-auto max-w-7xl px-6 sm:px-10 pt-10 pb-8 sm:pt-14 lg:pt-20 lg:pb-12">
-        <div class="grid min-w-0 items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
-        <div class="relative z-10 min-w-0">
+<section class="relative mx-auto max-w-7xl px-6 sm:px-10 pt-10 pb-8 sm:pt-14 lg:pt-20 lg:pb-12">
+
+    <div class="grid min-w-0 items-center gap-y-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-8 lg:gap-y-0 lg:grid-rows-[1fr_auto_1fr]">
+
+        {# TITRE #}
+        <div class="relative z-10 min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end">
 
             <p class="text-[#A94F2C] text-sm font-medium tracking-widest uppercase mb-5">
                 Studio Tempo · Création web
             </p>
 
-           <div class="min-w-0 lg:col-start-1 lg:row-start-1">
-                <h1 id="wp-page-title" class="text-3xl sm:text-4xl lg:text-[3.4rem] leading-[1.12] font-extrabold tracking-[-0.035em] text-[#00687A]">
-                    Création de site internet
-                    <span class="font-display font-normal italic text-[#A94F2C]"> à Toulouse</span>
-                </h1>
-            </div>
+            <h1 id="wp-page-title"
+                class="text-3xl sm:text-4xl lg:text-[3.4rem] leading-[1.12] font-extrabold tracking-[-0.035em] text-[#00687A]">
+                Création de site internet
+                <span class="font-display font-normal italic text-[#A94F2C]"> à Toulouse</span>
+            </h1>
 
-
-            <p class="text-lg md:text-xl text-ink-soft leading-relaxed mb-8 max-w-3xl">
-                Vous recherchez un professionnel pour créer votre site internet
-                à Toulouse ? Studio Tempo conçoit des sites web modernes,
-                performants et adaptés à votre activité.
-            </p>
-
-            <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
-                <a href="{{ path('app_contact') }}"
-                   class="inline-flex items-center justify-center rounded-full bg-[#00687A] px-7 py-4 text-white font-medium hover:opacity-90 transition text-center">
-                    Discutons de votre projet
-                </a>
-
-                <a href="{{ path('app_tarifs') }}"
-                   class="inline-flex items-center justify-center rounded-full border border-[#A94F2C] px-7 py-4 text-[#A94F2C] font-medium hover:bg-[#A94F2C] hover:text-white transition text-center">
-                    Découvrir les tarifs
-                </a>
-            </div>
         </div>
-        {# Composition vivante : le code devient un dessin algorithmique. #}
-        <div data-kinetic-hero class="relative mx-auto w-full max-w-[390px] lg:max-w-none select-none" aria-hidden="true">
+
+        {# ANIMATION #}
+        <div data-kinetic-hero
+             class="relative mx-auto w-full max-w-[390px] lg:max-w-none select-none lg:col-start-2 lg:row-start-1 lg:row-span-3"
+             aria-hidden="true">
+
             <svg class="block h-auto w-full" viewBox="0 0 540 440" role="presentation" fill="none" xmlns="http://www.w3.org/2000/svg">
+
                 <path d="M22 350 Q180 419 334 340 T520 92 L520 386 Q330 440 22 408Z" fill="#D6E5DF" opacity=".65"/>
+
                 <circle cx="270" cy="220" r="165" stroke="#00687A" stroke-width=".8" stroke-dasharray="2 7" opacity=".35"/>
+
                 <path data-kinetic-left d="M127 96 L38 220 L127 344" stroke="#00687A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
                 <path data-kinetic-right d="M413 96 L502 220 L413 344" stroke="#00687A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
                 <g transform="translate(270 220)">
                     {% for petal in 0..15 %}
                         <ellipse data-kinetic-petal data-index="{{ petal }}" cx="0" cy="0" rx="39" ry="134" transform="rotate({{ petal * 11.25 }})" stroke="{{ petal % 4 == 0 ? '#43234F' : '#00687A' }}" stroke-width="1.25" opacity=".8"/>
                     {% endfor %}
+
                     <circle r="12" fill="#FBF8F3" stroke="#00687A" stroke-width="1.2"/>
                     <circle r="4" fill="#C9653B"/>
                 </g>
+
                 <path d="M161 389L363 51" stroke="#43234F" stroke-width="1.2" stroke-dasharray="4 8" opacity=".45"/>
                 <circle data-kinetic-dot cx="363" cy="51" r="5" fill="#C9653B"/>
                 <circle cx="49" cy="76" r="3" fill="#BD842C"/>
                 <circle cx="474" cy="365" r="3" fill="#43234F"/>
                 <path d="M34 64h30m-15-15v30 M466 381h30m-15-15v30" stroke="#00687A" opacity=".32"/>
-            </svg>
-        </div>
-        </div>
-    </section>
 
+            </svg>
+
+        </div>
+
+        {# TEXTE #}
+        <div class="relative z-10 min-w-0 lg:col-start-1 lg:row-start-2 lg:mt-5">
+
+            <p class="text-lg md:text-xl text-ink-soft leading-relaxed max-w-3xl">
+                Vous recherchez un professionnel pour créer votre site internet
+                à Toulouse ? Studio Tempo conçoit des sites web modernes,
+                performants et adaptés à votre activité.
+            </p>
+
+        </div>
+
+        {# BOUTONS CTA #}
+        <div class="relative z-10 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 lg:col-start-1 lg:row-start-3 lg:self-start lg:mt-8">
+
+            <a href="{{ path('app_contact') }}"
+               class="inline-flex items-center justify-center rounded-full bg-[#00687A] px-7 py-4 text-white font-medium hover:opacity-90 transition text-center">
+                Discutons de votre projet
+            </a>
+
+            <a href="{{ path('app_tarifs') }}"
+               class="inline-flex items-center justify-center rounded-full border border-[#A94F2C] px-7 py-4 text-[#A94F2C] font-medium hover:bg-[#A94F2C] hover:text-white transition text-center">
+                Découvrir les tarifs
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
     {# INTRODUCTION #}
     
 <section class="mx-auto max-w-7xl px-6 sm:px-10 pt-6 pb-14 lg:pb-24">

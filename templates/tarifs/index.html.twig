@@ -302,6 +302,9 @@ Découvrez les tarifs Studio Tempo à Toulouse : sites WordPress dès 890 €, s
                             {% endif %}
                         </div>
 
+                        {% if offer.number == '03' %}
+                            <span class="rounded-full bg-[#00687A] px-2.5 py-1 text-[11px] font-semibold leading-tight text-white text-center">★ Offre signature</span>
+                        {% else %}
                         <div aria-hidden="true" class="relative pointer-events-none shrink-0 w-[70px] h-[34px] origin-right scale-[.85]">
                             <span class="absolute left-[9px] top-[13px] size-[3px] rounded-[.5px] bg-[#00687A]/40"></span>
                             <span class="absolute left-[19px] top-[4px] size-[5px] rounded-[.5px] bg-[#C9653B]/70"></span>
@@ -314,6 +317,7 @@ Découvrez les tarifs Studio Tempo à Toulouse : sites WordPress dès 890 €, s
                             <span class="absolute left-[61px] top-[29px] size-[6px] rounded-[.5px] bg-[#00687A]/75"></span>
                             <span class="absolute left-[33px] top-[34px] size-[3px] rounded-[.5px] bg-[#633B61]/40"></span>
                         </div>
+                        {% endif %}
 
                     </div>
 

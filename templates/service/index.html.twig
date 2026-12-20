@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %} Services web à Toulouse : WordPress, Symfony, SEO {% endblock %}
+{% block title %} Services web à Toulouse : sites WordPress et Symfony, SEO {% endblock %}
 
 {% block meta_description %}
-    Création de sites WordPress, applications Symfony et accompagnement SEO à Toulouse. Découvrez les services web proposés par Tempo.
+    Studio Tempo à Toulouse : création, refonte et maintenance de sites WordPress et Symfony sur mesure, applications web et mobiles. SEO inclus.
 {% endblock %}
 
 {% block body %}
@@ -84,13 +84,13 @@
     .tempo-offers {padding-inline:0; background:transparent; color:#172824; overflow:visible;}
     .tempo-offers > .relative > div:first-child {background:#00687A;color:white;padding:clamp(1.25rem,4vw,3rem);border-radius:2rem;}
     .tempo-offers article {background:#00687A; color:white; border:1px solid #00687A;}
-    .tempo-offers article:nth-of-type(even) {background:#FBF8F3;color:#172824;border-color:#D9C8A9;}
-    .tempo-offers article:nth-of-type(even) [class*="text-white"] {color:#172824;}
-    .tempo-offers article:nth-of-type(even) [class*="text-[#F1A579]"] {color:#A84B29;}
-    .tempo-offers article:nth-of-type(even) [class*="bg-white/"] {background:#00687A0D;}
-    .tempo-offers article:nth-of-type(even) [class*="border-white/"] {border-color:#00687A30;}
-    .tempo-offers article:nth-of-type(even) a {color:#00687A;}
-    .tempo-offers article:nth-of-type(even) a[class*="bg-[#00687A]"] {color:white;}
+    .tempo-offers article:is(:nth-of-type(even),.tempo-application) {background:#FBF8F3;color:#172824;border-color:#D9C8A9;}
+    .tempo-offers article:is(:nth-of-type(even),.tempo-application) [class*="text-white"] {color:#172824;}
+    .tempo-offers article:is(:nth-of-type(even),.tempo-application) [class*="text-[#F1A579]"] {color:#A84B29;}
+    .tempo-offers article:is(:nth-of-type(even),.tempo-application) [class*="bg-white/"] {background:#00687A0D;}
+    .tempo-offers article:is(:nth-of-type(even),.tempo-application) [class*="border-white/"] {border-color:#00687A30;}
+    .tempo-offers article:is(:nth-of-type(even),.tempo-application) a {color:#00687A;}
+    .tempo-offers article:is(:nth-of-type(even),.tempo-application) a[class*="bg-[#00687A]"] {color:white;}
     .tempo-final {color:white;}
     .tempo-final h2 span {color:#F1A579;}
     .tempo-final a {background:white;color:#00687A;}
@@ -156,7 +156,7 @@
                     Services web à Toulouse </h1>
 
                     
-                    <p> Des interfaces conçues pour
+                    <p> Sites WordPress et Symfony sur mesure, applications web et mobiles : des solutions conçues pour
                     
 
                     <span class="text-terracotta">
@@ -237,7 +237,7 @@
 
     Ajouter un service, modifier vos contenus,
     faire évoluer vos fonctionnalités :
-    je privilégie des solutions durables,
+    je privilégie des solutions WordPress ou Symfony durables,
     adaptées à votre quotidien et pensées
     pour vous laisser la main sur votre site.
 
@@ -481,7 +481,7 @@
                            text-2xl sm:text-3xl
                            leading-[1.15]">
 
-                    Symfony, pour les projets
+                    Sites et applications Symfony, pour les projets
                     <span class="text-terracotta">
                         qui vont plus loin.
                     </span>
@@ -499,10 +499,7 @@
                           leading-7
                           text-ink-soft">
 
-                    Je développe des applications Symfony sur mesure
-                    lorsque votre projet nécessite des fonctionnalités
-                    spécifiques, des données métier, des espaces utilisateurs
-                    ou une logique plus avancée.
+                    Je crée des sites vitrines Symfony sur mesure, sans WordPress, ainsi que des applications web et mobiles adaptées à vos besoins : fonctionnalités spécifiques, données métier et espaces utilisateurs.
 
                 </p>
 
@@ -512,8 +509,9 @@
                             mt-4">
 
                     {% for item in [
+                        'Site vitrine Symfony',
                         'Application web',
-                        'Interface mobile',
+                        'Application mobile',
                         'Outil métier',
                         'Back-office'
                     ] %}
@@ -541,7 +539,7 @@
    class="inline-flex items-center gap-2 mt-6
           text-sm font-semibold text-[#00687A]
           hover:text-terracotta transition-colors">
-    Découvrir le développement d'applications Symfony à Toulouse
+    Découvrir le développement Symfony à Toulouse
     <span aria-hidden="true">↗</span>
 </a>
 
@@ -992,7 +990,7 @@
                                      tracking-[0.18em]
                                      uppercase
                                      text-white/50">
-                            Site vitrine
+                            Site vitrine WordPress
                         </span>
 
                     </div>
@@ -1016,7 +1014,7 @@
                               leading-7
                               text-white/70">
 
-                        Un site complet pour présenter votre entreprise,
+                        Un site WordPress complet pour présenter votre entreprise,
                         valoriser vos services et transformer vos visiteurs
                         en prises de contact.
 
@@ -1120,6 +1118,163 @@
 
             </article>
 
+            {# SITE VITRINE SYMFONY #}
+            <article class="grid
+                            lg:grid-cols-[0.7fr_1.3fr]
+                            gap-8 lg:gap-14
+                            rounded-[2rem]
+                            tempo-card
+                            bg-white/[0.07]
+                            border border-white/10
+                            p-7 sm:p-8 lg:p-10
+                            mt-5
+                            reveal">
+
+                <div>
+
+                    <div class="flex items-center gap-4">
+
+                        <span class="font-display
+                                     text-xl
+                                     text-[#F1A579]">
+                            03
+                        </span>
+
+                        <span class="text-xs
+                                     tracking-[0.18em]
+                                     uppercase
+                                     text-white/50">
+                            Site vitrine Symfony sur mesure
+                        </span>
+
+                    </div>
+
+
+                    <span class="inline-flex items-center gap-2 mt-5 rounded-full bg-[#F1A579] px-4 py-1.5 text-xs font-semibold text-[#172824]">
+                        <span aria-hidden="true">★</span> Notre offre signature
+                    </span>
+                    <p class="mt-3 text-lg font-semibold">À partir de 1 600 €</p>
+
+                    <h3 class="font-display
+                               text-2xl sm:text-3xl
+                               leading-[1.2]
+                               mt-7">
+
+                        Un site développé
+                        <span class="block text-[#F1A579]">
+                            autour de vos besoins.
+                        </span>
+
+                    </h3>
+
+
+                    <p class="mt-5
+                              text-sm sm:text-base
+                              leading-7
+                              text-white/70">
+
+                        Un site vitrine développé avec Symfony, sans WordPress, pour une structure personnalisée, évolutive et adaptée à votre activité.
+
+                    </p>
+
+
+                    <div class="mt-8
+                                inline-flex
+                                items-center gap-3
+                                rounded-full
+                                bg-white/[0.08]
+                                border border-white/10
+                                px-4 py-2.5">
+
+                        <svg class="w-4 h-4 text-[#F1A579]"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l3 2"/>
+                        </svg>
+
+                        <span class="text-xs text-white/60">
+                            Délai estimé
+                        </span>
+
+                        <span class="text-sm font-semibold">
+                            Selon le projet
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="lg:border-l
+                            lg:border-white/10
+                            lg:pl-12">
+
+                    <p class="text-xs
+                              tracking-[0.18em]
+                              uppercase font-semibold
+                              text-white/50
+                              mb-6">
+                        Ce qui est inclus
+                    </p>
+
+
+                    {% set vitrineSymfonyFeatures = [
+                        'Développement sur mesure avec Symfony',
+                        'Architecture et navigation adaptées à votre activité',
+                        'Design personnalisé dans le respect de votre identité visuelle',
+                        'Responsive mobile, tablette et desktop',
+                        'Formulaire de contact et fonctionnalités personnalisées',
+                        'Optimisation SEO technique des pages',
+                        'Optimisation des performances et du temps de chargement',
+                        'Mise en place du certificat SSL'
+                    ] %}
+
+
+                    <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4">
+
+                        {% for feature in vitrineSymfonyFeatures %}
+
+                            <div class="flex items-start gap-3">
+
+                                <span class="mt-0.5
+                                             flex w-5 h-5
+                                             shrink-0
+                                             items-center justify-center
+                                             rounded-full
+                                             bg-[#F1A579]/15">
+
+                                    <svg class="w-3 h-3
+                                                text-[#F1A579]"
+                                         viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="2">
+
+                                        <path d="M5 12.5l4 4L19 7"/>
+
+                                    </svg>
+
+                                </span>
+
+                                <p class="text-sm
+                                          leading-6
+                                          text-white/70">
+                                    {{ feature }}
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </article>
+
 
 
             {# =================================================
@@ -1144,7 +1299,7 @@
                         <span class="font-display
                                      text-xl
                                      text-[#F1A579]">
-                            03
+                            04
                         </span>
 
                         <span class="text-xs
@@ -1306,14 +1461,14 @@
                         <span class="font-display
                                      text-xl
                                      text-terracotta">
-                            04
+                            05
                         </span>
 
                         <span class="text-xs
                                      tracking-[0.18em]
                                      uppercase
                                      text-ink-soft">
-                            Application Symfony
+                            Applications web et mobiles Symfony
                         </span>
 
                     </div>
@@ -1337,7 +1492,7 @@
                               leading-7
                               text-ink-soft">
 
-                        Pour les projets nécessitant une logique métier,
+                        Applications web et mobiles sur mesure pour les projets nécessitant une logique métier,
                         des espaces utilisateurs, une gestion de données
                         ou des fonctionnalités spécifiques.
 
@@ -1470,7 +1625,7 @@
                         <span class="font-display
                                      text-xl
                                      text-[#F1A579]">
-                            05
+                            06
                         </span>
 
                         <span class="text-xs
@@ -1501,7 +1656,7 @@
                               leading-7
                               text-white/70">
 
-                        Une refonte permet de moderniser votre présence
+                        Une refonte WordPress ou Symfony permet de moderniser votre présence
                         en ligne tout en améliorant l'expérience,
                         les performances et la qualité technique.
 
@@ -1620,7 +1775,7 @@
             <span class="font-display
                          text-xl
                          text-[#F1A579]">
-                06
+                07
             </span>
 
             <span class="text-xs
@@ -1726,6 +1881,131 @@
 
 </article>
 
+{# MAINTENANCE SYMFONY #}
+<article class="grid
+                lg:grid-cols-[0.7fr_1.3fr]
+                gap-8 lg:gap-14
+                rounded-[2rem]
+                tempo-card
+                bg-white/[0.08]
+                border border-white/10
+                p-7 sm:p-8 lg:p-10
+                mt-5
+                reveal">
+
+    <div>
+
+        <div class="flex items-center gap-4">
+
+            <span class="font-display
+                         text-xl
+                         text-[#F1A579]">
+                07
+            </span>
+
+            <span class="text-xs
+                         tracking-[0.18em]
+                         uppercase
+                         text-white/50">
+                Maintenance Symfony
+            </span>
+
+        </div>
+
+        <h3 class="font-display
+                   text-2xl sm:text-3xl
+                   leading-[1.2]
+                   mt-7">
+
+            Un site ou une application Symfony
+            <span class="block text-[#F1A579]">
+                entretenu et sécurisé.
+            </span>
+
+        </h3>
+
+        <p class="mt-5
+                  text-sm sm:text-base
+                  leading-7
+                  text-white/70">
+
+            Gardez votre site ou application Symfony à jour,
+            sécurisé et opérationnel grâce à
+            une maintenance régulière.
+            Concentrez-vous sur votre activité,
+            je m'occupe de son suivi technique.
+
+        </p>
+
+      
+
+    </div>
+
+    <div class="lg:border-l
+                lg:border-white/10
+                lg:pl-12">
+
+        <p class="text-xs
+                  tracking-[0.18em]
+                  uppercase font-semibold
+                  text-white/50
+                  mb-6">
+            Prestations de maintenance
+        </p>
+
+        {% set maintenanceSymfonyFeatures = [
+            'Mises à jour de Symfony et de ses dépendances',
+            'Sauvegardes des fichiers et de la base de données selon le contrat',
+            'Surveillance de la sécurité et des vulnérabilités',
+            'Vérification du bon fonctionnement après les mises à jour',
+            'Contrôle des formulaires et des fonctionnalités essentielles',
+            'Suivi des performances et du temps de chargement',
+            'Correction des anomalies techniques mineures',
+            'Assistance technique selon les besoins'
+        ] %}
+
+        <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4">
+
+            {% for feature in maintenanceSymfonyFeatures %}
+
+                <div class="flex items-start gap-3">
+
+                    <span class="mt-0.5
+                                 flex w-5 h-5
+                                 shrink-0
+                                 items-center justify-center
+                                 rounded-full
+                                 bg-[#F1A579]/15">
+
+                        <svg class="w-3 h-3
+                                    text-[#F1A579]"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2">
+
+                            <path d="M5 12.5l4 4L19 7"/>
+
+                        </svg>
+
+                    </span>
+
+                    <p class="text-sm
+                              leading-6
+                              text-white/70">
+                        {{ feature }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</article>
+
 
 <div class="mt-10 text-center">
     <a href="{{ path('app_tarifs') }}"
@@ -1735,7 +2015,7 @@
               px-7 py-4
               text-sm font-semibold
               transition-all duration-300
-              hover:bg-white
+              hover:bg-[#005966]
               hover:-translate-y-0.5
               hover:shadow-lg">
 
@@ -1979,6 +2259,32 @@
 
     </section>
 
+
+
+    {# FAQ #}
+    <section class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 xl:px-16 pb-20 lg:pb-28">
+        <h2 class="font-display text-3xl sm:text-4xl text-[#00687A] mb-8">Questions fréquentes sur mes services web</h2>
+        {% set faqs = [
+            { question: 'Quels sont les tarifs de création de site internet à Toulouse ?', answer: 'Un site One Page est proposé à partir de 890 €, un site vitrine WordPress à partir de 1 490 €, un site vitrine Symfony sur mesure à partir de 1 600 € et un site e-commerce à partir de 2 000 €. Les refontes et les applications web et mobiles Symfony font l’objet d’un devis personnalisé.' },
+            { question: 'Quelle différence entre un site WordPress et un site Symfony ?', answer: 'WordPress est un système de gestion de contenus adapté aux sites vitrines et boutiques en ligne. Symfony est un framework PHP permettant de développer un site vitrine ou une application sur mesure, avec une architecture et des fonctionnalités adaptées au projet.' },
+            { question: 'Le référencement naturel est-il inclus ?', answer: 'Oui, le socle SEO est inclus dès la conception des sites WordPress et Symfony : structure des pages, balisage, performances et optimisation technique. Il ne garantit pas une position précise dans les moteurs de recherche.' },
+            { question: 'Combien coûte la maintenance de mon site ?', answer: 'La maintenance WordPress est proposée à partir de 45 € par mois. La maintenance des sites et applications Symfony est proposée sur devis, selon les besoins techniques.' },
+            { question: 'Quels sont les délais de réalisation ?', answer: 'Comptez environ une semaine pour un One Page, trois semaines pour un site vitrine WordPress, un mois et demi pour une boutique en ligne et deux à trois mois pour une application Symfony. Les délais des sites vitrines Symfony et des refontes sont définis selon le projet.' },
+            { question: 'Puis-je payer en plusieurs fois ?', answer: 'Oui, le paiement peut être échelonné sans frais. Vous devenez propriétaire du site après règlement intégral.' }
+        ] %}
+        <div class="space-y-4">
+            {% for faq in faqs %}
+                <details class="group rounded-2xl border border-[#D9C8A9]/50 bg-[#FBF8F3] p-5 sm:p-7">
+                    <summary class="flex cursor-pointer items-center justify-between gap-4 font-display text-lg sm:text-xl text-[#00687A] list-none [&::-webkit-details-marker]:hidden">
+                        {{ faq.question }}
+                        <span aria-hidden="true" class="text-terracotta shrink-0 group-open:rotate-45 transition-transform">+</span>
+                    </summary>
+                    <p class="mt-4 text-base leading-7 text-ink-soft">{{ faq.answer }}</p>
+                </details>
+            {% endfor %}
+        </div>
+        <a href="{{ path('app_tarifs') }}" class="inline-flex mt-6 font-semibold text-[#00687A] hover:text-terracotta">Consulter tous les tarifs ↗</a>
+    </section>
 
     {# =========================================================
        CTA

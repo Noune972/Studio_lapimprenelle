@@ -83,14 +83,14 @@
     .tempo-card h2,.tempo-card h3 {text-wrap:balance;}
     .tempo-offers {padding-inline:0; background:transparent; color:#172824; overflow:visible;}
     .tempo-offers > .relative > div:first-child {background:#00687A;color:white;padding:clamp(1.25rem,4vw,3rem);border-radius:2rem;}
-    .tempo-offers article {background:#00687A; color:white; border:1px solid #00687A;}
-    .tempo-offers article:is(:nth-of-type(even),.tempo-application) {background:#FBF8F3;color:#172824;border-color:#D9C8A9;}
-    .tempo-offers article:is(:nth-of-type(even),.tempo-application) [class*="text-white"] {color:#172824;}
-    .tempo-offers article:is(:nth-of-type(even),.tempo-application) [class*="text-[#F1A579]"] {color:#A84B29;}
-    .tempo-offers article:is(:nth-of-type(even),.tempo-application) [class*="bg-white/"] {background:#00687A0D;}
-    .tempo-offers article:is(:nth-of-type(even),.tempo-application) [class*="border-white/"] {border-color:#00687A30;}
-    .tempo-offers article:is(:nth-of-type(even),.tempo-application) a {color:#00687A;}
-    .tempo-offers article:is(:nth-of-type(even),.tempo-application) a[class*="bg-[#00687A]"] {color:white;}
+    .tempo-offers article.tempo-offer-dark {background:#00687A; color:white; border:1px solid #00687A;}
+    .tempo-offers article.tempo-offer-light {background:#FBF8F3;color:#172824;border-color:#D9C8A9;}
+    .tempo-offers article.tempo-offer-light [class*="text-white"] {color:#172824;}
+    .tempo-offers article.tempo-offer-light [class*="text-[#F1A579]"] {color:#A84B29;}
+    .tempo-offers article.tempo-offer-light [class*="bg-white/"] {background:#00687A0D;}
+    .tempo-offers article.tempo-offer-light [class*="border-white/"] {border-color:#00687A30;}
+    .tempo-offers article.tempo-offer-light a {color:#00687A;}
+    .tempo-offers article.tempo-offer-light a[class*="bg-[#00687A]"] {color:white;}
     .tempo-final {color:white;}
     .tempo-final h2 span {color:#F1A579;}
     .tempo-final a {background:white;color:#00687A;}
@@ -804,7 +804,7 @@
                             lg:grid-cols-[0.7fr_1.3fr]
                             gap-8 lg:gap-14
                             rounded-[2rem]
-                            tempo-card
+                            tempo-card tempo-offer-dark
                             bg-white/[0.07]
                             border border-white/10
                             p-7 sm:p-8 lg:p-10
@@ -818,7 +818,7 @@
 
                         <span class="font-display
                                      text-xl
-                                     text-[#F1A579]">
+                                     shrink-0 whitespace-nowrap text-[#F1A579]">
                             01
                         </span>
 
@@ -969,7 +969,7 @@
                             lg:grid-cols-[0.7fr_1.3fr]
                             gap-8 lg:gap-14
                             rounded-[2rem]
-                            tempo-card
+                            tempo-card tempo-offer-light
                             bg-white/[0.07]
                             border border-white/10
                             p-7 sm:p-8 lg:p-10
@@ -982,7 +982,7 @@
 
                         <span class="font-display
                                      text-xl
-                                     text-[#F1A579]">
+                                     shrink-0 whitespace-nowrap text-[#F1A579]">
                             02
                         </span>
 
@@ -1123,7 +1123,7 @@
                             lg:grid-cols-[0.7fr_1.3fr]
                             gap-8 lg:gap-14
                             rounded-[2rem]
-                            tempo-card
+                            tempo-card tempo-offer-dark
                             bg-white/[0.07]
                             border border-white/10
                             p-7 sm:p-8 lg:p-10
@@ -1136,7 +1136,7 @@
 
                         <span class="font-display
                                      text-xl
-                                     text-[#F1A579]">
+                                     shrink-0 whitespace-nowrap text-[#F1A579]">
                             03
                         </span>
 
@@ -1285,7 +1285,7 @@
                             lg:grid-cols-[0.7fr_1.3fr]
                             gap-8 lg:gap-14
                             rounded-[2rem]
-                            tempo-card
+                            tempo-card tempo-offer-light
                             bg-white/[0.07]
                             border border-white/10
                             p-7 sm:p-8 lg:p-10
@@ -1298,7 +1298,7 @@
 
                         <span class="font-display
                                      text-xl
-                                     text-[#F1A579]">
+                                     shrink-0 whitespace-nowrap text-[#F1A579]">
                             04
                         </span>
 
@@ -1446,7 +1446,7 @@
                             lg:grid-cols-[0.7fr_1.3fr]
                             gap-8 lg:gap-14
                             rounded-[2rem]
-                            tempo-card
+                            tempo-card tempo-offer-light
                             bg-[#F7F1E7]
                             text-ink
                             border border-white/10
@@ -1460,7 +1460,7 @@
 
                         <span class="font-display
                                      text-xl
-                                     text-terracotta">
+                                     shrink-0 whitespace-nowrap text-terracotta">
                             05
                         </span>
 
@@ -1611,7 +1611,7 @@
                             lg:grid-cols-[0.7fr_1.3fr]
                             gap-8 lg:gap-14
                             rounded-[2rem]
-                            tempo-card
+                            tempo-card tempo-offer-dark
                             bg-white/[0.07]
                             border border-white/10
                             p-7 sm:p-8 lg:p-10
@@ -1624,7 +1624,7 @@
 
                         <span class="font-display
                                      text-xl
-                                     text-[#F1A579]">
+                                     shrink-0 whitespace-nowrap text-[#F1A579]">
                             06
                         </span>
 
@@ -1761,7 +1761,7 @@
                 lg:grid-cols-[0.7fr_1.3fr]
                 gap-8 lg:gap-14
                 rounded-[2rem]
-                tempo-card
+                tempo-card tempo-offer-dark
                 bg-white/[0.07]
                 border border-white/10
                 p-7 sm:p-8 lg:p-10
@@ -1774,7 +1774,7 @@
 
             <span class="font-display
                          text-xl
-                         text-[#F1A579]">
+                         shrink-0 whitespace-nowrap text-[#F1A579]">
                 07
             </span>
 
@@ -1886,7 +1886,7 @@
                 lg:grid-cols-[0.7fr_1.3fr]
                 gap-8 lg:gap-14
                 rounded-[2rem]
-                tempo-card
+                tempo-card tempo-offer-light
                 bg-white/[0.08]
                 border border-white/10
                 p-7 sm:p-8 lg:p-10
@@ -1899,8 +1899,8 @@
 
             <span class="font-display
                          text-xl
-                         text-[#F1A579]">
-                07
+                         shrink-0 whitespace-nowrap text-[#F1A579]">
+                08
             </span>
 
             <span class="text-xs

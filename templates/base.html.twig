@@ -695,12 +695,7 @@
                 h-2 w-2 rounded-full bg-[#C9653B]">
     </div>
 
-
     <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-
-        {# ==========================================
-           PARTIE PRINCIPALE
-        ========================================== #}
 
         <div class="py-5">
 
@@ -712,17 +707,19 @@
 
                 <a href="{{ path('app_home') }}"
                    aria-label="Studio Tempo - Accueil"
-                   class="inline-flex items-center shrink-0">
+                   class="inline-flex items-center min-w-0 shrink">
 
                     <img
                         src="{{ asset('images/tempo9-web.webp') }}"
                         alt="Studio Tempo"
-                        class="block w-[120px] lg:w-[140px] h-auto"
+                        class="block w-[100px] max-w-[100px]
+                               sm:w-[120px] sm:max-w-[120px]
+                               lg:w-[140px] lg:max-w-[140px]
+                               h-auto"
                         loading="lazy"
                     >
 
                 </a>
-
 
                 <div class="flex items-center gap-2 shrink-0">
 
@@ -733,7 +730,7 @@
                        rel="noopener noreferrer"
                        aria-label="LinkedIn de Nathalie"
                        class="flex items-center justify-center
-                              w-9 h-9 rounded-full
+                              w-9 h-9 shrink-0 rounded-full
                               border border-white/35
                               text-white
                               hover:bg-[#FBF8F3]
@@ -760,7 +757,6 @@
 
                     </a>
 
-
                     {# INSTAGRAM #}
 
                     <a href="https://www.instagram.com/studio_tempo.tlse"
@@ -768,7 +764,7 @@
                        rel="noopener noreferrer"
                        aria-label="Instagram de Studio Tempo"
                        class="flex items-center justify-center
-                              w-9 h-9 rounded-full
+                              w-9 h-9 shrink-0 rounded-full
                               border border-white/35
                               text-white
                               hover:bg-[#A94F2C]
@@ -800,7 +796,6 @@
 
             </div>
 
-
             {# ==========================================
                DESCRIPTION + NAVIGATION
             ========================================== #}
@@ -808,7 +803,6 @@
             <div class="grid grid-cols-1
                         lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]
                         lg:items-center gap-4 lg:gap-8">
-
 
                 {# ==========================================
                    ENCADRÉ CRÈME
@@ -830,14 +824,12 @@
 
                     </p>
 
-
                     {# TRAIT TERRACOTTA #}
 
                     <div aria-hidden="true"
                          class="w-9 h-[3px] my-2
                                 rounded-full bg-[#C9653B]">
                     </div>
-
 
                     {# DESCRIPTION #}
 
@@ -848,12 +840,10 @@
                         Spécialisée dans la création,
                         la refonte et la maintenance
                         de sites WordPress et sur mesure.
-                        Réalisation d'
-                        applications web et mobiles
+                        Réalisation d'applications web et mobiles
                         Symfony sur mesure.
 
                     </p>
-
 
                     {# SEO INCLUS #}
 
@@ -882,14 +872,11 @@
 
                 </div>
 
-
                 {# ==========================================
                    NAVIGATION + COORDONNÉES
                 ========================================== #}
 
                 <div class="min-w-0">
-
-                    {# NAVIGATION #}
 
                     <nav aria-label="Navigation du pied de page"
                          class="grid grid-cols-3
@@ -900,51 +887,40 @@
 
                         <a href="{{ path('app_service') }}"
                            class="hover:text-[#F1C5AC] transition-colors">
-
                             Services
-
                         </a>
 
                         <a href="{{ path('app_projet_index') }}"
                            class="hover:text-[#F1C5AC] transition-colors">
-
                             Réalisations
-
                         </a>
 
                         <a href="{{ path('app_tarifs') }}"
                            class="hover:text-[#F1C5AC] transition-colors">
-
                             Tarifs
-
                         </a>
 
                         <a href="{{ path('app_apropos') }}"
                            class="hover:text-[#F1C5AC] transition-colors">
-
                             À propos
-
                         </a>
 
                         <a href="{{ path('app_article_index') }}"
                            class="hover:text-[#F1C5AC] transition-colors">
-
                             Blog
-
                         </a>
 
                         <a href="{{ path('app_contact') }}"
                            class="font-bold hover:text-[#F1C5AC]
                                   transition-colors">
-
                             Contact
-
                         </a>
 
                     </nav>
 
-
-                    {# COORDONNÉES #}
+                    {# ==========================================
+                       COORDONNÉES
+                    ========================================== #}
 
                     <div class="mt-4 flex flex-col gap-2
                                 text-sm lg:text-[15px] text-white">
@@ -977,7 +953,6 @@
                             </span>
 
                         </a>
-
 
                         {# TÉLÉPHONE #}
 
@@ -1026,9 +1001,9 @@
 
         </div>
 
-
         {# ==========================================
            PAGES STRATÉGIQUES SEO
+           POLICES AGRANDIES
         ========================================== #}
 
         <nav aria-label="Pages complémentaires"
@@ -1039,8 +1014,9 @@
                     items-start sm:items-center
                     sm:justify-center
                     gap-x-5 gap-y-1.5
-                    text-xs lg:text-[13px]
-                    text-white/90">
+                    text-[15px] lg:text-base
+                    font-medium leading-snug
+                    text-white/95">
 
             <a href="{{ path('app_creation_site_toulouse') }}"
                class="hover:text-[#F1C5AC] transition-colors">
@@ -1049,14 +1025,10 @@
 
             </a>
 
-
             <span aria-hidden="true"
                   class="hidden sm:inline text-[#F1C5AC]">
-
                 ·
-
             </span>
-
 
             <a href="{{ path('app_agence_wordpress_toulouse') }}"
                class="hover:text-[#F1C5AC] transition-colors">
@@ -1065,14 +1037,10 @@
 
             </a>
 
-
             <span aria-hidden="true"
                   class="hidden sm:inline text-[#F1C5AC]">
-
                 ·
-
             </span>
-
 
             <a href="{{ path('app_developpement_symfony_toulouse') }}"
                class="hover:text-[#F1C5AC] transition-colors">
@@ -1082,7 +1050,6 @@
             </a>
 
         </nav>
-
 
         {# ==========================================
            MENTIONS LÉGALES
@@ -1098,35 +1065,26 @@
                     text-white/85">
 
             <span>
-
                 © {{ "now"|date("Y") }} Studio Tempo
                 · Tous droits réservés
-
             </span>
-
 
             <div class="flex flex-wrap justify-center
                         gap-x-4 gap-y-1">
 
                 <a href="{{ path('app_mentions_legales') }}"
                    class="hover:text-white transition-colors">
-
                     Mentions légales
-
                 </a>
 
                 <a href="{{ path('app_confidentialite') }}"
                    class="hover:text-white transition-colors">
-
                     Confidentialité
-
                 </a>
 
                 <a href="{{ path('app_cgv') }}"
                    class="hover:text-white transition-colors">
-
                     CGV
-
                 </a>
 
             </div>
@@ -1136,7 +1094,6 @@
     </div>
 
 </footer>
-
 
 {# =========================================================
    JAVASCRIPT GLOBAL

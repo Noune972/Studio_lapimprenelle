@@ -3,7 +3,7 @@
 {% block title %}Tarifs création de site internet à Toulouse | Studio Tempo{% endblock %}
 
 {% block meta_description %}
-Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites vitrines, e-commerce, refontes et applications web sur mesure.
+Découvrez les tarifs Studio Tempo à Toulouse : sites WordPress dès 890 €, sites vitrines Symfony sur mesure dès 1 600 €, e-commerce, refonte et applications web et mobiles.
 {% endblock %}
 
 {% block body %}
@@ -205,8 +205,8 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
 
 
     {# =========================================================
-       OFFRES — ÉVENTAIL DE SIX CARTES AVEC PIXELS
-       Desktop : six cartes superposées / Mobile : trois cartes
+       OFFRES — ÉVENTAIL DE SEPT CARTES AVEC PIXELS
+       Desktop : sept cartes superposées / Mobile : trois cartes
        Sans dépendance, sans défilement dans les cartes
     ========================================================= #}
 
@@ -223,32 +223,38 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
                 icon: 'page'
             },
             {
-                number: '02', type: 'Site vitrine', priceLabel: 'Dès', price: '1 490 €',
+                number: '02', type: 'Site vitrine WordPress', priceLabel: 'Dès', price: '1 490 €',
                 text: 'Un site complet pour développer votre image et votre visibilité.',
                 items: ["Jusqu’à 7 pages", 'Design personnalisé et responsive', 'Présentation de votre activité et de vos services', 'Formulaire de contact', 'Navigation sur mesure', 'Rédaction des pages optimisée SEO', 'Optimisation SEO', 'Formation à la prise en main'],
                 icon: 'monitor'
             },
             {
-                number: '03', type: 'Site e-commerce', priceLabel: 'Dès', price: '2 000 €',
+                number: '03', type: 'Site vitrine Symfony', priceLabel: 'Dès', price: '1 600 €',
+                text: 'Un site internet développé sur mesure, performant, sécurisé et évolutif.',
+                items: ['Développement Symfony sur mesure', 'Design personnalisé et responsive', 'Interface d’administration personnalisée', 'Navigation sur mesure', 'Formulaire de contact', 'Optimisation des performances', 'Optimisation SEO', 'Formation à la prise en main'],
+                icon: 'code'
+            },
+            {
+                number: '04', type: 'Site e-commerce', priceLabel: 'Dès', price: '2 000 €',
                 text: 'Une boutique en ligne performante pour vendre vos produits ou services.',
                 items: ["Jusqu’à 20 produits intégrés", 'WooCommerce', 'Gestion des paiements et des stocks', 'Panier et tunnel de commande', 'Paiement sécurisé', 'Configuration des modes de livraison', 'Optimisation SEO', 'Formation à la gestion des produits et commandes'],
                 icon: 'cart'
             },
             {
-                number: '04', type: 'Refonte de site', priceLabel: '', price: 'Sur devis',
+                number: '05', type: 'Refonte de site', priceLabel: '', price: 'Sur devis',
                 text: 'Une refonte pour un site plus performant, plus moderne et mieux aligné avec vos objectifs.',
                 items: ['Audit de votre site existant', 'Recommandations', 'Refonte graphique et design personnalisé', 'Amélioration de l’expérience utilisateur', 'Optimisation technique et SEO', 'Formation à la prise en main'],
                 icon: 'refresh'
             },
             {
-                number: '05', type: 'Application web & mobile', priceLabel: '', price: 'Sur devis',
+                number: '06', type: 'Application web & mobile', priceLabel: '', price: 'Sur devis',
                 text: 'Une solution sur mesure pour des besoins spécifiques et évolutifs.',
                 items: ['Analyse de vos besoins', 'Développement Symfony sur mesure', 'Fonctionnalités métier', 'Espaces utilisateurs sécurisés', 'Interface personnalisée', 'Connexions API et services externes', 'Maintenance et évolution', 'Accompagnement à la prise en main'],
                 icon: 'code'
             },
 
             {
-                number: '06', type: 'Maintenance WordPress', priceLabel: 'Dès', price: '45 € /mois',
+                number: '07', type: 'Maintenance WordPress', priceLabel: 'Dès', price: '45 € /mois',
                 text: 'Maintenir votre site à jour et en sécurité.',
                 items: ['Sauvegardes', 'Mises à jour thèmes', 'Mises à jour extensions', 'Sécurité', 'Retouches ponctuelles', 'Suivi des performances'],
                 icon: 'shield'
@@ -257,7 +263,7 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
 
         {# Toutes les offres restent disponibles sans JavaScript en grille. #}
         <div id="tempo-price-fan"
-             role="region" aria-label="Les six offres Studio Tempo"
+             role="region" aria-label="Les sept offres Studio Tempo"
              class="relative isolate grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 touch-pan-y">
 
             {% for offer in offers %}
@@ -419,12 +425,13 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
             // Les classes Tailwind sont écrites en toutes lettres afin d'être compilées.
             const desktop = window.matchMedia('(min-width: 1024px)');
             const desktopSlots = [
-                ['-translate-x-[112%]', 'translate-y-8', '-rotate-[8deg]', 'scale-[.88]', 'z-10'],
-                ['-translate-x-[65%]', 'translate-y-4', '-rotate-[4deg]', 'scale-[.94]', 'z-20'],
-                ['-translate-x-[16%]', '-translate-y-3', 'rotate-0', 'scale-100', 'z-50'],
-                [ 'translate-x-[33%]', 'translate-y-3', 'rotate-[4deg]', 'scale-[.95]', 'z-40'],
-                [ 'translate-x-[76%]', 'translate-y-6', 'rotate-[7deg]', 'scale-[.91]', 'z-30'],
-                [ 'translate-x-[115%]', 'translate-y-9', 'rotate-[9deg]', 'scale-[.87]', 'z-10']
+                ['-translate-x-[126%]', 'translate-y-9', '-rotate-[10deg]', 'scale-[.84]', 'z-10'],
+                ['-translate-x-[88%]', 'translate-y-6', '-rotate-[7deg]', 'scale-[.89]', 'z-20'],
+                ['-translate-x-[45%]', 'translate-y-2', '-rotate-[4deg]', 'scale-[.95]', 'z-40'],
+                ['translate-x-0', '-translate-y-3', 'rotate-0', 'scale-100', 'z-50'],
+                ['translate-x-[45%]', 'translate-y-2', 'rotate-[4deg]', 'scale-[.95]', 'z-40'],
+                ['translate-x-[88%]', 'translate-y-6', 'rotate-[7deg]', 'scale-[.89]', 'z-20'],
+                ['translate-x-[126%]', 'translate-y-9', 'rotate-[10deg]', 'scale-[.84]', 'z-10']
             ];
             const mobileSlots = {
                 left: ['-translate-x-[40%]', '-rotate-[8deg]', 'scale-[.88]', 'z-10'],
@@ -443,7 +450,7 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
                 cards.forEach(function (card, index) {
                     const relative = (index - active + count) % count;
                     const isActive = relative === 0;
-                    const slot = (relative + 2) % count;
+                    const slot = (relative + 3) % count;
 
                     card.dataset.slot = String(slot);
                     card.dataset.active = String(isActive);
@@ -452,7 +459,7 @@ Découvrez les tarifs Studio Tempo pour la création de sites WordPress, sites v
                         : relative === count - 1 ? 'left'
                         : 'hidden';
 
-                    // Sur desktop toutes les cartes sont visibles : six positions.
+                    // Sur desktop toutes les cartes sont visibles : sept positions.
                     // En dessous de 1024px : seulement précédente, active et suivante.
                     // On retire explicitement toute classe d'invisibilité au changement de taille.
                     card.classList.remove(...positionClasses);
